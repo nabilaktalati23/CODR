@@ -4,18 +4,18 @@
 |---|---|
 | Date | 2026-11-30 |
 | Repository | the upload repository folder `CODR-github`, branch `main` |
-| Local state | **Complete: 10 commits are made and verified, plus this report as the 11th.** |
-| GitHub state | **NOT DONE. Authentication was blocked, so no repository was created and nothing was pushed.** The exact remaining manual step is in section 8 |
+| Local state | **Complete: 11 commits made and verified; a 12th commit records the push result in this report.** |
+| GitHub state | **Pushed.** Private repository `https://github.com/nabilaktalati23/CODR`, branch `main`, no force push. GitHub `main` equals the local `HEAD`, and all 11 commits are there (section 8) |
 | Production readiness | **Not claimed.** See section 9 |
 
 ## 1. Summary
 
-- The staged set was reconciled, checked and committed as **10 logical, path-limited commits** (538 files, 82,930 inserted lines) with the author and committer identity `nabilaktalati23` and its GitHub no-reply address, the pre-commit hook active, no hook bypassed. This report is the 11th commit.
+- The staged set was reconciled, checked and committed as **10 logical, path-limited commits** (538 files, 82,930 inserted lines) with the author and committer identity `nabilaktalati23` and its GitHub no-reply address, the pre-commit hook active, no hook bypassed. The 11th commit is the first version of this report; a 12th commit (this update) records the push.
 - The tree of the last commit (`725133bf71100fd4a7d70c6b8a1328cd9314cb75`) is **identical** to the tree of the index that was tested.
 - **All checks that could be run were run and passed:** Prisma client generation, API and web type checks, ESLint, 2,516 unit tests, the production build and Pages build, and **876 database tests on a brand-new, isolated PostgreSQL server** that was deleted afterwards (section 5 and 6). No test failed. One test is skipped by design on Windows.
 - No existing database, migration file or container was touched. The 15 migration files are byte-identical to before.
 - No real secret, credential, local path, environment file or generated artifact is in the index (section 4).
-- GitHub: the account was verified from public data, the name `CODR` is not used publicly, but **no credential could be obtained in this non-interactive environment** (`gh` is not installed, no stored credential, the editor helper and the browser sign-in both timed out). Nothing was created or pushed. A LICENSE was not added, as instructed.
+- **GitHub: pushed.** The private repository `nabilaktalati23/CODR` already existed (empty, created earlier by the owner), so none was created and no duplicate exists. The first authentication attempt failed (section 8); after installing the official GitHub CLI and signing in with its device flow, `git push -u origin main` succeeded without force. GitHub `main` equals the local `HEAD`, the 11 commits are all there, the tree hash is identical and the repository is **Private**. A LICENSE was not added, as instructed.
 
 ## 2. Commits
 
@@ -31,8 +31,9 @@
 | 8 | `5ab9371f170cf3f8be34f72bc40ae601b1a48117` | docs(landing): add the landing reference screenshots | 23 | 0 |
 | 9 | `bb24952dd5c948a6429a0288a472ee0d554985da` | chore(prototypes): add experimental previews and developer helpers | 7 | 696 |
 | 10 | `18d9434fbef118d47621e4da642da01dab6a6d1f` | docs: add the roadmap, decisions, project status and guides | 7 | 1,459 |
+| 11 | `57a1dbdbb5f59cf52c3989a5156c7b86f8fa238c` | docs(reports): add the final completion report | 1 | 239 |
 
-The 10 commits add **538 files** and 82,930 lines (the 23 screenshots are binary and add no counted lines). Every commit was checked after it was made: the files it contains are exactly the path list of its group, no more and no fewer, and its message ends with the trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`. The 11th commit (this report) is the only one that does not appear in the table, because its own hash cannot be written inside it; `git log -1` shows it.
+The 10 commits add **538 files** and 82,930 lines (the 23 screenshots are binary and add no counted lines). Every commit was checked after it was made: the files it contains are exactly the path list of its group, no more and no fewer, and its message ends with the trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`. The 12th commit (this update, which records the push) is the only one that does not appear in the table, because a commit cannot contain its own hash; `git log -1` shows it.
 
 Method: the index already held every file, so each commit used `git commit --pathspec-from-file` with the group's list (a path-limited commit). The method was first tried in a throw-away repository. `git fsck` reports no problem. The migration blobs in the history equal the blobs recorded before this work began.
 
@@ -204,26 +205,23 @@ Messages that are not failures: jsdom prints "Not implemented: navigation to ano
 
 ## 8. GitHub
 
+**Result: pushed to a private repository.** URL: https://github.com/nabilaktalati23/CODR
+
 | Step | Result |
 |---|---|
-| Account | The public profile `nabilaktalati23` exists, has the numeric id 340771960 (the id inside the commit e-mail address), and has no public repository |
-| Name `CODR` | No public repository of that name. A private one cannot be seen without a credential, so the final check is the creation call itself: GitHub answers an error if the name exists and never replaces a repository |
-| Tooling | The GitHub CLI `gh` is not installed (installing software was not part of the task). The machine has Git Credential Manager and an editor askpass helper |
-| Credential | No stored GitHub credential and no token in the environment. Two bounded attempts to obtain one failed: the attempt through the editor helper reached its 90-second limit without a credential, and the browser sign-in of Git Credential Manager reached its 170-second limit. **Nothing was created, no remote is configured, nothing was pushed**; no process or credential was left behind |
-| Repository URL and visibility | None yet |
+| Account | `nabilaktalati23`, numeric id 340771960, the id inside the commit e-mail address |
+| Tooling | The GitHub CLI was not installed. The official package `GitHub.cli` 2.106.0 (publisher GitHub, Inc.) was installed with `winget`, which verified the installer hash. It is logged in as `nabilaktalati23` and can be removed with `gh auth logout` |
+| First failure | Two earlier attempts through Git Credential Manager (the editor helper, then a browser sign-in) ended at their time limits. The browser flow of that tool redirects to a temporary server on the loopback address (`127.0.0.1:49301` in the owner's case). The attempt had been stopped by its 170-second limit before the owner finished signing in, so the later redirect found nothing listening and the browser showed `ERR_CONNECTION_REFUSED`. Nothing was stored and nothing was left listening |
+| Authentication | `gh auth login --web`, the **device flow**: a one-time code typed by the owner at `github.com/login/device`. It uses no local server, so the 49301 problem cannot occur. No token, code or secret was sent to the chat. The token is kept in the Windows credential store; its scopes are `repo`, `read:org` and `gist`. The global Git configuration was not changed |
+| Repository | `nabilaktalati23/CODR` **already existed** when checked with the authenticated account: **Private** and empty (no branch, no commit), and the only repository of the account. It had been created earlier by the owner. **No repository was created by this work and no duplicate exists** |
+| Remote | `origin` is `https://github.com/nabilaktalati23/CODR.git` (no credential in the URL); `main` tracks `origin/main`, 0 commits ahead and 0 behind |
+| Push | `git push -u origin main`, **no force**, with the `gh` credential helper supplied for that one command only. Exit code 0, `[new branch] main -> main` |
+| GitHub `main` against local `HEAD` | Both `57a1dbdbb5f59cf52c3989a5156c7b86f8fa238c` (the 11th commit): equal |
+| Commits on GitHub | 11, the identical list in the same order as `git log` |
+| Files on GitHub | 539 blobs, tree not truncated; the tree hash `7845741cce310a6992a741d81c2d1ab6da4d299f` equals the local one |
+| Visibility | **PRIVATE** (`isPrivate: true`), default branch `main` |
 
-**Exact remaining manual step** (two minutes, from the account `nabilaktalati23`):
-
-1. On github.com create a new repository named `CODR`, **Private**, and leave "Add a README", ".gitignore" and "license" **unchecked** (an empty repository).
-2. In PowerShell:
-
-```
-cd <the CODR-github folder>
-git remote add origin https://github.com/nabilaktalati23/CODR.git
-git push -u origin main
-```
-
-Sign in when Git Credential Manager asks. Do not use `--force`. Afterwards check that `git ls-remote origin main` prints the same hash as `git rev-parse HEAD`, and that the repository page shows the label "Private". The alternative with the GitHub CLI: install it, run `gh auth login`, then `gh repo create CODR --private --source=. --remote=origin --push` from the same folder.
+The 12th commit (this update) was pushed after this text was written, also without force. To check it at any time: `git ls-remote origin main` must print the same hash as `git rev-parse HEAD`.
 
 ## 9. Remaining limitations
 
@@ -232,7 +230,7 @@ Sign in when Git Credential Manager asks. Do not use `--force`. Afterwards check
 - **Platform:** every test ran on Windows. The tests were not run on Linux or macOS and no fresh `git clone` followed by `npm ci` was executed; the tested tree equals the committed tree, and the lock files are consistent, but a clean-clone run is still worth doing on the build machine.
 - **Decisions waiting for the owner:** the `engines.node` value (section 7); the optional files that stay untracked, in particular `l9e-final-1440-ar.png` and `l9e-final-1440-tr.png` (the FAQ and footer captures, which complete the staged screenshot series) and the 390-pixel mobile captures; the four draft or workflow documents (excluded as instructed); the translation review sheet (stale, regenerate it if the D-09 review is to continue); the landing's `login.html` prototype is published by the Pages build; Google Fonts are loaded from Google by the landing and by the identity previews; the icons have no recorded origin; no LICENSE (not added, as instructed).
 - **Code notes:** the `pg` deprecation warning; the browser-only demo store `apps/web/src/api/demo` is not used by the application; the `rc2-run.ps1` script that starts the RC-2 test is kept outside the repository (the commands it runs are in `apps/api/README.md`).
-- **Housekeeping:** the 63 untracked files remain in the working folder; the temporary export and the copy of `node_modules` outside the repository were deleted after the run.
+- **Housekeeping:** the 63 untracked files remain in the working folder; the temporary export and the copy of `node_modules` outside the repository were deleted after the run. The GitHub CLI (version 2.106.0) was installed on this machine and is signed in as `nabilaktalati23`; run `gh auth logout` to sign out.
 
 ## 10. How to repeat the checks
 
