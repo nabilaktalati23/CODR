@@ -1,0 +1,15 @@
+# Every text file is checked out with LF on every system, also on Windows with core.autocrlf=true (the Git for Windows default). Several tests read source files as TEXT and
+# look for «\n» (src/test/dbRunSetup.test.ts, reviewLinkRoutes.test.ts…); with CRLF they fail on a fresh clone. Binary files are detected by Git and left alone.
+* text=auto eol=lf
+
+# Shell scripts run inside Linux containers: they must keep LF line endings even when checked out on Windows.
+*.sh text eol=lf
+
+# Prisma migrations: Prisma stores the SHA-256 of the file's RAW bytes as the migration's checksum, so Git must never convert their line endings (neither on add nor on checkout).
+apps/api/prisma/migrations/** -text
+
+# `git diff --check` policy. It changes no byte of any file; it only says what the check must not report.
+# README.md ends some lines with two spaces ON PURPOSE: that is a Markdown hard line break.
+# Migrations are stored byte for byte (above): their CRLF line endings (and the blank line at the end of one file) are not errors, and a migration must never be edited to silence the check.
+README.md whitespace=-trailing-space
+apps/api/prisma/migrations/** whitespace=cr-at-eol,-blank-at-eof
