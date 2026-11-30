@@ -1,0 +1,15 @@
+export const LANDING_PAGES: string[];
+export const LANDING_FILES: string[];
+export const LANDING_FOLDERS: string[];
+export const SPA_ENTRY: string;
+export const SPA_REWRITE_TARGET: string;
+export const SPA_EXACT: string[];
+export const SPA_PREFIXES: string[];
+export const SIGN_IN_PATH: string;
+export const SIGN_IN_PAGES: string[];
+export function redirectsFile(): string;
+export function rootAbsoluteUrls(html: string): string;
+export function checkAppUrl(value: unknown): string;
+export function signInUrl(appUrl: string): string | null;
+export function pointSignInAtTheApp(html: string, target: string): string;
+export function assemblePages(options: { landingDir: string; spaDir: string; outDir: string; appUrl?: string }): { files: string[] };
