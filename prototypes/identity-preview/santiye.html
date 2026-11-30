@@ -1,0 +1,167 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CODR — Şantiye önizleme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Nunito+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.mono{font-family:var(--fm);font-size:.85em}
+.pnav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);font:600 13px system-ui,sans-serif}
+.pnav div{max-width:1200px;margin:auto;padding:12px 24px;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.pnav a{text-decoration:none;opacity:.6}.pnav a.cur{opacity:1;border-bottom:2px solid var(--accent)}.pnav a:hover{opacity:1}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}
+.sec{padding:48px 0;border-top:1px solid var(--line)}
+.sec>h2{font:600 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:24px}
+.sw div{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font:12px system-ui,sans-serif;background:var(--surface)}
+.sw i{display:block;height:64px}.sw span{display:block;padding:8px 10px}.sw b{display:block}
+.logos{display:flex;gap:48px;align-items:center;flex-wrap:wrap}
+.logo-big{font-size:64px}.logo-sm{font-size:22px}
+.frame{border:1px solid var(--line);border-radius:var(--r);overflow:auto;background:var(--surface)}
+.dash{display:grid;grid-template-columns:216px 1fr;min-width:1020px;transition:grid-template-columns .3s}
+.dash.mini{grid-template-columns:64px 1fr}.dash.mini .side span,.dash.mini .side b,.dash.mini .me span,.dash.mini .brand .logo-sm{display:none}.dash.mini .collapse{transform:rotate(180deg)}
+.side{display:flex;flex-direction:column;gap:16px;padding:16px 12px}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:4px 6px}
+.collapse{border:0;background:none;color:var(--muted);font-size:18px;width:24px;height:24px;transition:transform .3s}
+.side nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.side nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:14px;cursor:pointer;white-space:nowrap}
+.side nav i{width:14px;height:14px;flex:none}.side nav b{margin-left:auto;font-size:11px;padding:1px 7px}
+.me{display:flex;gap:10px;align-items:center;font-size:13px}.me small{display:block;color:var(--muted);font-size:11px}
+.av,.me em{display:inline-grid;place-items:center;width:24px;height:24px;font:600 10px var(--fb);font-style:normal;margin-right:8px;vertical-align:middle}
+.main{padding:20px 24px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px}.top small{color:var(--muted);font-size:12px}
+.acts,.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:8px 14px;font-size:13px;font-weight:600;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,.inp:focus-visible,.side a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pipe{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:16px;font-size:12px;font-weight:600}
+.pipe li{display:flex;align-items:center;gap:8px;padding:10px 12px;color:var(--muted)}
+.pipe i{width:12px;height:12px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:14px 16px}.stat small{display:block;font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:34px;line-height:1.1}.stat span{font-size:12px;color:var(--muted)}
+.stat.gauge{display:flex;gap:14px;align-items:center}
+.donut{--p:72;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--dn) calc(var(--p)*1%),var(--dt) 0)}
+.donut b{width:46px;height:46px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;align-items:start}
+.rail{display:flex;flex-direction:column;gap:12px}
+.card{padding:14px 16px;min-width:0}.tasks{overflow-x:auto}td,th{padding-left:6px;padding-right:6px}.card-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.card-h span{font-size:12px;color:var(--muted)}
+.sm{font-size:13px;margin-bottom:8px}.warn{color:var(--accent);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:6px 8px}td{padding:9px 8px;white-space:nowrap}
+.st{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;white-space:nowrap}
+.mod{display:grid;grid-template-columns:76px 1fr 38px;gap:8px;align-items:center;font-size:12px;margin:8px 0}
+.bar{height:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.cg small{display:block;font:600 11px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.inp{width:100%;padding:9px 12px;font:inherit;font-size:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.tabs{display:flex;gap:4px}.tabs a{white-space:nowrap;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--muted)}.tabs a.on{color:var(--ink);font-weight:600}
+.toast{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:14px;width:fit-content}.toast i{width:10px;height:10px}
+.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.type small{font:600 11px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.t-h{font-family:var(--fh);font-size:44px;line-height:1.1}.t-b{font-family:var(--fb);font-size:16px;max-width:42ch}.t-m{font-family:var(--fm);font-size:14px}
+.hero-box{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg)}
+.hnav{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;font-size:14px}.hnav nav{display:flex;gap:24px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding:48px 32px 64px;min-height:480px}
+.eyebrow{font:600 12px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.hero h1{font-family:var(--fh);font-size:clamp(36px,5vw,62px);line-height:1.05;margin-bottom:20px}
+.hero p{font-size:18px;max-width:46ch;color:var(--muted);margin-bottom:28px}
+.notes{direction:rtl;font:16px/1.9 system-ui,"Segoe UI",Tahoma,sans-serif;max-width:760px}.notes h3{margin:16px 0 4px;font-size:16px}.notes ul{padding-right:20px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--bg:#F8F9F7;--surface:#FFFFFF;--ink:#14181C;--muted:#5E6A66;--line:#D5DAD7;--accent:#FF6A13;--brand:#0E3B3F;--r:3px;
+--fh:'Bricolage Grotesque',system-ui,sans-serif;--fb:'Nunito Sans',system-ui,sans-serif;--fm:'IBM Plex Mono',monospace;--dn:#0E3B3F;--dt:#E7EAE8}
+body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed;background-color:var(--bg)}
+.sec,.wrap>section{background:var(--bg)}
+.logo{display:inline-flex;gap:3px}.logo span{display:grid;place-items:center;width:1.05em;height:1.05em;background:var(--brand);color:#F8F9F7;font:700 .62em var(--fh);transition:transform .25s}
+.logo span:nth-child(2){background:var(--accent)}.logo:hover span{transform:translateY(-3px)}.logo:hover span:nth-child(2){transform:translateY(3px)}.logo:hover span:nth-child(3){transform:translateY(-3px)}
+.btn.pri{background:var(--accent);color:#14181C;border-color:var(--accent);border-radius:2px}.btn.pri:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.btn.ghost{background:#fff;border-color:var(--ink);color:var(--ink);border-radius:2px}.btn.ghost:hover{background:var(--ink);color:#fff}
+.side{background:var(--brand);color:#CFE0DD}.side nav a{border-left:3px solid transparent;border-radius:0}.side nav a.on{background:rgba(255,255,255,.08);border-color:var(--accent);color:#fff}
+.side nav i{background:currentColor;opacity:.7;clip-path:polygon(0 0,70% 0,100% 30%,100% 100%,0 100%)}.side nav b{background:var(--accent);color:#14181C;font-family:var(--fm);border-radius:2px}
+.collapse,.me small{color:#8FB0AB}.av,.me em{background:var(--accent);color:#14181C;border-radius:2px}
+.main{background:var(--bg)}.top h3{font-family:var(--fh);font-size:24px;font-weight:700}
+.pipe{gap:4px}.pipe li{background:#E7EAE8;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);padding-left:20px}
+.pipe i{border:2px solid var(--muted)}.pipe .done{background:var(--brand);color:#fff}.pipe .done i{background:#fff;border-color:#fff}
+.pipe .now{background:var(--accent);color:#14181C}.pipe .now i{background:#14181C;border-color:#14181C;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.stat{background:var(--surface);border:1px solid var(--ink);border-radius:2px;position:relative;padding-bottom:22px}
+.stat:after{content:'';position:absolute;left:16px;right:16px;bottom:8px;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 8px);opacity:.35}
+.stat strong{font-family:var(--fh);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--ink);border-radius:2px}.card-h h4{font:700 13px var(--fh);text-transform:uppercase;letter-spacing:.06em}
+th{border-bottom:2px solid var(--ink);font-family:var(--fm)}tbody tr{border-bottom:1px solid var(--line)}tbody tr:hover{background:#FFF3EA}
+.st{border-radius:2px;font-family:var(--fm);font-size:10.5px;padding:2px 8px 2px 6px;background:#E7EAE8;color:var(--ink);border-left:6px solid var(--c,#999)}
+.s-todo{--c:#9AA5A1}.s-prog{--c:#3C6E8F}.s-rev{--c:#C99A06}.s-pm{--c:var(--accent)}.s-ready{--c:#2E9E6B}.s-rel{--c:var(--brand);background:var(--brand);color:#fff}
+.bar{border-radius:0;background:#E7EAE8}.bar i{background:var(--brand)}
+.inp{border-radius:2px;border-color:var(--ink);font-family:var(--fm)}
+.tabs{border-bottom:1px solid var(--ink)}.tabs a.on{background:var(--ink);color:#fff}
+.toast{background:var(--surface);border:1px solid var(--ink);border-left:6px solid var(--accent);border-radius:2px}.toast i{background:var(--accent)}
+.hnav{border-bottom:1px solid var(--ink);background:var(--surface)}.hero{position:relative}
+.hero h1{letter-spacing:-.02em}.hero h1 u{text-decoration:none;box-shadow:inset 0 -.28em 0 var(--accent)}
+.cut{position:relative;height:360px;border:1px dashed var(--ink);background:rgba(255,255,255,.6)}
+.cut b{position:absolute;display:grid;place-items:center;font:700 14px var(--fm);color:#fff;animation:snap 6s cubic-bezier(.2,.8,.2,1) infinite}
+.cut b:nth-child(1){left:6%;top:8%;width:46%;height:38%;background:var(--brand)}
+.cut b:nth-child(2){left:56%;top:8%;width:38%;height:38%;background:var(--accent);color:#14181C;animation-delay:.3s}
+.cut b:nth-child(3){left:6%;top:52%;width:30%;height:38%;background:#3C6E8F;animation-delay:.6s}
+.cut b:nth-child(4){left:40%;top:52%;width:54%;height:38%;background:#14181C;animation-delay:.9s}
+@keyframes snap{0%{transform:translate(0,-60px);opacity:0}15%,85%{transform:none;opacity:1}100%{transform:translate(0,-60px);opacity:0}}
+.cut em{position:absolute;font:11px var(--fm);color:var(--muted);font-style:normal}.cut .d1{left:6%;bottom:2px}.cut .d2{right:4px;top:46%;writing-mode:vertical-rl}
+</style></head><body><div class="pnav"><div><a href="index.html">← Karşılaştırma</a><a class="" href="muhur.html">Mühür</a><a class="cur" href="santiye.html">Şantiye</a><a class="" href="akis.html">Akış</a></div></div>
+<div class="wrap">
+<section class="sec" style="border:0"><h2>الاتجاه 2 · الورشة الهندسية</h2><div class="logos"><span class="logo logo-big"><span>C</span><span>O</span><span>D</span><span>R</span></span><div><span class="logo logo-sm"><span>C</span><span>O</span><span>D</span><span>R</span></span></div></div>
+<div class="sw"><div><i style="background:#F8F9F7"></i><span><b>Tebeşir</b>#F8F9F7</span></div><div><i style="background:#14181C"></i><span><b>Grafit</b>#14181C</span></div><div><i style="background:#0E3B3F"></i><span><b>Derin Petrol</b>#0E3B3F</span></div><div><i style="background:#FF6A13"></i><span><b>Şantiye Turuncusu</b>#FF6A13</span></div><div><i style="background:#E7EAE8"></i><span><b>Beton</b>#E7EAE8</span></div><div><i style="background:#3C6E8F"></i><span><b>Çelik Mavisi</b>#3C6E8F</span></div></div></section>
+<section class="sec"><h2>Tipografi</h2><div class="type"><div><small>Başlık · Bricolage Grotesque</small><div class="t-h">Teslimat, adım adım.</div></div><div><small>Metin · Nunito Sans</small><p class="t-b">Her görev bir modüle bağlıdır. PM onayından sonra teslim hazırlığı başlar ve müşteri yalnızca kendisine açılan bağlantıdan karar verir.</p></div><div><small>Kod · IBM Plex Mono</small><p class="t-m">CDR-142 · CR-07 · 12 Kas · %72</p></div></div></section>
+<section class="sec"><h2>Arayüz bileşenleri</h2>
+<div class="comps">
+ <div class="cg"><small>Düğmeler</small><div class="row"><button class="btn pri">Onaya Gönder</button><button class="btn ghost">İptal</button><button class="btn pri" disabled>Pasif</button></div></div>
+ <div class="cg"><small>Alan</small><input class="inp" placeholder="Görev ara…" aria-label="Görev ara"></div>
+ <div class="cg"><small>Durumlar</small><div class="row"><span class="st s-todo">Yapılacak</span><span class="st s-prog">Devam Ediyor</span><span class="st s-rev">İncelemede</span><span class="st s-pm">PM Onayı</span><span class="st s-ready">Teslime Hazır</span><span class="st s-rel">Sürümde</span></div></div>
+ <div class="cg"><small>Sekmeler</small><div class="tabs"><a class="on">Genel Bakış</a><a>Görevler</a><a>Onaylar</a></div></div>
+ <div class="cg"><small>Bildirim</small><div class="toast"><i></i>Görev PM onayına gönderildi</div></div>
+</div></section>
+<section class="sec"><h2>Panel önizlemesi (üç yönde aynı içerik ve yerleşim)</h2><div class="frame">
+<div class="dash" id="dash">
+ <aside class="side">
+  <div class="brand"><span class="logo logo-sm"><span>C</span><span>O</span><span>D</span><span>R</span></span><button class="collapse" onclick="document.getElementById('dash').classList.toggle('mini')" aria-label="Kenar çubuğunu daralt">‹</button></div>
+  <nav>
+   <a class="on"><i></i><span>Panel</span></a><a><i></i><span>Projeler</span></a><a><i></i><span>Görevler</span></a>
+   <a><i></i><span>Onaylar</span><b>5</b></a><a><i></i><span>Sürümler</span></a><a><i></i><span>Müşteri Kararları</span></a>
+   <a><i></i><span>Değişiklik Talepleri</span><b>2</b></a><a><i></i><span>Proje Kasası</span></a>
+  </nav>
+  <div class="me"><em>EK</em><span>Elif Kaya<small>Proje Yöneticisi</small></span></div>
+ </aside>
+ <main class="main">
+  <header class="top"><div><small>Projeler / Atlas</small><h3>Atlas Mobil Uygulama — Faz 2</h3></div>
+   <div class="acts"><button class="btn ghost">Filtrele</button><button class="btn pri">Yeni Görev</button></div></header>
+  <ol class="pipe">
+   <li class="done"><i></i>Modül</li><li class="done"><i></i>Görev</li><li class="now"><i></i>PM Onayı</li>
+   <li><i></i>Teslim Hazırlığı</li><li><i></i>Sürüm</li><li><i></i>Müşteri Kararı</li>
+  </ol>
+  <section class="stats">
+   <div class="stat"><small>Açık Görev</small><strong>24</strong><span>6 bu hafta kapandı</span></div>
+   <div class="stat"><small>Onay Bekleyen</small><strong>5</strong><span>en eski: 2 gün</span></div>
+   <div class="stat gauge"><div class="donut" style="--p:72"><b>%72</b></div><div><small>Teslim Hazırlığı</small><span>Sürüm 2.4 için</span></div></div>
+   <div class="stat"><small>Değişiklik Talebi</small><strong>2</strong><span>1 karar bekliyor</span></div>
+  </section>
+  <section class="grid">
+   <div class="card tasks"><div class="card-h"><h4>Görevler</h4><span>6 / 24</span></div>
+    <table><thead><tr><th>Kod</th><th>Görev</th><th>Modül</th><th>Atanan</th><th>Durum</th><th>Termin</th></tr></thead><tbody>
+    <tr><td class="mono">CDR-142</td><td>Ödeme akışı entegrasyonu</td><td>Ödeme</td><td><em class="av">EK</em>Elif K.</td><td><span class="st s-pm">PM Onayı Bekliyor</span></td><td class="mono">12 Kas</td></tr><tr><td class="mono">CDR-138</td><td>Kullanıcı profili ekranı</td><td>Hesap</td><td><em class="av">MA</em>Mert A.</td><td><span class="st s-prog">Devam Ediyor</span></td><td class="mono">14 Kas</td></tr><tr><td class="mono">CDR-151</td><td>Bildirim tercihleri API</td><td>Bildirimler</td><td><em class="av">SD</em>Selin D.</td><td><span class="st s-rev">İncelemede</span></td><td class="mono">15 Kas</td></tr><tr><td class="mono">CDR-129</td><td>Onboarding animasyonları</td><td>Hesap</td><td><em class="av">CY</em>Can Y.</td><td><span class="st s-ready">Teslime Hazır</span></td><td class="mono">10 Kas</td></tr><tr><td class="mono">CDR-160</td><td>Raporlama dışa aktarma</td><td>Raporlar</td><td><em class="av">MA</em>Mert A.</td><td><span class="st s-todo">Yapılacak</span></td><td class="mono">20 Kas</td></tr><tr><td class="mono">CDR-133</td><td>Giriş güvenliği (2FA)</td><td>Hesap</td><td><em class="av">EK</em>Elif K.</td><td><span class="st s-rel">Sürümde</span></td><td class="mono">08 Kas</td></tr>
+    </tbody></table></div>
+   <aside class="rail">
+    <div class="card"><div class="card-h"><h4>Müşteri İncelemesi</h4></div>
+     <p class="sm">Sürüm 2.4 · kapsamlı bağlantı</p><p class="sm warn">3 gün 4 saat sonra sona erer</p>
+     <div class="row"><button class="btn ghost">Bağlantıyı Kopyala</button><button class="btn ghost">Yönet</button></div></div>
+    <div class="card"><div class="card-h"><h4>Değişiklik Talebi</h4><span class="mono">CR-07</span></div>
+     <p class="sm">Ödeme sayfasına Apple Pay ekleme · +6 saat</p>
+     <div class="row"><button class="btn pri">Onayla</button><button class="btn ghost">Reddet</button></div></div>
+    <div class="card"><div class="card-h"><h4>Modül İlerlemesi</h4></div>
+     <div class="mod"><span>Hesap</span><div class="bar"><i style="width:80%"></i></div><b class="mono">%80</b></div><div class="mod"><span>Ödeme</span><div class="bar"><i style="width:55%"></i></div><b class="mono">%55</b></div><div class="mod"><span>Bildirimler</span><div class="bar"><i style="width:40%"></i></div><b class="mono">%40</b></div><div class="mod"><span>Raporlar</span><div class="bar"><i style="width:10%"></i></div><b class="mono">%10</b></div></div>
+   </aside>
+  </section>
+ </main>
+</div></div></section>
+<section class="sec"><h2>Karşılama sayfası (Hero)</h2><div class="hero-box"><div class="hnav"><span><span class="logo logo-sm"><span>C</span><span>O</span><span>D</span><span>R</span></span></span><nav><a>Özellikler</a><a>Akış</a><a>Müşteri Kararı</a></nav><button class="btn pri">Demoyu İncele</button></div>
+<div class="hero"><div><div class="eyebrow">Küçük yazılım ajansları için</div><h1>Modüllerini planla. <u>Teslimi ölç.</u></h1><p>Blueprint'ten sürüme tek bir yapı: her modül, görev ve onay ölçülebilir.</p><div class="row"><button class="btn pri">Demoyu İncele</button><button class="btn ghost">Nasıl Çalışır</button></div></div>
+<div class="cut"><b>Hesap</b><b>Ödeme</b><b>Bildirimler</b><b>Raporlar</b><em class="d1">4 modül · 24 görev</em><em class="d2">Teslim hazırlığı %72</em></div></div></div></section>
+<section class="sec"><h2>شرح الهوية والحركة</h2><div class="notes"><h3>الهوية</h3><p>روح الرسم التنفيذي: شبكة خلفية، خطوط حادة، أخضر-أزرق بتروليّ مع برتقالي تحذير للإجراء. الشعار أربع وحدات متراصّة ترمز لمنهجية Modules. الحالات بشريط لون جانبي مثل بطاقات الورشة، والمراحل كأسهم مقطوعة.</p><h3>الحركة</h3><ul><li>الوحدات تنزل وتثبّت (snap) في مكانها.</li><li>حروف الشعار تنزاح بالتناوب عند الـhover.</li><li>الأزرار تنزاح بظل صلب، ومؤشر المرحلة يومض بخطوات (steps). كلها سريعة 120–250ms.</li></ul></div></section>
+</div></body></html>

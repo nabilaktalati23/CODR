@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3 primitives (dev preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/primitives.css">
+<style>
+  /* dev preview layout only — not part of the product */
+  .dev { padding: var(--space-5) var(--gutter) var(--space-8); max-width: 72rem; margin: 0 auto; }
+  .dev > h2 { font-size: var(--text-lg); margin: var(--space-7) 0 var(--space-4); }
+  .dev__row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  .dev__note { color: var(--muted); font-size: var(--text-sm); margin-bottom: var(--space-3); }
+  .dev__bar { display: flex; gap: var(--space-2); align-items: center; margin-bottom: var(--space-5); }
+  .dev__band { background: var(--p9); padding: var(--space-5); }
+</style>
+<script src="../js/i18n.js" defer></script>
+</head>
+<body class="grid-paper">
+<main class="dev">
+  <p class="badge badge--orange" data-i18n="common.soon"></p>
+  <div class="dev__bar" style="margin-top: var(--space-4)">
+    <span class="dev__note" style="margin:0">Dev preview · switch language:</span>
+    <button class="btn btn--outline" data-lang="tr" type="button">TR</button>
+    <button class="btn btn--outline" data-lang="en" type="button">EN</button>
+    <button class="btn btn--outline" data-lang="ar" type="button">AR</button>
+  </div>
+
+  <header class="section-head">
+    <p class="section-head__eyebrow" data-i18n="nav.features"></p>
+    <h2 class="section-head__title" data-i18n="meta.title"></h2>
+    <p class="section-head__lead" data-i18n="meta.description"></p>
+  </header>
+
+  <h2>Button</h2>
+  <p class="dev__note">primary · outline · ghost · large · with icon · disabled · link</p>
+  <div class="dev__row">
+    <button class="btn" type="button" data-i18n="nav.login"></button>
+    <button class="btn btn--outline" type="button" data-i18n="nav.features"></button>
+    <button class="btn btn--ghost" type="button" data-i18n="nav.delivery"></button>
+    <button class="btn btn--lg" type="button"><span data-i18n="nav.login"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+    <a class="btn btn--outline btn--lg" href="#x" data-i18n="nav.flow"></a>
+  </div>
+  <div class="dev__row" style="margin-top: var(--space-4)">
+    <button class="btn" type="button" disabled data-i18n="common.soon"></button>
+    <button class="btn btn--outline" type="button" disabled data-i18n="common.soon"></button>
+    <button class="btn btn--ghost" type="button" disabled data-i18n="common.soon"></button>
+    <a class="btn" href="#x" aria-disabled="true" tabindex="-1" data-i18n="common.soon"></a>
+  </div>
+
+  <h2>Button on dark Petrol band (.on-dark)</h2>
+  <div class="dev__band on-dark dev__row">
+    <button class="btn" type="button" data-i18n="nav.login"></button>
+    <button class="btn btn--ghost" type="button" style="--btn-fg:#fff" data-i18n="nav.security"></button>
+  </div>
+
+  <h2>Badge</h2>
+  <div class="dev__row">
+    <span class="badge" data-i18n="common.soon"></span>
+    <span class="badge badge--orange" data-i18n="common.soon"></span>
+    <span class="badge badge--ok">ok</span>
+    <span class="badge badge--warn">warn</span>
+    <span class="badge badge--bad">bad</span>
+    <span class="badge badge--info">info</span>
+  </div>
+
+  <h2>Tag (technical area)</h2>
+  <div class="dev__row">
+    <span class="tag tag--fe">Frontend</span>
+    <span class="tag tag--be">Backend</span>
+    <span class="tag tag--db">Veritabanı</span>
+    <span class="tag tag--ts">Test</span>
+    <span class="tag">Neutral</span>
+  </div>
+
+  <h2>Card</h2>
+  <div class="dev__row" style="align-items: stretch; gap: var(--space-6)">
+    <article class="card" style="max-width: 22rem">
+      <h3 class="card__title" data-i18n="nav.delivery"></h3>
+      <p data-i18n="meta.description"></p>
+      <p style="margin-top: var(--space-4)"><span class="badge badge--orange" data-i18n="common.soon"></span></p>
+    </article>
+    <article class="card card--plain" style="max-width: 22rem; border: var(--border-soft)">
+      <h3 class="card__title" data-i18n="nav.security"></h3>
+      <p data-i18n="meta.description"></p>
+    </article>
+  </div>
+
+  <h2>Placeholder badge</h2>
+  <div class="dev__row"><span class="badge badge--orange" data-i18n="common.soon"></span></div>
+</main>
+<script>
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { CODRi18n.setLocale(b.dataset.lang); });
+  });
+</script>
+</body>
+</html>

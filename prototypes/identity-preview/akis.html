@@ -1,0 +1,167 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CODR — Akış önizleme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.mono{font-family:var(--fm);font-size:.85em}
+.pnav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);font:600 13px system-ui,sans-serif}
+.pnav div{max-width:1200px;margin:auto;padding:12px 24px;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.pnav a{text-decoration:none;opacity:.6}.pnav a.cur{opacity:1;border-bottom:2px solid var(--accent)}.pnav a:hover{opacity:1}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}
+.sec{padding:48px 0;border-top:1px solid var(--line)}
+.sec>h2{font:600 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:24px}
+.sw div{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font:12px system-ui,sans-serif;background:var(--surface)}
+.sw i{display:block;height:64px}.sw span{display:block;padding:8px 10px}.sw b{display:block}
+.logos{display:flex;gap:48px;align-items:center;flex-wrap:wrap}
+.logo-big{font-size:64px}.logo-sm{font-size:22px}
+.frame{border:1px solid var(--line);border-radius:var(--r);overflow:auto;background:var(--surface)}
+.dash{display:grid;grid-template-columns:216px 1fr;min-width:1020px;transition:grid-template-columns .3s}
+.dash.mini{grid-template-columns:64px 1fr}.dash.mini .side span,.dash.mini .side b,.dash.mini .me span,.dash.mini .brand .logo-sm{display:none}.dash.mini .collapse{transform:rotate(180deg)}
+.side{display:flex;flex-direction:column;gap:16px;padding:16px 12px}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:4px 6px}
+.collapse{border:0;background:none;color:var(--muted);font-size:18px;width:24px;height:24px;transition:transform .3s}
+.side nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.side nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:14px;cursor:pointer;white-space:nowrap}
+.side nav i{width:14px;height:14px;flex:none}.side nav b{margin-left:auto;font-size:11px;padding:1px 7px}
+.me{display:flex;gap:10px;align-items:center;font-size:13px}.me small{display:block;color:var(--muted);font-size:11px}
+.av,.me em{display:inline-grid;place-items:center;width:24px;height:24px;font:600 10px var(--fb);font-style:normal;margin-right:8px;vertical-align:middle}
+.main{padding:20px 24px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px}.top small{color:var(--muted);font-size:12px}
+.acts,.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:8px 14px;font-size:13px;font-weight:600;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,.inp:focus-visible,.side a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pipe{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:16px;font-size:12px;font-weight:600}
+.pipe li{display:flex;align-items:center;gap:8px;padding:10px 12px;color:var(--muted)}
+.pipe i{width:12px;height:12px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:14px 16px}.stat small{display:block;font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:34px;line-height:1.1}.stat span{font-size:12px;color:var(--muted)}
+.stat.gauge{display:flex;gap:14px;align-items:center}
+.donut{--p:72;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--dn) calc(var(--p)*1%),var(--dt) 0)}
+.donut b{width:46px;height:46px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;align-items:start}
+.rail{display:flex;flex-direction:column;gap:12px}
+.card{padding:14px 16px;min-width:0}.tasks{overflow-x:auto}td,th{padding-left:6px;padding-right:6px}.card-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.card-h span{font-size:12px;color:var(--muted)}
+.sm{font-size:13px;margin-bottom:8px}.warn{color:var(--accent);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:6px 8px}td{padding:9px 8px;white-space:nowrap}
+.st{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;white-space:nowrap}
+.mod{display:grid;grid-template-columns:76px 1fr 38px;gap:8px;align-items:center;font-size:12px;margin:8px 0}
+.bar{height:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.cg small{display:block;font:600 11px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.inp{width:100%;padding:9px 12px;font:inherit;font-size:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.tabs{display:flex;gap:4px}.tabs a{white-space:nowrap;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--muted)}.tabs a.on{color:var(--ink);font-weight:600}
+.toast{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:14px;width:fit-content}.toast i{width:10px;height:10px}
+.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.type small{font:600 11px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.t-h{font-family:var(--fh);font-size:44px;line-height:1.1}.t-b{font-family:var(--fb);font-size:16px;max-width:42ch}.t-m{font-family:var(--fm);font-size:14px}
+.hero-box{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg)}
+.hnav{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;font-size:14px}.hnav nav{display:flex;gap:24px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding:48px 32px 64px;min-height:480px}
+.eyebrow{font:600 12px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.hero h1{font-family:var(--fh);font-size:clamp(36px,5vw,62px);line-height:1.05;margin-bottom:20px}
+.hero p{font-size:18px;max-width:46ch;color:var(--muted);margin-bottom:28px}
+.notes{direction:rtl;font:16px/1.9 system-ui,"Segoe UI",Tahoma,sans-serif;max-width:760px}.notes h3{margin:16px 0 4px;font-size:16px}.notes ul{padding-right:20px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--bg:#FBF6EC;--surface:#FFFFFF;--ink:#1E1B4B;--muted:#6B6890;--line:#EADFCB;--accent:#FF5A4E;--mint:#2CCB9A;--lilac:#B9A7FF;--sun:#FFC247;--r:18px;
+--fh:'Outfit',system-ui,sans-serif;--fb:'Plus Jakarta Sans',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;--dn:#2CCB9A;--dt:#EADFCB}
+.logo{display:inline-flex;align-items:center;gap:.28em;font-family:var(--fh);font-weight:700;letter-spacing:.02em;line-height:1}
+.logo svg{width:.95em;height:.95em;overflow:visible}.logo path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.side .logo path{stroke:#fff}.logo circle{fill:var(--accent);animation:run 3s ease-in-out infinite}
+@keyframes run{0%{transform:translateY(0)}50%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+.btn{border-radius:999px;padding:9px 18px}.btn.pri{background:var(--accent);color:#fff;box-shadow:0 4px 0 #C9382D}.btn.pri:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 #C9382D}.btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #C9382D}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}.btn.ghost:hover{border-color:var(--ink)}
+.side{background:var(--ink);color:#D9D6FF;border-radius:var(--r) 0 0 var(--r)}.side nav a{border-radius:12px}.side nav a.on{background:var(--lilac);color:var(--ink)}
+.side nav i{border-radius:5px;background:currentColor;opacity:.55}.side nav b{background:var(--accent);color:#fff;border-radius:999px}.collapse,.me small{color:#A9A5E0}
+.av,.me em{background:var(--sun);color:var(--ink);border-radius:50%}
+.main{background:var(--bg)}.top h3{font-family:var(--fh);font-size:26px;font-weight:700}
+.pipe{background:var(--surface);border-radius:999px;padding:6px;border:1px solid var(--line)}.pipe li{border-radius:999px}.pipe i{border-radius:50%;background:var(--line)}
+.pipe .done{color:var(--ink)}.pipe .done i{background:var(--mint)}.pipe .now{background:var(--ink);color:#fff}.pipe .now i{background:var(--accent);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,78,.7)}100%{box-shadow:0 0 0 9px rgba(255,90,78,0)}}
+.stat{border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}.stat:nth-child(1){background:#EFEAFF}.stat:nth-child(2){background:#FFE9E6}.stat:nth-child(3){background:#DDF8EE}.stat:nth-child(4){background:#FFF2D4}
+.stat strong{font-family:var(--fh);font-weight:700}.donut b{font-family:var(--fh);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}.card-h h4{font:600 16px var(--fh)}
+th{font-family:var(--fm)}tbody tr{border-top:1px solid var(--line)}tbody tr:hover{background:#FFF7E6}
+.st{border-radius:999px;padding:3px 10px}
+.s-todo{background:#ECEAF5;color:#5C5890}.s-prog{background:#E4DCFF;color:#4B36B5}.s-rev{background:#FFEBBE;color:#8A5A00}.s-pm{background:#FFD9D5;color:#B3261E}.s-ready{background:#C9F4E3;color:#0A6B4B}.s-rel{background:var(--ink);color:#fff}
+.bar{border-radius:99px}.bar i{border-radius:99px;background:linear-gradient(90deg,var(--lilac),var(--mint))}
+.inp{border-radius:999px;border-color:var(--line);padding-left:18px}
+.tabs{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;width:fit-content}.tabs a{border-radius:999px}.tabs a.on{background:var(--ink);color:#fff}
+.toast{background:var(--ink);color:#fff;border-radius:14px}.toast i{border-radius:50%;background:var(--mint)}
+.hnav{background:transparent}
+.flow{position:relative;height:380px}.flow svg{width:100%;height:100%;overflow:visible}
+.flow .trk{fill:none;stroke:var(--line);stroke-width:10;stroke-linecap:round}
+.flow .pth{fill:none;stroke:url(#g);stroke-width:10;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 6s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:640}60%,100%{stroke-dashoffset:0}}
+.flow .gate{fill:var(--surface);stroke:var(--ink);stroke-width:3}.flow text{font:600 12px var(--fb);fill:var(--ink)}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec{background:var(--bg)}
+</style></head><body><div class="pnav"><div><a href="index.html">← Karşılaştırma</a><a class="" href="muhur.html">Mühür</a><a class="" href="santiye.html">Şantiye</a><a class="cur" href="akis.html">Akış</a></div></div>
+<div class="wrap">
+<section class="sec" style="border:0"><h2>الاتجاه 3 · التدفّق الحيّ</h2><div class="logos"><span class="logo logo-big"><svg viewBox="0 0 32 32"><path d="M5 30 V16 a11 11 0 0 1 22 0 V30"/><circle cx="16" cy="22" r="3.2"/></svg>CODR</span><div><span class="logo logo-sm"><svg viewBox="0 0 32 32"><path d="M5 30 V16 a11 11 0 0 1 22 0 V30"/><circle cx="16" cy="22" r="3.2"/></svg>CODR</span></div></div>
+<div class="sw"><div><i style="background:#FBF6EC"></i><span><b>Krem</b>#FBF6EC</span></div><div><i style="background:#1E1B4B"></i><span><b>Gece Çivit</b>#1E1B4B</span></div><div><i style="background:#FF5A4E"></i><span><b>Mercan</b>#FF5A4E</span></div><div><i style="background:#2CCB9A"></i><span><b>Nane</b>#2CCB9A</span></div><div><i style="background:#B9A7FF"></i><span><b>Leylak</b>#B9A7FF</span></div><div><i style="background:#FFC247"></i><span><b>Güneş</b>#FFC247</span></div></div></section>
+<section class="sec"><h2>Tipografi</h2><div class="type"><div><small>Başlık · Outfit</small><div class="t-h">Teslimat, adım adım.</div></div><div><small>Metin · Plus Jakarta Sans</small><p class="t-b">Her görev bir modüle bağlıdır. PM onayından sonra teslim hazırlığı başlar ve müşteri yalnızca kendisine açılan bağlantıdan karar verir.</p></div><div><small>Kod · JetBrains Mono</small><p class="t-m">CDR-142 · CR-07 · 12 Kas · %72</p></div></div></section>
+<section class="sec"><h2>Arayüz bileşenleri</h2>
+<div class="comps">
+ <div class="cg"><small>Düğmeler</small><div class="row"><button class="btn pri">Onaya Gönder</button><button class="btn ghost">İptal</button><button class="btn pri" disabled>Pasif</button></div></div>
+ <div class="cg"><small>Alan</small><input class="inp" placeholder="Görev ara…" aria-label="Görev ara"></div>
+ <div class="cg"><small>Durumlar</small><div class="row"><span class="st s-todo">Yapılacak</span><span class="st s-prog">Devam Ediyor</span><span class="st s-rev">İncelemede</span><span class="st s-pm">PM Onayı</span><span class="st s-ready">Teslime Hazır</span><span class="st s-rel">Sürümde</span></div></div>
+ <div class="cg"><small>Sekmeler</small><div class="tabs"><a class="on">Genel Bakış</a><a>Görevler</a><a>Onaylar</a></div></div>
+ <div class="cg"><small>Bildirim</small><div class="toast"><i></i>Görev PM onayına gönderildi</div></div>
+</div></section>
+<section class="sec"><h2>Panel önizlemesi (üç yönde aynı içerik ve yerleşim)</h2><div class="frame">
+<div class="dash" id="dash">
+ <aside class="side">
+  <div class="brand"><span class="logo logo-sm"><svg viewBox="0 0 32 32"><path d="M5 30 V16 a11 11 0 0 1 22 0 V30"/><circle cx="16" cy="22" r="3.2"/></svg>CODR</span><button class="collapse" onclick="document.getElementById('dash').classList.toggle('mini')" aria-label="Kenar çubuğunu daralt">‹</button></div>
+  <nav>
+   <a class="on"><i></i><span>Panel</span></a><a><i></i><span>Projeler</span></a><a><i></i><span>Görevler</span></a>
+   <a><i></i><span>Onaylar</span><b>5</b></a><a><i></i><span>Sürümler</span></a><a><i></i><span>Müşteri Kararları</span></a>
+   <a><i></i><span>Değişiklik Talepleri</span><b>2</b></a><a><i></i><span>Proje Kasası</span></a>
+  </nav>
+  <div class="me"><em>EK</em><span>Elif Kaya<small>Proje Yöneticisi</small></span></div>
+ </aside>
+ <main class="main">
+  <header class="top"><div><small>Projeler / Atlas</small><h3>Atlas Mobil Uygulama — Faz 2</h3></div>
+   <div class="acts"><button class="btn ghost">Filtrele</button><button class="btn pri">Yeni Görev</button></div></header>
+  <ol class="pipe">
+   <li class="done"><i></i>Modül</li><li class="done"><i></i>Görev</li><li class="now"><i></i>PM Onayı</li>
+   <li><i></i>Teslim Hazırlığı</li><li><i></i>Sürüm</li><li><i></i>Müşteri Kararı</li>
+  </ol>
+  <section class="stats">
+   <div class="stat"><small>Açık Görev</small><strong>24</strong><span>6 bu hafta kapandı</span></div>
+   <div class="stat"><small>Onay Bekleyen</small><strong>5</strong><span>en eski: 2 gün</span></div>
+   <div class="stat gauge"><div class="donut" style="--p:72"><b>%72</b></div><div><small>Teslim Hazırlığı</small><span>Sürüm 2.4 için</span></div></div>
+   <div class="stat"><small>Değişiklik Talebi</small><strong>2</strong><span>1 karar bekliyor</span></div>
+  </section>
+  <section class="grid">
+   <div class="card tasks"><div class="card-h"><h4>Görevler</h4><span>6 / 24</span></div>
+    <table><thead><tr><th>Kod</th><th>Görev</th><th>Modül</th><th>Atanan</th><th>Durum</th><th>Termin</th></tr></thead><tbody>
+    <tr><td class="mono">CDR-142</td><td>Ödeme akışı entegrasyonu</td><td>Ödeme</td><td><em class="av">EK</em>Elif K.</td><td><span class="st s-pm">PM Onayı Bekliyor</span></td><td class="mono">12 Kas</td></tr><tr><td class="mono">CDR-138</td><td>Kullanıcı profili ekranı</td><td>Hesap</td><td><em class="av">MA</em>Mert A.</td><td><span class="st s-prog">Devam Ediyor</span></td><td class="mono">14 Kas</td></tr><tr><td class="mono">CDR-151</td><td>Bildirim tercihleri API</td><td>Bildirimler</td><td><em class="av">SD</em>Selin D.</td><td><span class="st s-rev">İncelemede</span></td><td class="mono">15 Kas</td></tr><tr><td class="mono">CDR-129</td><td>Onboarding animasyonları</td><td>Hesap</td><td><em class="av">CY</em>Can Y.</td><td><span class="st s-ready">Teslime Hazır</span></td><td class="mono">10 Kas</td></tr><tr><td class="mono">CDR-160</td><td>Raporlama dışa aktarma</td><td>Raporlar</td><td><em class="av">MA</em>Mert A.</td><td><span class="st s-todo">Yapılacak</span></td><td class="mono">20 Kas</td></tr><tr><td class="mono">CDR-133</td><td>Giriş güvenliği (2FA)</td><td>Hesap</td><td><em class="av">EK</em>Elif K.</td><td><span class="st s-rel">Sürümde</span></td><td class="mono">08 Kas</td></tr>
+    </tbody></table></div>
+   <aside class="rail">
+    <div class="card"><div class="card-h"><h4>Müşteri İncelemesi</h4></div>
+     <p class="sm">Sürüm 2.4 · kapsamlı bağlantı</p><p class="sm warn">3 gün 4 saat sonra sona erer</p>
+     <div class="row"><button class="btn ghost">Bağlantıyı Kopyala</button><button class="btn ghost">Yönet</button></div></div>
+    <div class="card"><div class="card-h"><h4>Değişiklik Talebi</h4><span class="mono">CR-07</span></div>
+     <p class="sm">Ödeme sayfasına Apple Pay ekleme · +6 saat</p>
+     <div class="row"><button class="btn pri">Onayla</button><button class="btn ghost">Reddet</button></div></div>
+    <div class="card"><div class="card-h"><h4>Modül İlerlemesi</h4></div>
+     <div class="mod"><span>Hesap</span><div class="bar"><i style="width:80%"></i></div><b class="mono">%80</b></div><div class="mod"><span>Ödeme</span><div class="bar"><i style="width:55%"></i></div><b class="mono">%55</b></div><div class="mod"><span>Bildirimler</span><div class="bar"><i style="width:40%"></i></div><b class="mono">%40</b></div><div class="mod"><span>Raporlar</span><div class="bar"><i style="width:10%"></i></div><b class="mono">%10</b></div></div>
+   </aside>
+  </section>
+ </main>
+</div></div></section>
+<section class="sec"><h2>Karşılama sayfası (Hero)</h2><div class="hero-box"><div class="hnav"><span><span class="logo logo-sm"><svg viewBox="0 0 32 32"><path d="M5 30 V16 a11 11 0 0 1 22 0 V30"/><circle cx="16" cy="22" r="3.2"/></svg>CODR</span></span><nav><a>Özellikler</a><a>Akış</a><a>Müşteri Kararı</a></nav><button class="btn pri">Demoyu İncele</button></div>
+<div class="hero"><div><div class="eyebrow">Küçük yazılım ajansları için</div><h1>Fikirden teslimata, <span>tek bir akış.</span></h1><p>Her aşama kendi rengini taşır: ekip de müşteri de işin nerede olduğunu bir bakışta görür.</p><div class="row"><button class="btn pri">Demoyu İncele</button><button class="btn ghost">Nasıl Çalışır</button></div></div>
+<div class="flow"><svg viewBox="0 0 400 380"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#B9A7FF"/><stop offset="1" stop-color="#2CCB9A"/></linearGradient></defs>
+<path class="trk" d="M30 330 C130 330 90 190 200 190 S290 50 370 50"/><path class="pth" d="M30 330 C130 330 90 190 200 190 S290 50 370 50"/>
+<circle class="gate" cx="30" cy="330" r="16"/><circle class="gate" cx="120" cy="262" r="16"/><circle class="gate" cx="200" cy="190" r="16"/><circle class="gate" cx="290" cy="110" r="16"/><circle class="gate" cx="370" cy="50" r="16" style="fill:#2CCB9A"/>
+<text x="6" y="368">Modül</text><text x="96" y="300">Görev</text><text x="150" y="160">PM Onayı</text><text x="262" y="82">Sürüm</text><text x="300" y="30">Müşteri</text>
+<circle r="9" fill="#FF5A4E"><animateMotion dur="6s" repeatCount="indefinite" path="M30 330 C130 330 90 190 200 190 S290 50 370 50" keyPoints="0;1;1" keyTimes="0;.6;1" calcMode="linear"/></circle></svg></div></div></div></section>
+<section class="sec"><h2>شرح الهوية والحركة</h2><div class="notes"><h3>الهوية</h3><p>كريم دافئ بدل الأبيض البارد، وكل مرحلة من رحلة التسليم لها لون ثابت يتكرر في كل مكان (حالات، بطاقات، مسار). الشعار قوس/بوابة C فيها نقطة تعبر. زوايا مدوّرة كبيرة وأزرار "مضغوطة" بظل سفلي.</p><h3>الحركة</h3><ul><li>نقطة تمشي على مسار التسليم ويُرسم المسار أمامها.</li><li>نقطة الشعار تقفز بلطف، ومؤشر المرحلة ينبض (pulse).</li><li>الأزرار ترتفع وتنضغط مثل زر فعلي. حركة مرحة 150–600ms.</li></ul></div></section>
+</div></body></html>
