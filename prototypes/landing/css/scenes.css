@@ -1,0 +1,403 @@
+/* CODR landing — scene visuals (L9.x). Requires tokens/base/primitives/hero-mock (win__*)/story.
+   Every visual is a static illustration of the product UI (role="img", described by an aria-label from i18n): no controls, no motion.
+   Layout reacts to the width of its own stage (container queries), not to the viewport. LTR in every language. */
+
+/* ============ L9.1  Scene 01 — Planla: the two ways to plan a project ============ */
+.scene__stage--plan,
+.scene__stage--copy,
+.scene__stage--board,
+.scene__stage--review,
+.scene__stage--map,
+.scene__stage--client,
+.scene__stage--vault {
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  place-content: stretch;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.plan { display: grid; gap: var(--space-3); min-width: 0; }
+@container (min-width: 640px) {
+  .plan { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: var(--space-4); }
+}
+.plan__path { min-width: 0; }
+
+/* The "or" tile between the two paths */
+.plan__or {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  min-width: 3rem;
+  height: 3rem;
+  padding-inline: var(--space-2);
+  font: 600 var(--text-xs)/1 var(--font-mono);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: var(--petrol);
+}
+@container (min-width: 640px) { .plan__or { align-self: center; } }
+
+/* Shared check box */
+.plan__box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--petrol);
+}
+.plan__box svg { width: 0.875rem; height: 0.875rem; }
+.is-selected > .plan__box,
+.is-on > .plan__box { background: var(--orange); border-color: var(--orange); }
+
+/* Path A: template list (one selected) */
+.plan__templates { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-2); }
+.plan__tpl {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  font: 700 var(--text-sm)/1.25 var(--font-display);
+  color: var(--ink-2);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.plan__tpl.is-selected { color: var(--petrol); background: var(--orange-soft); border: 2px solid var(--petrol); padding: calc(var(--space-2) - 1px) calc(var(--space-3) - 1px); }
+
+/* Path B: module checklist (six of ten on) */
+.plan__mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--space-2); }
+.plan__mod {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-2);
+  font: 600 var(--text-sm)/1.2 var(--font-body);
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px dashed var(--muted);
+  overflow-wrap: anywhere;
+}
+.plan__mod.is-on { color: #FFFFFF; background: var(--petrol); border: 1px solid var(--petrol); }
+
+.plan__summary {
+  padding-top: var(--space-2);
+  font: 600 var(--text-sm)/1.3 var(--font-mono);
+  color: var(--petrol);
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Both paths lead to the same editable draft */
+.plan__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.plan__result > svg { flex: none; width: 16px; height: 16px; color: var(--petrol); }
+
+/* ============ L9.2  Scene 02 — Modüller: template modules are copied into the project ============ */
+.copyflow { display: grid; gap: var(--space-3); min-width: 0; }
+@container (min-width: 640px) {
+  .copyflow { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: var(--space-4); }
+}
+.copyflow__win { min-width: 0; }
+
+/* The "copied" connector: Petrol arrow tile + label. Points down when stacked, right when side by side. */
+.copyflow__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font: 600 var(--text-xs)/1.2 var(--font-mono);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--petrol);
+}
+.copyflow__arrow { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; color: #FFFFFF; background: var(--petrol); }
+.copyflow__arrow svg { width: 22px; height: 22px; transform: rotate(90deg); }
+@container (min-width: 640px) {
+  .copyflow__link { flex-direction: column; align-self: center; }
+  .copyflow__arrow svg { transform: none; }
+}
+
+/* Module rows */
+.mlist { display: grid; }
+.mrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-1) var(--space-3);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-soft);
+  border-left: 4px solid transparent;
+}
+.mlist--source .mrow { background: var(--bg); }
+.mrow__name { min-width: 0; font: 700 var(--text-sm)/1.25 var(--font-display); color: var(--ink-2); overflow-wrap: anywhere; }
+.mrow__meta { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2); }
+.mrow__count { font: 600 var(--text-sm)/1.3 var(--font-mono); color: var(--petrol); white-space: nowrap; }
+.mrow.is-edited { background: var(--orange-soft); border-left-color: var(--orange); }
+.mrow.is-new { background: var(--ok-bg); border-left-color: var(--ok); }
+
+/* ============ L9.3  Scene 03 — Geliştir: mini Kanban + manual assignment ============ */
+.board { display: grid; gap: var(--space-3); min-width: 0; }
+@container (min-width: 520px) {
+  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--space-2); }
+}
+.kcol {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.kcol__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  font: 600 var(--text-xs)/1.3 var(--font-mono);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--petrol);
+}
+.kcard {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--paper);
+  border: 1px solid var(--petrol);
+}
+.kcard.is-selected { padding: calc(var(--space-3) - 1px); border-width: 2px; }
+.kcard.is-selected::before {                 /* orange corner notch marks the card being assigned */
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: var(--notch-size);
+  height: var(--notch-size);
+  border: var(--notch-weight) solid var(--notch-color);
+  border-right: 0;
+  border-bottom: 0;
+}
+.kcard__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.kcard__key { font: 600 var(--text-xs)/1.3 var(--font-mono); color: var(--muted); }
+.kcard__title { font: 700 var(--text-sm)/1.3 var(--font-display); color: var(--petrol); overflow-wrap: anywhere; }
+.kcard__who { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); line-height: 1.3; color: var(--muted); }
+.avatar--empty { background: transparent; border: 1px dashed var(--muted); }
+
+/* Assignment window: members of the right specialty, one picked by hand */
+.assign__skill { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
+.assign__list { display: grid; gap: var(--space-2); }
+.assign__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.assign__row.is-selected { background: var(--orange-soft); border: 2px solid var(--petrol); padding: calc(var(--space-2) - 1px) calc(var(--space-3) - 1px); }
+.assign__name { flex: 1; min-width: 0; font: 700 var(--text-sm)/1.25 var(--font-display); color: var(--ink-2); overflow-wrap: anywhere; }
+.assign__row.is-selected .assign__name { color: var(--petrol); }
+.assign__load { font: 600 var(--text-xs)/1.3 var(--font-mono); color: var(--muted); text-align: end; }
+.assign__row > .avatar { flex: none; }
+
+/* ============ L9.4  Scene 04 — Yönetici Onayı: "in review" is not "done" ============ */
+.rflow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); min-width: 0; }
+@container (min-width: 520px) { .rflow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); } }
+.rstep {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  font: 700 var(--text-sm)/1.25 var(--font-display);
+  text-align: center;
+  color: var(--petrol);
+  background: var(--paper);
+  border: 1px solid var(--petrol);
+}
+.rstep.is-past { color: #FFFFFF; background: var(--petrol); }
+.rstep.is-current { color: var(--ink); background: var(--orange); border-color: var(--orange); }
+.rstep.is-locked { color: var(--muted); background: var(--bg); border: 2px dashed var(--muted); }
+.rstep svg { flex: none; width: 16px; height: 16px; }
+@container (min-width: 520px) {
+  .rstep:not(:last-child)::after {            /* chevron between steps, drawn with borders (no text) */
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: calc(-1 * var(--space-3) + 1px);
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid var(--petrol);
+    border-right: 2px solid var(--petrol);
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
+.rflow__note { margin-top: calc(-1 * var(--space-2)); font: 600 var(--text-xs)/1.3 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted); text-align: end; }
+
+.review__task { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.review__who { display: inline-flex; align-items: center; gap: var(--space-2); }
+.review__block { display: grid; gap: var(--space-2); }
+.review__label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); font: 600 var(--text-xs)/1.3 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted); }
+.review__count { color: var(--petrol); }
+.clist { display: grid; gap: var(--space-1); }
+.crow { display: flex; align-items: center; gap: var(--space-3); min-height: 2.25rem; padding: var(--space-1) var(--space-2); font-size: var(--text-sm); line-height: 1.35; color: var(--muted); border-bottom: 1px solid var(--line-soft); }
+.crow.is-ok { color: var(--ink-2); }
+.crow.is-ok > .plan__box { background: var(--orange); border-color: var(--orange); }
+.review__reason { padding: var(--space-3); background: var(--orange-soft); border-left: 4px solid var(--orange); }
+.review__reasontext { font-size: var(--text-sm); line-height: 1.45; color: var(--ink); }
+.review__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.rbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  flex: 1 1 8rem;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  font: 700 var(--text-base)/1.2 var(--font-body);
+  text-align: center;
+}
+.rbtn svg { flex: none; width: 16px; height: 16px; }
+.rbtn--back { color: #FFFFFF; background: var(--petrol); border: 2px solid var(--petrol); }              /* the action being taken */
+.rbtn--ok { color: var(--muted); background: var(--bg); border: 2px dashed var(--muted); }               /* not available yet */
+.review__hint { margin-top: calc(-1 * var(--space-2)); font-size: var(--text-xs); line-height: 1.4; color: var(--muted); text-align: end; }
+
+/* ============ L9.5  Scene 05 — Teslimat Haritası: finished tasks alone do not make a release ready ============ */
+.map__head,
+.map__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(4, minmax(2.9rem, 3.75rem));
+  gap: var(--space-1);
+  align-items: center;
+}
+.map__head {
+  padding: 0 var(--space-2) var(--space-2);
+  font: 600 var(--text-xs)/1.2 var(--font-mono);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-soft);
+}
+/* Narrow stage: the module name takes its own full-width line above its four cells (columns keep their headers) */
+@container (max-width: 519px) {
+  .map__head, .map__row { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--space-1); }
+  .map__head span:first-child { display: none; }
+  .map__name { grid-column: 1 / -1; }
+}
+.map__head span { overflow-wrap: anywhere; }
+.map__head span:not(:first-child) { text-align: center; }
+.map__row { min-height: 2.5rem; padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--line-soft); }
+.map__name { min-width: 0; font: 700 var(--text-sm)/1.25 var(--font-display); color: var(--ink-2); overflow-wrap: anywhere; }
+.map__row--total { background: var(--bg); border-top: 2px solid var(--petrol); border-bottom: 0; }
+.map__row--total .map__name { color: var(--petrol); }
+
+.cell {
+  display: grid;
+  place-items: center;
+  min-height: 1.75rem;
+  font: 600 var(--text-xs)/1 var(--font-mono);
+  color: var(--petrol);
+  border: 1px solid transparent;
+}
+.cell svg { width: 14px; height: 14px; }
+.cell--ok { color: #FFFFFF; background: var(--petrol); }                                    /* complete */
+.cell--part { color: var(--ink); background: var(--orange-soft); border-color: var(--orange); }   /* started, not complete */
+.cell--miss { color: var(--bad-text); background: transparent; border: 1px dashed var(--bad); }   /* missing */
+.cell--na { color: var(--muted); }                                                         /* does not apply */
+.cell--tot { font-weight: 700; }
+
+.gate__meter { display: flex; align-items: center; gap: var(--space-3); }
+.gate__pct { flex: none; font: 800 1.5rem/1 var(--font-display); color: var(--petrol); }
+.gate__bar { position: relative; flex: 1; height: 8px; background: var(--concrete); }
+.gate__bar i { position: absolute; inset: 0 auto 0 0; background: var(--orange); }
+.why { display: grid; gap: var(--space-2); }
+.why__row { display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--text-sm); line-height: 1.4; color: var(--ink-2); }
+.why__mark { flex: none; width: 0.75rem; height: 0.75rem; margin-top: 0.3rem; background: var(--bad); }
+.gate__note { font-size: var(--text-sm); line-height: 1.45; color: var(--muted); }
+.gate__note--rule { color: var(--petrol); font-weight: 700; }
+
+/* ============ L9.6  Scene 06 — Müşteri Onayı: scoped, expiring link; three decisions, no account ============ */
+.cust__rel { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+.cust__name { font: 700 var(--text-base)/1.3 var(--font-display); color: var(--petrol); }
+.cust__meta { font: 600 var(--text-xs)/1.3 var(--font-mono); color: var(--muted); }
+.cust__link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); padding: var(--space-2) var(--space-3); background: var(--bg); border: 1px dashed var(--muted); font-size: var(--text-sm); line-height: 1.4; color: var(--ink-2); }
+.cust__link svg { flex: none; width: 16px; height: 16px; color: var(--petrol); }
+.cust__linklabel { font-weight: 700; color: var(--petrol); }
+.cust__expiry { margin-inline-start: auto; color: var(--muted); }
+.scene__stage--client .win { min-width: 0; }
+.scene__stage--client .review__label .badge { max-width: 100%; white-space: normal; }   /* long "required for…" tag may wrap instead of widening the window */
+.copts { display: grid; gap: var(--space-2); }
+.copt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border: 1px solid var(--line-soft); background: #FFFFFF; font-size: var(--text-sm); line-height: 1.4; color: var(--ink-2); }
+.copt .badge { flex: none; }
+.copt__text { flex: 1 1 10rem; min-width: 0; }
+.copt.is-picked { border: 2px solid var(--petrol); }
+@container (min-width: 520px) { .copts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .copt { flex-direction: column; align-items: flex-start; } .copt__text { flex: 0 1 auto; } }
+
+/* ============ L9.7  Scene 07 — Değişiklik Talebi: reuses the scene-4 flow + review window; only the estimate list is new ============ */
+.est { display: grid; margin: 0; }
+.est__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); padding: var(--space-2); border-bottom: 1px solid var(--line-soft); font-size: var(--text-sm); line-height: 1.35; }
+.est__row dt { color: var(--muted); }
+.est__row dd { margin: 0; font-weight: 700; color: var(--petrol); }
+
+/* ============ L9.8  Scene 08 — Proje Arşivi: releases, decisions and documents, read-only ============ */
+.vault__lock { display: inline-flex; align-items: center; gap: var(--space-1); }
+.vault__lock svg { flex: none; width: 14px; height: 14px; color: var(--petrol); }
+.scene__stage--vault .win { min-width: 0; }
+.alist { display: grid; }
+.arow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); min-height: 2.5rem; padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--line-soft); font-size: var(--text-sm); line-height: 1.4; color: var(--ink-2); }
+.arow .badge { flex: none; }
+.arow__key { flex: none; min-width: 2.75rem; font: 700 var(--text-xs)/1.3 var(--font-mono); color: var(--petrol); }
+.arow__text { flex: 1 1 9rem; min-width: 0; overflow-wrap: anywhere; }
+.arow__doc { flex: none; width: 16px; height: 16px; color: var(--petrol); }
+
+/* Arabic glyphs read small at the Latin sizes: lift them (size only) */
+:root:lang(ar) .arow,
+:root:lang(ar) .est__row,
+:root:lang(ar) .copt,
+:root:lang(ar) .cust__link,
+:root:lang(ar) .map__name,
+:root:lang(ar) .why__row,
+:root:lang(ar) .gate__note,
+:root:lang(ar) .map__head,
+:root:lang(ar) .rstep,
+:root:lang(ar) .crow,
+:root:lang(ar) .review__reasontext,
+:root:lang(ar) .rflow__note,
+:root:lang(ar) .review__label,
+:root:lang(ar) .review__hint,
+:root:lang(ar) .kcard__title,
+:root:lang(ar) .kcard__who,
+:root:lang(ar) .assign__skill,
+:root:lang(ar) .assign__name,
+:root:lang(ar) .assign__load,
+:root:lang(ar) .kcol__head { font-size: 0.9375rem; }
+:root:lang(ar) .plan__tpl,
+:root:lang(ar) .plan__mod,
+:root:lang(ar) .plan__summary,
+:root:lang(ar) .plan__result,
+:root:lang(ar) .mrow__name,
+:root:lang(ar) .mrow__count,
+:root:lang(ar) .copyflow__link { font-size: 0.9375rem; }

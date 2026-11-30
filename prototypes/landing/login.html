@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CODR</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0E3B3F">
+<script>/* capability classes before first paint (same rule as index.html): js · motion · has-prop */
+(function (d) {
+  var c = d.documentElement.classList;
+  c.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('motion');
+  if (window.CSS && CSS.registerProperty) c.add('has-prop');
+  /* page transitions: one-shot hand-over flag from the page we came from (set by js/page-transition.js) */
+  try { var pt = sessionStorage.getItem('codr.pt'); sessionStorage.removeItem('codr.pt');
+    if (pt && c.contains('motion')) { var q = pt.split(','), x = +q[0], y = +q[1], s = d.documentElement.style;
+      if (isFinite(x) && isFinite(y)) { s.setProperty('--pt-x', Math.min(100, Math.max(0, x)) + '%'); s.setProperty('--pt-y', Math.min(100, Math.max(0, y)) + '%'); }
+      c.add('pt-hold'); } } catch (e) {}
+})(document);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/primitives.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/page-transition.css">
+<script src="js/i18n.js" defer></script>
+<script src="js/page-transition.js" defer></script>
+<script src="js/login.js" defer></script>
+</head>
+<body class="grid-paper" id="top">
+<div class="pt-curtain" aria-hidden="true"><span class="pt-mark"><i>C</i><i>O</i><i>D</i><i>R</i></span></div>
+<a class="skip-link" href="#main" data-i18n="common.skipToContent"></a>
+
+<header class="site-header" id="site-header">
+  <div class="site-header__bar">
+    <a class="logo" href="index.html" data-i18n-attr="aria-label:nav.ariaHome"><span aria-hidden="true">C</span><span aria-hidden="true">O</span><span aria-hidden="true">D</span><span aria-hidden="true">R</span></a>
+    <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang="tr" lang="tr" aria-pressed="true" data-i18n-attr="aria-label:lang.tr">TR</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false" data-i18n-attr="aria-label:lang.en">EN</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false" data-i18n-attr="aria-label:lang.ar">AR</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" data-pt-enter>
+  <div class="login">
+    <section class="login__intro on-dark" data-pt-item aria-labelledby="login-tagline">
+      <p class="login__tagline" id="login-tagline"><span data-i18n="login.tagline1"></span> <em data-i18n="login.tagline2"></em></p>
+      <p class="login__side" data-i18n="login.side"></p>
+      <ol class="login__steps" aria-hidden="true">
+        <li data-i18n="login.steps.m"></li><li data-i18n="login.steps.g"></li><li data-i18n="login.steps.p"></li><li data-i18n="login.steps.t"></li><li data-i18n="login.steps.c"></li>
+      </ol>
+      <ul class="login__notes">
+        <li class="login__note">
+          <span class="login__note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg></span>
+          <div><b data-i18n="login.invite.title"></b><p data-i18n="login.invite.body"></p></div>
+        </li>
+        <li class="login__note">
+          <span class="login__note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <div><b data-i18n="login.client.title"></b><p data-i18n="login.client.body"></p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="login__panel" data-pt-item aria-labelledby="login-title">
+      <p class="section-head__eyebrow" data-i18n="login.eyebrow"></p>
+      <h1 class="login__title" id="login-title" data-i18n="login.title"></h1>
+      <p class="login__lead" data-i18n="login.lead"></p>
+
+      <div class="login__notice" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8v.01"/></svg>
+        <div><b data-i18n="login.noticeTitle"></b><p data-i18n="login.notice"></p></div>
+      </div>
+
+      <form class="login__form" id="login-form" novalidate data-i18n-attr="aria-label:login.aria">
+        <div class="field">
+          <label class="field__label" for="login-email" data-i18n="login.email"></label>
+          <input class="field__input" id="login-email" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="login-email-err">
+          <p class="field__err" id="login-email-err" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M12 3l10 18H2z"/></svg><span></span></p>
+        </div>
+
+        <div class="field">
+          <div class="field__row">
+            <label class="field__label" for="login-password" data-i18n="login.password"></label>
+            <a class="login__forgot-link" id="login-forgot" href="#" data-i18n="login.forgot" hidden></a>
+          </div>
+          <div class="field__ctl">
+            <input class="field__input" id="login-password" name="password" type="password" autocomplete="current-password" aria-describedby="login-password-err">
+            <button class="field__toggle" id="login-toggle" type="button" aria-pressed="false" aria-controls="login-password">
+              <svg class="icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>
+              <svg class="icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M4 20L20 4"/></svg>
+            </button>
+          </div>
+          <p class="field__err" id="login-password-err" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M12 3l10 18H2z"/></svg><span></span></p>
+        </div>
+
+        <button class="btn btn--lg login__submit" id="login-submit" type="submit"><span data-i18n="login.submit"></span></button>
+
+        <div class="login__alert" id="login-alert" role="alert" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M12 3l10 18H2z"/></svg>
+          <span data-i18n="login.err.inactive"></span>
+        </div>
+      </form>
+
+      <p class="login__back"><a class="btn btn--ghost" href="index.html" data-i18n="common.backHome"></a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer on-dark" id="footer">
+  <div class="site-footer__inner">
+    <div class="foot__brand">
+      <a class="logo" href="index.html" data-i18n-attr="aria-label:nav.ariaHome"><span aria-hidden="true">C</span><span aria-hidden="true">O</span><span aria-hidden="true">D</span><span aria-hidden="true">R</span></a>
+      <p class="foot__tag" data-i18n="footer.tagline"></p>
+    </div>
+    <nav class="foot__col" aria-labelledby="foot-pages">
+      <h2 class="foot__h" id="foot-pages" data-i18n="footer.pages"></h2>
+      <ul class="foot__list foot__list--pages">
+        <li><a class="foot__link" href="index.html#akis" data-i18n="nav.flow"></a></li>
+        <li><a class="foot__link" href="index.html#teslimat" data-i18n="nav.delivery"></a></li>
+        <li><a class="foot__link" href="index.html#roller" data-i18n="nav.roles"></a></li>
+        <li><a class="foot__link" href="index.html#sss" data-i18n="faq.eyebrow"></a></li>
+      </ul>
+    </nav>
+    <nav class="foot__col" aria-labelledby="foot-account">
+      <h2 class="foot__h" id="foot-account" data-i18n="footer.account"></h2>
+      <ul class="foot__list">
+        <li><a class="foot__link" href="login.html" aria-current="page" data-i18n="nav.login"></a></li>
+      </ul>
+    </nav>
+    <div class="foot__col">
+      <h2 class="foot__h" data-i18n="footer.info"></h2>
+      <ul class="foot__list">
+        <li><a class="foot__link" href="iletisim.html" data-i18n="footer.contact"></a></li>
+        <li><a class="foot__link" href="yakinda.html"><span data-i18n="footer.privacy"></span><span class="badge" data-i18n="common.soon"></span></a></li>
+        <li><a class="foot__link" href="yakinda.html"><span data-i18n="footer.terms"></span><span class="badge" data-i18n="common.soon"></span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__bar">
+    <p class="foot__copy" data-i18n="footer.copy"></p>
+    <a class="foot__link foot__top" href="#top"><span data-i18n="footer.top"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+</body>
+</html>

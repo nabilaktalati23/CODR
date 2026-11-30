@@ -1,0 +1,4 @@
+{
+  "_readme": "Address of the real CODR web app (apps/web). The landing never signs anybody in: «Şirket yöneticisi girişi» and «Şifremi unuttum» open the app at this address. Leave appUrl empty when the app is not published yet: both links are then hidden/disabled with an honest sentence, never a dead link. This file is the DEVELOPMENT value. The Cloudflare Pages output gets its own copy from apps/web/scripts/assemblePages.mjs: «/» (the app on this page's own origin) or an https:// address, never localhost.",
+  "appUrl": "http://localhost:5173"
+}

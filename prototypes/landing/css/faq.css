@@ -1,0 +1,42 @@
+/* CODR landing — L11 FAQ. Native <details>/<summary> accordion: keyboard + screen-reader support without JS, no motion of its own. */
+.faq {
+  padding: var(--section-y) clamp(1rem, 4vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+.faq__inner { display: grid; gap: var(--space-6); max-width: 90rem; margin-inline: auto; }
+@media (min-width: 1024px) {
+  .faq__inner { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+  .faq__head { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
+}
+
+.faq__list { display: grid; border-top: 2px solid var(--petrol); }
+.qa { border-bottom: 1px solid var(--line-soft); }
+.qa__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--tap-min);
+  padding: var(--space-4) var(--space-2);
+  font: 700 var(--text-base)/1.4 var(--font-display);
+  color: var(--petrol);
+  cursor: pointer;
+  list-style: none;
+}
+.qa__q::-webkit-details-marker { display: none; }
+.qa__q:hover { background: var(--bg); }
+.qa__mark {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(var(--orange), var(--orange)) center / 100% 2px no-repeat,
+    linear-gradient(var(--orange), var(--orange)) center / 2px 100% no-repeat;
+}
+.qa[open] > .qa__q > .qa__mark { background: linear-gradient(var(--orange), var(--orange)) center / 100% 2px no-repeat; }
+.qa__a { padding: 0 var(--space-2) var(--space-5); }
+.qa__a p { max-width: 62ch; font-size: var(--text-base); line-height: 1.6; color: var(--ink-2); }
+
+/* Arabic glyphs read small at the Latin sizes: lift them (size only) */
+:root:lang(ar) .qa__q { font-size: 1.125rem; }
+:root:lang(ar) .qa__a p { font-size: 1.0625rem; }

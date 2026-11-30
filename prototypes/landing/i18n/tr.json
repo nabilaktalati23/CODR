@@ -1,0 +1,662 @@
+{
+  "meta": {
+    "title": "CODR — Küçük yazılım ekipleri için proje yönetimi",
+    "description": "Görev planlamasından müşteri teslimatına kadar uçtan uca proje yönetim sistemi."
+  },
+  "lang": {
+    "label": "Dil",
+    "tr": "Türkçe",
+    "en": "English",
+    "ar": "العربية"
+  },
+  "common": {
+    "loading": "Yükleniyor…",
+    "soon": "Yakında",
+    "skipToContent": "İçeriğe geç",
+    "backHome": "Ana sayfaya dön"
+  },
+  "hero": {
+    "eyebrow": "Küçük yazılım ekipleri için",
+    "title": "Blueprint'ten teslimata ölçülebilir akış.",
+    "subtitle": "Küçük yazılım ekipleri için tasarlanmış, görev planlamasından müşteri teslimatına kadar uçtan uca proje yönetim sistemi.",
+    "ctaPrimary": "Giriş Yap",
+    "ctaSecondary": "Nasıl Çalışır?",
+    "features": {
+      "templates": "Hazır Şablonlar",
+      "map": "Teslimat Haritası",
+      "review": "Müşteri İncelemesi"
+    }
+  },
+  "mock": {
+    "aria": "Uygulama arayüzü",
+    "modules": {
+      "title": "Modüller · Atlas E-Ticaret",
+      "meta": "6 modül · 48 görev",
+      "m1": {
+        "name": "Kimlik Doğrulama",
+        "count": "8 görev"
+      },
+      "m2": {
+        "name": "Backend API",
+        "count": "11 görev"
+      },
+      "m3": {
+        "name": "Veritabanı",
+        "count": "6 görev"
+      },
+      "m4": {
+        "name": "Katalog",
+        "count": "10 görev"
+      },
+      "m5": {
+        "name": "Ödeme",
+        "count": "9 görev"
+      },
+      "m6": {
+        "name": "Test",
+        "count": "4 görev"
+      }
+    },
+    "readiness": {
+      "title": "Teslim Hazırlığı",
+      "version": "v1.0",
+      "pct": "%72",
+      "tasks": "Görevler",
+      "tasksVal": "31/48",
+      "tests": "Testler",
+      "testsVal": "5/7",
+      "docs": "Doküman",
+      "docsVal": "2/4",
+      "note": "Görevlerin %65'i tamam ≠ teslime hazır"
+    },
+    "task": {
+      "id": "ATL-142",
+      "status": "İncelemede",
+      "title": "Ödeme akışı entegrasyonu",
+      "area": "Backend",
+      "assignee": "MA",
+      "note": "Ölçütler doğrulanmadan tamamlanamaz"
+    },
+    "review": {
+      "title": "Teslimat İncelemesi",
+      "approve": "Onayla",
+      "revise": "Revizyon",
+      "reject": "Reddet",
+      "note": "Hesap yok · 3 gün sonra sona erer"
+    }
+  },
+  "story": {
+    "title": "Plandan arşive tek akış",
+    "lead": "Bir projenin sekiz adımı: planlamadan müşteri onayına, değişiklik talebinden arşive kadar.",
+    "rail": "Akış adımları",
+    "s1": {
+      "title": "Planla",
+      "lead": "Hazır bir şablonla ya da modül seçerek projenin planını çıkarın.",
+      "visual": {
+        "aria": "Proje planlamanın iki yolu",
+        "a": {
+          "title": "Hazır Şablon",
+          "mark": "A",
+          "t1": "Web Uygulaması",
+          "t2": "E-Ticaret",
+          "t3": "Yönetim Paneli",
+          "summary": "6 modül · 48 görev",
+          "note": "Modül ve görevler yayından önce düzenlenebilir"
+        },
+        "or": "veya",
+        "b": {
+          "title": "Modül Seçimi",
+          "mark": "B",
+          "m1": "Açılış sayfası",
+          "m2": "Kimlik Doğrulama",
+          "m3": "Kullanıcı Yönetimi",
+          "m4": "Backend API",
+          "m5": "Veritabanı",
+          "m6": "Katalog",
+          "m7": "Ödeme",
+          "m8": "Panel",
+          "m9": "Test",
+          "m10": "Dağıtım",
+          "summary": "6 modül seçili",
+          "note": "İstediğiniz modülü ekleyin ya da çıkarın"
+        },
+        "result": {
+          "badge": "Taslak",
+          "text": "İki yol da düzenlenebilir bir proje planı taslağı verir; yönetici yayınlamadan önce her şeyi değiştirebilir."
+        }
+      }
+    },
+    "s2": {
+      "title": "Modüller",
+      "lead": "Seçilen modüller ve görevleri projeye kopyalanır; kaynak şablon değişmez.",
+      "visual": {
+        "aria": "Şablondaki modüllerin projeye kopyalanması",
+        "source": {
+          "title": "E-Ticaret şablonu",
+          "state": "Salt okunur",
+          "summary": "6 modül · 48 görev"
+        },
+        "link": "kopyalanır",
+        "project": {
+          "title": "Atlas E-Ticaret",
+          "state": "Düzenlenebilir",
+          "summary": "7 modül · 59 görev"
+        },
+        "m1": "Kimlik Doğrulama",
+        "m2": "Backend API",
+        "m3": "Veritabanı",
+        "m4": "Katalog",
+        "m5": "Ödeme",
+        "m6": "Test",
+        "m7": "Panel",
+        "count": {
+          "s1": "8 görev",
+          "s2": "11 görev",
+          "s3": "6 görev",
+          "s4": "10 görev",
+          "s5": "9 görev",
+          "s6": "4 görev",
+          "p1": "8 görev",
+          "p2": "11 görev",
+          "p3": "6 görev",
+          "p4": "10 görev",
+          "p5": "12 görev",
+          "p6": "6 görev",
+          "p7": "6 görev"
+        },
+        "tag": {
+          "edited": "düzenlendi",
+          "added": "yeni"
+        },
+        "note": "Yönetici yalnızca projenin kopyasını düzenler; kaynak şablon her proje için aynı kalır."
+      }
+    },
+    "s3": {
+      "title": "Geliştir",
+      "lead": "Görevler ekibe atanır; geliştiriciler işi Yapılacak, Devam Ediyor ve İncelemede adımlarıyla ilerletir.",
+      "visual": {
+        "aria": "Görev panosu ve elle görev atama",
+        "col": {
+          "todo": "Yapılacak",
+          "doing": "Devam Ediyor",
+          "review": "İncelemede",
+          "n1": "2",
+          "n2": "2",
+          "n3": "1"
+        },
+        "area": {
+          "fe": "Frontend",
+          "be": "Backend",
+          "db": "Veritabanı"
+        },
+        "t1": {
+          "id": "ATL-146",
+          "title": "Katalog filtreleri",
+          "who": "Atanmadı"
+        },
+        "t2": {
+          "id": "ATL-147",
+          "title": "Sipariş e-postaları"
+        },
+        "t3": {
+          "id": "ATL-143",
+          "title": "Ürün arama API'si"
+        },
+        "t4": {
+          "id": "ATL-145",
+          "title": "Sepet tablosu"
+        },
+        "t5": {
+          "id": "ATL-142",
+          "title": "Ödeme akışı entegrasyonu"
+        },
+        "ini": {
+          "sd": "SD",
+          "ek": "EK",
+          "lk": "LK",
+          "ma": "MA",
+          "cy": "CY",
+          "at": "AT",
+          "nb": "NB"
+        },
+        "assign": {
+          "title": "Atama",
+          "skill": "Uzmanlık"
+        },
+        "people": {
+          "cy": {
+            "name": "Cem Yıldız",
+            "load": "2 açık görev"
+          },
+          "at": {
+            "name": "Ayşe Tan",
+            "load": "4 açık görev"
+          },
+          "nb": {
+            "name": "Nur Bal",
+            "load": "1 açık görev"
+          }
+        },
+        "note": "Atamayı yönetici elle yapar; liste uzmanlığa göre süzülür."
+      }
+    },
+    "s4": {
+      "title": "Yönetici Onayı",
+      "lead": "İncelemedeki iş tamamlanmış sayılmaz; yalnızca yönetici onaylayınca biter, gerekirse nedeniyle geri gönderir.",
+      "visual": {
+        "aria": "Yönetici onayı: incelemedeki görevin onaylanması ya da gerekçeyle geri gönderilmesi",
+        "step": {
+          "todo": "Yapılacak",
+          "doing": "Devam Ediyor",
+          "review": "İncelemede",
+          "done": "Tamamlandı",
+          "locked": "Yalnızca yönetici onayıyla"
+        },
+        "task": {
+          "id": "ATL-142",
+          "title": "Ödeme akışı entegrasyonu",
+          "area": "Backend",
+          "who": "MA"
+        },
+        "review": {
+          "title": "Yönetici İncelemesi"
+        },
+        "crit": {
+          "title": "Kabul ölçütleri",
+          "summary": "2/3 doğrulandı",
+          "c1": "Ödeme sağlayıcısı test ortamında çalışıyor",
+          "c2": "Hata durumları test edildi",
+          "c3": "Dokümantasyon eklendi"
+        },
+        "reason": {
+          "label": "Geri gönderme nedeni",
+          "required": "Zorunlu",
+          "text": "Dokümantasyon eksik; ödeme hata mesajları belgeye eklenmeli."
+        },
+        "act": {
+          "back": "Geri Gönder",
+          "approve": "Onayla",
+          "hint": "Tüm ölçütler doğrulanınca açılır"
+        },
+        "note": {
+          "result": "Geri gönderilen iş Devam Ediyor'a döner; neden kayda geçer ve geliştirici görür.",
+          "dev": "Geliştirici kendi işini onaylayamaz."
+        }
+      }
+    },
+    "s5": {
+      "title": "Teslimat Haritası",
+      "lead": "Görevlerin tamamı bitse bile teslime hazır olmak için test, doküman ve dosya kontrolü de tamamlanmalıdır.",
+      "visual": {
+        "aria": "Teslimat haritası: modül bazında görev, test, doküman ve dosya durumu ve projenin neden teslime hazır olmadığı",
+        "head": {
+          "mod": "Modül",
+          "tasks": "Görev",
+          "tests": "Test",
+          "docs": "Doküman",
+          "files": "Dosya"
+        },
+        "total": "Toplam",
+        "filesTotal": "3/5",
+        "na": "—",
+        "cell": {
+          "t1": "8/8",
+          "t2": "7/11",
+          "t3": "6/6",
+          "t4": "4/10",
+          "t5": "2/9",
+          "t6": "4/4",
+          "e1": "1/1",
+          "e2": "2/2",
+          "e3": "1/1",
+          "e4": "1/2",
+          "e5": "0/1",
+          "d1": "1/1",
+          "d2": "1/1",
+          "d4": "0/1",
+          "d5": "0/1"
+        },
+        "gate": {
+          "title": "Teslimat Kapısı",
+          "status": "Hazır değil",
+          "why": "Neden hazır değil?",
+          "r1": "Test eksik: Katalog, Ödeme",
+          "r2": "Doküman eksik: Katalog, Ödeme",
+          "r3": "Dosya eksik: Katalog, Ödeme",
+          "rule": "Görevlerin tamamı bitse bile eksik kontrol sürümü engeller.",
+          "action": "Sürüm Oluştur",
+          "hint": "Kontroller tamamlanınca açılır"
+        }
+      }
+    },
+    "s6": {
+      "title": "Müşteri Onayı",
+      "lead": "Müşteri hesap açmadan, yalnızca kendisine verilen süreli bağlantıdan sürümü onaylar, revizyon ister ya da reddeder.",
+      "visual": {
+        "aria": "Müşteri onayı: süreli bağlantıdan sürümü onaylama, revizyon isteme veya reddetme",
+        "link": "Süreli bağlantı",
+        "decide": "Kararınız",
+        "opt": {
+          "approve": "Sürüm kabul edilir, teslimat kapanır",
+          "revise": "Yorumla birlikte düzeltme istenir",
+          "reject": "Gerekçeyle reddedilir"
+        },
+        "comment": {
+          "label": "Yorum",
+          "required": "Revizyon ve ret için zorunlu",
+          "text": "Ödeme ekranında KDV satırı eksik."
+        },
+        "note": {
+          "logged": "Karar tarih ve saatiyle kaydedilir; yönetici hemen görür.",
+          "scope": "Bağlantı yalnızca bu sürüm için çalışır; süre dolunca erişim kapanır."
+        }
+      }
+    },
+    "s7": {
+      "title": "Değişiklik Talebi",
+      "lead": "Kapsam dışı talepler tahminle kayda alınır; müşteri onaylamadan yeni iş başlamaz.",
+      "visual": {
+        "aria": "Değişiklik talebi: kapsam dışı istek tahminle kaydedilir, müşteri onaylamadan yeni iş başlamaz",
+        "step": {
+          "request": "Talep",
+          "estimate": "Ön Tahmin",
+          "approval": "Müşteri Onayı",
+          "start": "İş Başlar",
+          "locked": "Yalnızca müşteri onayından sonra"
+        },
+        "head": {
+          "title": "Değişiklik Talebi",
+          "id": "DT-01"
+        },
+        "item": {
+          "title": "Kupon kodu desteği",
+          "scope": "Kapsam dışı"
+        },
+        "est": {
+          "title": "Ön tahmin",
+          "module": "Etkilenen modül",
+          "time": "Tahmini süre",
+          "timeVal": "3 gün",
+          "tasks": "Ek görev",
+          "tasksVal": "4 görev"
+        },
+        "decision": {
+          "label": "Müşteri kararı",
+          "pending": "Bekleniyor",
+          "text": "Onay gelene kadar bu talep için görev açılmaz."
+        },
+        "act": {
+          "start": "İşi Başlat",
+          "hint": "Müşteri onaylayınca açılır"
+        },
+        "note": {
+          "scope": "Talep, onaylı sürümün kapsamını değiştirmez; ayrı bir kayıtta durur.",
+          "rejected": "Reddedilirse talep arşivde kalır, kapsama girmez."
+        }
+      }
+    },
+    "s8": {
+      "title": "Proje Arşivi",
+      "lead": "Sürümler, kararlar ve belgeler proje arşivinde salt okunur olarak saklanır.",
+      "visual": {
+        "aria": "Proje arşivi: sürümler, kararlar ve belgeler salt okunur olarak saklanır",
+        "head": {
+          "title": "Proje Arşivi",
+          "readonly": "Salt okunur"
+        },
+        "group": {
+          "releases": "Sürümler",
+          "decisions": "Kararlar",
+          "docs": "Belgeler"
+        },
+        "rel": {
+          "v1": "Teslim edildi; müşteri onayladı",
+          "v0key": "v0.9",
+          "v0": "Revizyon istendi ve düzeltildi"
+        },
+        "doc": {
+          "d1": "API dokümanı",
+          "d2": "Teslim notları",
+          "d3": "Test raporu"
+        },
+        "note": {
+          "locked": "Arşivdeki kayıtlar düzenlenemez ve silinemez.",
+          "linked": "Belgeler, ilgili sürüm ve kararla birlikte saklanır."
+        }
+      }
+    }
+  },
+  "roles": {
+    "eyebrow": "Roller",
+    "title": "Herkes yalnızca kendi işini görür",
+    "lead": "CODR'da üç iç rol ve hesap açmayan bir dış müşteri vardır. Yetkiler arayüzde değil, sunucuda denetlenir.",
+    "owner": {
+      "name": "Şirket Sahibi / Yönetici",
+      "i1": "Şirket alanını ve çalışan üyeliklerini yönetir",
+      "i2": "Çalışanları davet eder, rollerini belirler",
+      "i3": "Karar kaydını atlayamaz; müşteri onayını gizlice değiştiremez"
+    },
+    "pm": {
+      "name": "Proje Yöneticisi / Takım Lideri",
+      "i1": "Projeyi kurar ve planı yayımlar",
+      "i2": "Görevleri atar, onaylar ya da geri gönderir",
+      "i3": "Sürüm ve müşteri bağlantısı oluşturur"
+    },
+    "dev": {
+      "name": "Geliştirici",
+      "i1": "Kendisine atanan görevleri yürütür",
+      "i2": "Görevi İncelemede'ye taşır",
+      "i3": "Kendi görevini onaylayamaz"
+    },
+    "client": {
+      "name": "Harici Müşteri",
+      "i1": "Süreli bağlantıyla yalnızca tek sürümü ya da tek talebi görür",
+      "i2": "Onaylar, revizyon ister ya da reddeder",
+      "i3": "Çalışan bilgisini ve iç yorumları göremez",
+      "badge": "Hesap yok"
+    },
+    "matrix": {
+      "title": "Kim ne yapabilir?",
+      "head": {
+        "owner": "Sahip",
+        "pm": "PM",
+        "dev": "Geliştirici",
+        "client": "Müşteri"
+      },
+      "yes": "Evet",
+      "cond": "Yetkiyle",
+      "no": "Hayır",
+      "rows": {
+        "r1": "Çalışan davet etme ve rol atama",
+        "r2": "Planı ve görevleri düzenleme (yayından önce)",
+        "r3": "Görev atama",
+        "r4": "Atanan görevi İncelemede'ye taşıma",
+        "r5": "Görevi onaylama ya da geri gönderme",
+        "r6": "Sürüm ve müşteri bağlantısı oluşturma",
+        "r7": "Müşteri kararı verme (geçerli bağlantıyla)"
+      },
+      "note": "Yetkiyle: işlem, şirket sahibi veya proje üyeliği ile açıkça verilmişse yapılabilir."
+    }
+  },
+  "faq": {
+    "eyebrow": "Sık sorulanlar",
+    "title": "Kısa ve açık cevaplar",
+    "lead": "CODR'un ne yaptığını, ne yapmadığını ve kimin neye erişebildiğini özetledik.",
+    "q1": {
+      "q": "CODR kimler için?",
+      "a": "Çalışan sayısı en fazla 15 olan küçük yazılım ajansları için tasarlandı. Büyük kurumlar ya da çok sayıda ekip için bir ürün olarak düşünülmedi."
+    },
+    "q2": {
+      "q": "Genel amaçlı iş takip araçlarından farkı ne?",
+      "a": "CODR her işi takip etmeye çalışmaz; planlamadan müşteri onayına uzanan yazılım teslimat akışına odaklanır. Geniş ve çok amaçlı bir araca ihtiyacınız varsa CODR doğru seçim olmayabilir."
+    },
+    "q3": {
+      "q": "Müşterinin hesap açması gerekiyor mu?",
+      "a": "Hayır. Müşteri, yalnızca tek bir sürüm ya da tek bir değişiklik talebi için verilen süreli bağlantıyla karar verir. Bağlantı tek başına hukuki bir imza anlamına gelmez; karar tarih ve saatiyle kayda geçer."
+    },
+    "q4": {
+      "q": "Geliştirici kendi görevini tamamlandı yapabilir mi?",
+      "a": "Hayır. Geliştirici görevi İncelemede'ye taşır; yalnızca yönetici onaylayabilir ya da nedenini yazarak geri gönderebilir."
+    },
+    "q5": {
+      "q": "Tüm görevler bittiğinde proje teslime hazır olur mu?",
+      "a": "Tek başına olmaz. Test, doküman ve dosya kontrolleri de tamamlanmalıdır; eksik kontrol sürüm oluşturmayı engeller."
+    },
+    "q6": {
+      "q": "Müşteri kapsam dışı bir şey isterse ne olur?",
+      "a": "Talep ayrı bir değişiklik talebi olarak ön tahminle kaydedilir. Müşteri onaylamadan yeni iş başlamaz ve onaylı sürümün kapsamı değişmez."
+    },
+    "q7": {
+      "q": "Her çalışan her projeyi görür mü?",
+      "a": "Hayır. Geliştirici yalnızca üyesi olduğu projelerdeki kendi görevlerini görür; proje yöneticisi de yalnızca üyesi olduğu ya da yetki verilen projelere erişir."
+    },
+    "q8": {
+      "q": "Verilerimiz başka şirketlerle karışır mı?",
+      "a": "Hayır. CODR her şirket için ayrı yönetilen bir kurulum olarak tasarlanmıştır; şirketler arası ortak bir veri alanı ya da pazar yeri yoktur."
+    }
+  },
+  "footer": {
+    "tagline": "Küçük yazılım ajansları için planlamadan müşteri onayına teslimat akışı.",
+    "pages": "Sayfalar",
+    "account": "Hesap",
+    "info": "Bilgi",
+    "contact": "İletişim",
+    "privacy": "Gizlilik",
+    "terms": "Kullanım Şartları",
+    "top": "Başa dön",
+    "copy": "© 2026 CODR"
+  },
+  "nav": {
+    "features": "Özellikler",
+    "flow": "Akış",
+    "delivery": "Teslimat",
+    "roles": "Roller",
+    "security": "Güvenlik",
+    "login": "Giriş Yap",
+    "menuOpen": "Menüyü aç",
+    "menuClose": "Menüyü kapat",
+    "ariaMain": "Ana gezinme",
+    "ariaHome": "CODR ana sayfa",
+    "contact": "İletişim",
+    "faq": "SSS"
+  },
+  "login": {
+    "meta": "Giriş Yap — CODR",
+    "aria": "Giriş formu",
+    "eyebrow": "Hesap girişi",
+    "title": "Giriş Yap",
+    "lead": "CODR hesapları, şirket yöneticisinin gönderdiği davetle açılır.",
+    "invite": {
+      "title": "Yalnızca davetle",
+      "body": "Kayıt formu yoktur. Yöneticiniz sizi davet ettiğinde bağlantı e-postanıza gelir; şifrenizi o bağlantıdan belirlersiniz."
+    },
+    "client": {
+      "title": "Harici müşteri misiniz?",
+      "body": "Müşterilerin hesabı yoktur. Karar vermek için size gönderilen süreli bağlantıyı kullanın."
+    },
+    "card": "Hesabınıza girin",
+    "email": "E-posta",
+    "password": "Şifre",
+    "show": "Şifreyi göster",
+    "hide": "Şifreyi gizle",
+    "submit": "Giriş Yap",
+    "loading": "Giriş yapılıyor…",
+    "forgot": "Şifremi unuttum",
+    "err": {
+      "emailEmpty": "E-posta adresinizi girin.",
+      "emailInvalid": "Geçerli bir e-posta adresi girin.",
+      "passwordEmpty": "Şifrenizi girin.",
+      "inactive": "Giriş henüz etkin değil. Hesap sistemi henüz bağlanmadı; hesaplar yönetici davetiyle açılacak."
+    },
+    "tagline1": "Teslimatın izini",
+    "tagline2": "kaybetme.",
+    "side": "Modülden sürüme, müşteri kararına kadar her adım kayıt altında.",
+    "steps": {
+      "m": "MODÜL",
+      "g": "GÖREV",
+      "p": "PM ONAYI",
+      "t": "TESLİMAT",
+      "c": "MÜŞTERİ"
+    },
+    "notice": "Giriş henüz etkin değil. Hesap sistemi henüz bağlanmadı; hesaplar yönetici davetiyle açılacak.",
+    "noticeTitle": "Durum",
+    "forgotHint": "Şifre sıfırlama, hesap sistemi sayfasında yapılır."
+  },
+  "state": {
+    "meta404": "Sayfa bulunamadı — CODR",
+    "metaSoon": "Yakında — CODR",
+    "notfound": {
+      "eyebrow": "Hata 404",
+      "title": "Aradığınız sayfa bulunamadı",
+      "lead": "Bağlantı eski olabilir ya da adres yanlış yazılmış olabilir. Ana sayfaya dönebilir veya hesabınızla giriş yapabilirsiniz.",
+      "visual": "Hata kodu 404"
+    },
+    "soon": {
+      "eyebrow": "Yakında",
+      "title": "Bu bölüm henüz yayında değil",
+      "lead": "Bu sayfa henüz hazır değil. Şimdilik ana sayfadaki diğer bölümlere göz atabilirsiniz.",
+      "visual": "Yapım aşamasındaki sayfa"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "İletişim — CODR",
+      "description": "CODR hakkında soru sormak ya da ekibiniz için değerlendirme yapmak üzere bize yazın."
+    },
+    "eyebrow": "İletişim",
+    "title": "Bize ulaşın",
+    "lead": "CODR'u ekibiniz için değerlendirmek, bir soru sormak ya da görüş bildirmek için bize yazın.",
+    "tips": {
+      "title": "Yazarken işimizi kolaylaştırın",
+      "t1": {
+        "title": "Ekibinizin büyüklüğü",
+        "body": "CODR en fazla 15 kişilik yazılım ajansları için tasarlandı; ekip büyüklüğünüzü belirtin."
+      },
+      "t2": {
+        "title": "Yönetmek istediğiniz akış",
+        "body": "Planlamadan müşteri teslimatına kadar hangi adımları izlediğinizi kısaca anlatın."
+      },
+      "t3": {
+        "title": "Müşteri onayı",
+        "body": "Müşterinizin işinizi onayladığı bir süreç varsa bundan söz edin."
+      }
+    },
+    "channels": {
+      "title": "Doğrudan ulaşın",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "address": "Adres",
+      "hours": "Çalışma saatleri",
+      "empty": "İletişim bilgileri henüz yayınlanmadı."
+    },
+    "form": {
+      "title": "Mesaj gönderin",
+      "aria": "İletişim formu",
+      "name": "Ad soyad",
+      "email": "E-posta",
+      "company": "Şirket",
+      "optional": "isteğe bağlı",
+      "size": "Ekip büyüklüğü",
+      "sizeChoose": "Seçin",
+      "size1": "1–5 kişi",
+      "size2": "6–10 kişi",
+      "size3": "11–15 kişi",
+      "size4": "15'ten fazla",
+      "topic": "Konu",
+      "topic1": "Genel soru",
+      "topic2": "Ekibim için değerlendirme",
+      "topic3": "Kurulum ve veriler",
+      "topic4": "Diğer",
+      "message": "Mesajınız",
+      "submit": "Mesajı gönder",
+      "sending": "Gönderiliyor…"
+    },
+    "err": {
+      "name": "Adınızı girin.",
+      "emailEmpty": "E-posta adresinizi girin.",
+      "emailInvalid": "Geçerli bir e-posta adresi girin.",
+      "message": "Mesajınızı yazın (en az 10 karakter).",
+      "inactive": "Mesaj gönderimi henüz etkin değil. Yazdıklarınız hiçbir yere gönderilmedi."
+    }
+  }
+}

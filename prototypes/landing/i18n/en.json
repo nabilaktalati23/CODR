@@ -1,0 +1,663 @@
+{
+  "_draft": true,
+  "meta": {
+    "title": "CODR — Project management for small software teams",
+    "description": "An end-to-end project management system, from task planning to client delivery."
+  },
+  "lang": {
+    "label": "Language",
+    "tr": "Türkçe",
+    "en": "English",
+    "ar": "العربية"
+  },
+  "common": {
+    "loading": "Loading…",
+    "soon": "Coming soon",
+    "skipToContent": "Skip to content",
+    "backHome": "Back to home"
+  },
+  "hero": {
+    "eyebrow": "For small software teams",
+    "title": "A measurable flow, from blueprint to delivery.",
+    "subtitle": "An end-to-end project management system designed for small software teams, from task planning to client delivery.",
+    "ctaPrimary": "Log in",
+    "ctaSecondary": "How it works",
+    "features": {
+      "templates": "Ready-made Templates",
+      "map": "Delivery Map",
+      "review": "Client Review"
+    }
+  },
+  "mock": {
+    "aria": "Application interface",
+    "modules": {
+      "title": "Modules · Atlas E-Commerce",
+      "meta": "6 modules · 48 tasks",
+      "m1": {
+        "name": "Authentication",
+        "count": "8 tasks"
+      },
+      "m2": {
+        "name": "Backend API",
+        "count": "11 tasks"
+      },
+      "m3": {
+        "name": "Database",
+        "count": "6 tasks"
+      },
+      "m4": {
+        "name": "Catalog",
+        "count": "10 tasks"
+      },
+      "m5": {
+        "name": "Payment",
+        "count": "9 tasks"
+      },
+      "m6": {
+        "name": "Testing",
+        "count": "4 tasks"
+      }
+    },
+    "readiness": {
+      "title": "Delivery Readiness",
+      "version": "v1.0",
+      "pct": "72%",
+      "tasks": "Tasks",
+      "tasksVal": "31/48",
+      "tests": "Tests",
+      "testsVal": "5/7",
+      "docs": "Docs",
+      "docsVal": "2/4",
+      "note": "65% of tasks done ≠ ready to deliver"
+    },
+    "task": {
+      "id": "ATL-142",
+      "status": "In review",
+      "title": "Payment flow integration",
+      "area": "Backend",
+      "assignee": "MA",
+      "note": "Cannot be completed until criteria are verified"
+    },
+    "review": {
+      "title": "Delivery Review",
+      "approve": "Approve",
+      "revise": "Revision",
+      "reject": "Reject",
+      "note": "No account · expires in 3 days"
+    }
+  },
+  "story": {
+    "title": "One flow, from plan to archive",
+    "lead": "The eight steps of a project, from planning to client approval, change requests and the archive.",
+    "rail": "Workflow steps",
+    "s1": {
+      "title": "Plan",
+      "lead": "Plan the project from a ready-made template or by picking the modules you need.",
+      "visual": {
+        "aria": "The two ways to plan a project",
+        "a": {
+          "title": "Ready-made Template",
+          "mark": "A",
+          "t1": "Web App",
+          "t2": "E-Commerce",
+          "t3": "Admin Dashboard",
+          "summary": "6 modules · 48 tasks",
+          "note": "Modules and tasks stay editable until publishing"
+        },
+        "or": "or",
+        "b": {
+          "title": "Module Selection",
+          "mark": "B",
+          "m1": "Landing page",
+          "m2": "Authentication",
+          "m3": "User Management",
+          "m4": "Backend API",
+          "m5": "Database",
+          "m6": "Catalog",
+          "m7": "Payment",
+          "m8": "Dashboard",
+          "m9": "Testing",
+          "m10": "Deployment",
+          "summary": "6 modules selected",
+          "note": "Add or remove any module"
+        },
+        "result": {
+          "badge": "Draft",
+          "text": "Both ways produce an editable project plan draft; the manager can change anything before publishing."
+        }
+      }
+    },
+    "s2": {
+      "title": "Modules",
+      "lead": "The chosen modules and their tasks are copied into the project; the source template never changes.",
+      "visual": {
+        "aria": "Copying the template's modules into a project",
+        "source": {
+          "title": "E-Commerce template",
+          "state": "Read-only",
+          "summary": "6 modules · 48 tasks"
+        },
+        "link": "copied",
+        "project": {
+          "title": "Atlas E-Commerce",
+          "state": "Editable",
+          "summary": "7 modules · 59 tasks"
+        },
+        "m1": "Authentication",
+        "m2": "Backend API",
+        "m3": "Database",
+        "m4": "Catalog",
+        "m5": "Payment",
+        "m6": "Testing",
+        "m7": "Dashboard",
+        "count": {
+          "s1": "8 tasks",
+          "s2": "11 tasks",
+          "s3": "6 tasks",
+          "s4": "10 tasks",
+          "s5": "9 tasks",
+          "s6": "4 tasks",
+          "p1": "8 tasks",
+          "p2": "11 tasks",
+          "p3": "6 tasks",
+          "p4": "10 tasks",
+          "p5": "12 tasks",
+          "p6": "6 tasks",
+          "p7": "6 tasks"
+        },
+        "tag": {
+          "edited": "edited",
+          "added": "new"
+        },
+        "note": "The manager edits only the project's copy; the source template stays the same for every project."
+      }
+    },
+    "s3": {
+      "title": "Build",
+      "lead": "Tasks are assigned to the team; developers move work through To do, In progress and In review.",
+      "visual": {
+        "aria": "Task board and manual assignment",
+        "col": {
+          "todo": "To do",
+          "doing": "In progress",
+          "review": "In review",
+          "n1": "2",
+          "n2": "2",
+          "n3": "1"
+        },
+        "area": {
+          "fe": "Frontend",
+          "be": "Backend",
+          "db": "Database"
+        },
+        "t1": {
+          "id": "ATL-146",
+          "title": "Catalog filters",
+          "who": "Unassigned"
+        },
+        "t2": {
+          "id": "ATL-147",
+          "title": "Order emails"
+        },
+        "t3": {
+          "id": "ATL-143",
+          "title": "Product search API"
+        },
+        "t4": {
+          "id": "ATL-145",
+          "title": "Cart table"
+        },
+        "t5": {
+          "id": "ATL-142",
+          "title": "Payment flow integration"
+        },
+        "ini": {
+          "sd": "SD",
+          "ek": "EK",
+          "lk": "LK",
+          "ma": "MA",
+          "cy": "CY",
+          "at": "AT",
+          "nb": "NB"
+        },
+        "assign": {
+          "title": "Assignment",
+          "skill": "Specialty"
+        },
+        "people": {
+          "cy": {
+            "name": "Cem Yıldız",
+            "load": "2 open tasks"
+          },
+          "at": {
+            "name": "Ayşe Tan",
+            "load": "4 open tasks"
+          },
+          "nb": {
+            "name": "Nur Bal",
+            "load": "1 open task"
+          }
+        },
+        "note": "The manager assigns by hand; the list is filtered by specialty."
+      }
+    },
+    "s4": {
+      "title": "Manager Approval",
+      "lead": "Work in review does not count as done; it is finished only when the manager approves it, or sent back with a reason.",
+      "visual": {
+        "aria": "Manager approval: approving a task in review, or sending it back with a reason",
+        "step": {
+          "todo": "To do",
+          "doing": "In progress",
+          "review": "In review",
+          "done": "Done",
+          "locked": "Only with manager approval"
+        },
+        "task": {
+          "id": "ATL-142",
+          "title": "Payment flow integration",
+          "area": "Backend",
+          "who": "MA"
+        },
+        "review": {
+          "title": "Manager Review"
+        },
+        "crit": {
+          "title": "Acceptance criteria",
+          "summary": "2/3 verified",
+          "c1": "Payment provider works in the test environment",
+          "c2": "Error cases tested",
+          "c3": "Documentation added"
+        },
+        "reason": {
+          "label": "Reason for sending back",
+          "required": "Required",
+          "text": "Documentation is missing; the payment error messages must be added to the doc."
+        },
+        "act": {
+          "back": "Send back",
+          "approve": "Approve",
+          "hint": "Available once every criterion is verified"
+        },
+        "note": {
+          "result": "A task sent back returns to In progress; the reason is recorded and the developer sees it.",
+          "dev": "A developer cannot approve their own task."
+        }
+      }
+    },
+    "s5": {
+      "title": "Delivery Map",
+      "lead": "Even when every task is done, tests, documents and files must be checked before the project is ready to deliver.",
+      "visual": {
+        "aria": "Delivery map: task, test, document and file status per module, and why the project is not ready to deliver",
+        "head": {
+          "mod": "Module",
+          "tasks": "Tasks",
+          "tests": "Tests",
+          "docs": "Docs",
+          "files": "Files"
+        },
+        "total": "Total",
+        "filesTotal": "3/5",
+        "na": "—",
+        "cell": {
+          "t1": "8/8",
+          "t2": "7/11",
+          "t3": "6/6",
+          "t4": "4/10",
+          "t5": "2/9",
+          "t6": "4/4",
+          "e1": "1/1",
+          "e2": "2/2",
+          "e3": "1/1",
+          "e4": "1/2",
+          "e5": "0/1",
+          "d1": "1/1",
+          "d2": "1/1",
+          "d4": "0/1",
+          "d5": "0/1"
+        },
+        "gate": {
+          "title": "Delivery Gate",
+          "status": "Not ready",
+          "why": "Why not ready?",
+          "r1": "Tests missing: Catalog, Payment",
+          "r2": "Docs missing: Catalog, Payment",
+          "r3": "Files missing: Catalog, Payment",
+          "rule": "Even when every task is done, a missing check blocks the release.",
+          "action": "Create Release",
+          "hint": "Unlocks when every check passes"
+        }
+      }
+    },
+    "s6": {
+      "title": "Client Approval",
+      "lead": "With no account, the client approves, requests a revision or rejects the release from a time-limited link made just for them.",
+      "visual": {
+        "aria": "Client approval: approving, requesting a revision of or rejecting a release through a time-limited link",
+        "link": "Time-limited link",
+        "decide": "Your decision",
+        "opt": {
+          "approve": "The release is accepted and delivery closes",
+          "revise": "Changes are requested with a comment",
+          "reject": "Rejected with a reason"
+        },
+        "comment": {
+          "label": "Comment",
+          "required": "Required for revision and rejection",
+          "text": "The payment screen is missing the VAT line."
+        },
+        "note": {
+          "logged": "The decision is recorded with its date and time; the manager sees it right away.",
+          "scope": "The link works for this release only; access closes when it expires."
+        }
+      }
+    },
+    "s7": {
+      "title": "Change Request",
+      "lead": "Out-of-scope requests are logged with an estimate; no new work starts before the client approves.",
+      "visual": {
+        "aria": "Change request: an out-of-scope request is recorded with an estimate, and no new work starts before the client approves",
+        "step": {
+          "request": "Request",
+          "estimate": "Estimate",
+          "approval": "Client Approval",
+          "start": "Work Starts",
+          "locked": "Only after client approval"
+        },
+        "head": {
+          "title": "Change Request",
+          "id": "CR-01"
+        },
+        "item": {
+          "title": "Coupon code support",
+          "scope": "Out of scope"
+        },
+        "est": {
+          "title": "Preliminary estimate",
+          "module": "Affected module",
+          "time": "Estimated time",
+          "timeVal": "3 days",
+          "tasks": "Extra tasks",
+          "tasksVal": "4 tasks"
+        },
+        "decision": {
+          "label": "Client decision",
+          "pending": "Pending",
+          "text": "No tasks are opened for this request until the approval arrives."
+        },
+        "act": {
+          "start": "Start Work",
+          "hint": "Unlocks when the client approves"
+        },
+        "note": {
+          "scope": "The request does not change the scope of the approved release; it sits in a separate record.",
+          "rejected": "If rejected, the request stays in the archive and does not enter the scope."
+        }
+      }
+    },
+    "s8": {
+      "title": "Project Archive",
+      "lead": "Releases, decisions and documents are kept read-only in the project archive.",
+      "visual": {
+        "aria": "Project archive: releases, decisions and documents are kept read-only",
+        "head": {
+          "title": "Project Archive",
+          "readonly": "Read-only"
+        },
+        "group": {
+          "releases": "Releases",
+          "decisions": "Decisions",
+          "docs": "Documents"
+        },
+        "rel": {
+          "v1": "Delivered; the client approved",
+          "v0key": "v0.9",
+          "v0": "Revision requested and fixed"
+        },
+        "doc": {
+          "d1": "API documentation",
+          "d2": "Delivery notes",
+          "d3": "Test report"
+        },
+        "note": {
+          "locked": "Records in the archive cannot be edited or deleted.",
+          "linked": "Documents are kept together with their release and decision."
+        }
+      }
+    }
+  },
+  "roles": {
+    "eyebrow": "Roles",
+    "title": "Everyone sees only their own work",
+    "lead": "CODR has three internal roles and one external client who never gets an account. Permissions are checked on the server, not in the interface.",
+    "owner": {
+      "name": "Company Owner / Admin",
+      "i1": "Manages the company space and employee memberships",
+      "i2": "Invites employees and sets their roles",
+      "i3": "Cannot bypass the decision record or quietly change a client approval"
+    },
+    "pm": {
+      "name": "Project Manager / Team Leader",
+      "i1": "Sets up the project and publishes the plan",
+      "i2": "Assigns tasks, approves them or sends them back",
+      "i3": "Creates releases and client links"
+    },
+    "dev": {
+      "name": "Developer",
+      "i1": "Works on the tasks assigned to them",
+      "i2": "Moves a task to In review",
+      "i3": "Cannot approve their own task"
+    },
+    "client": {
+      "name": "External Client",
+      "i1": "Sees one release or one request through a time-limited link",
+      "i2": "Approves, requests a revision or rejects",
+      "i3": "Cannot see employee details or internal comments",
+      "badge": "No account"
+    },
+    "matrix": {
+      "title": "Who can do what?",
+      "head": {
+        "owner": "Owner",
+        "pm": "PM",
+        "dev": "Developer",
+        "client": "Client"
+      },
+      "yes": "Yes",
+      "cond": "If granted",
+      "no": "No",
+      "rows": {
+        "r1": "Invite employees and assign roles",
+        "r2": "Edit the plan and tasks (before publishing)",
+        "r3": "Assign tasks",
+        "r4": "Move an assigned task to In review",
+        "r5": "Approve a task or send it back",
+        "r6": "Create releases and client links",
+        "r7": "Give a client decision (through a valid link)"
+      },
+      "note": "If granted: the action is allowed when the company owner or the project membership explicitly grants it."
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Short, plain answers",
+    "lead": "What CODR does, what it does not do, and who can reach what.",
+    "q1": {
+      "q": "Who is CODR for?",
+      "a": "It is designed for small software agencies with at most 15 employees. It is not meant as a product for large organisations or many teams."
+    },
+    "q2": {
+      "q": "How is it different from general-purpose work trackers?",
+      "a": "CODR does not try to track every kind of work; it focuses on the software delivery flow from planning to client approval. If you need a broad, multi-purpose tool, CODR may not be the right choice."
+    },
+    "q3": {
+      "q": "Does the client need an account?",
+      "a": "No. The client decides through a time-limited link given for one release or one change request only. The link alone is not a legal signature; the decision is recorded with its date and time."
+    },
+    "q4": {
+      "q": "Can a developer mark their own task as done?",
+      "a": "No. A developer moves the task to In review; only a manager can approve it or send it back with a written reason."
+    },
+    "q5": {
+      "q": "Is the project ready to deliver once every task is done?",
+      "a": "Not by itself. Tests, documents and file checks must also be complete; a missing check blocks creating the release."
+    },
+    "q6": {
+      "q": "What happens if the client asks for something out of scope?",
+      "a": "The request is recorded as a separate change request with a preliminary estimate. No new work starts until the client approves, and the scope of the approved release does not change."
+    },
+    "q7": {
+      "q": "Does every employee see every project?",
+      "a": "No. A developer sees only their own tasks in projects they belong to; a project manager reaches only the projects they are a member of or have been given access to."
+    },
+    "q8": {
+      "q": "Is our data mixed with other companies?",
+      "a": "No. CODR is designed as a separately managed installation for each company; there is no shared data space or marketplace between companies."
+    }
+  },
+  "footer": {
+    "tagline": "A delivery flow for small software agencies, from planning to client approval.",
+    "pages": "Pages",
+    "account": "Account",
+    "info": "Information",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms of Use",
+    "top": "Back to top",
+    "copy": "© 2026 CODR"
+  },
+  "nav": {
+    "features": "Features",
+    "flow": "Workflow",
+    "delivery": "Delivery",
+    "roles": "Roles",
+    "security": "Security",
+    "login": "Log in",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "ariaMain": "Main navigation",
+    "ariaHome": "CODR home",
+    "contact": "Contact",
+    "faq": "FAQ"
+  },
+  "login": {
+    "meta": "Sign in — CODR",
+    "aria": "Sign-in form",
+    "eyebrow": "Account sign-in",
+    "title": "Sign in",
+    "lead": "CODR accounts are opened by an invitation from the company administrator.",
+    "invite": {
+      "title": "By invitation only",
+      "body": "There is no sign-up form. When your administrator invites you, the link arrives by e-mail and you set your password from it."
+    },
+    "client": {
+      "title": "Are you an external client?",
+      "body": "Clients have no account. Use the time-limited link you were sent to make your decision."
+    },
+    "card": "Sign in to your account",
+    "email": "E-mail",
+    "password": "Password",
+    "show": "Show password",
+    "hide": "Hide password",
+    "submit": "Sign in",
+    "loading": "Signing in…",
+    "forgot": "Forgot password",
+    "err": {
+      "emailEmpty": "Enter your e-mail address.",
+      "emailInvalid": "Enter a valid e-mail address.",
+      "passwordEmpty": "Enter your password.",
+      "inactive": "Sign-in is not active yet. The account system is not connected yet; accounts will be opened by invitation from the manager."
+    },
+    "tagline1": "Never lose track",
+    "tagline2": "of a delivery.",
+    "side": "From module to release to the client’s decision, every step is on record.",
+    "steps": {
+      "m": "MODULE",
+      "g": "TASK",
+      "p": "PM APPROVAL",
+      "t": "DELIVERY",
+      "c": "CLIENT"
+    },
+    "notice": "Sign-in is not active yet. The account system is not connected yet; accounts will be opened by invitation from the manager.",
+    "noticeTitle": "Status",
+    "forgotHint": "Password reset is done on the account system page."
+  },
+  "state": {
+    "meta404": "Page not found — CODR",
+    "metaSoon": "Coming soon — CODR",
+    "notfound": {
+      "eyebrow": "Error 404",
+      "title": "The page you are looking for was not found",
+      "lead": "The link may be old or the address may be mistyped. You can return to the home page or sign in to your account.",
+      "visual": "Error code 404"
+    },
+    "soon": {
+      "eyebrow": "Coming soon",
+      "title": "This section is not live yet",
+      "lead": "This page is not ready yet. For now you can browse the other sections on the home page.",
+      "visual": "A page under construction"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact — CODR",
+      "description": "Write to us to ask a question about CODR or to evaluate it for your team."
+    },
+    "eyebrow": "Contact",
+    "title": "Get in touch",
+    "lead": "Write to us to evaluate CODR for your team, ask a question or share feedback.",
+    "tips": {
+      "title": "Help us help you",
+      "t1": {
+        "title": "Your team size",
+        "body": "CODR is designed for software agencies of up to 15 people; tell us how big your team is."
+      },
+      "t2": {
+        "title": "The flow you want to manage",
+        "body": "Briefly describe the steps you follow from planning to client delivery."
+      },
+      "t3": {
+        "title": "Client approval",
+        "body": "Mention it if a client signs off on your work."
+      }
+    },
+    "channels": {
+      "title": "Reach us directly",
+      "email": "E-mail",
+      "phone": "Phone",
+      "address": "Address",
+      "hours": "Opening hours",
+      "empty": "Contact details have not been published yet."
+    },
+    "form": {
+      "title": "Send a message",
+      "aria": "Contact form",
+      "name": "Full name",
+      "email": "E-mail",
+      "company": "Company",
+      "optional": "optional",
+      "size": "Team size",
+      "sizeChoose": "Choose",
+      "size1": "1–5 people",
+      "size2": "6–10 people",
+      "size3": "11–15 people",
+      "size4": "More than 15",
+      "topic": "Topic",
+      "topic1": "General question",
+      "topic2": "Evaluation for my team",
+      "topic3": "Setup and data",
+      "topic4": "Other",
+      "message": "Your message",
+      "submit": "Send message",
+      "sending": "Sending…"
+    },
+    "err": {
+      "name": "Enter your name.",
+      "emailEmpty": "Enter your e-mail address.",
+      "emailInvalid": "Enter a valid e-mail address.",
+      "message": "Write your message (at least 10 characters).",
+      "inactive": "Sending messages is not active yet. Nothing you wrote has been sent anywhere."
+    }
+  }
+}

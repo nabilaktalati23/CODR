@@ -1,0 +1,7 @@
+/* CODR landing — web fonts (L1). Kept separate so base.css rules never wait on the font request.
+   Link order in every page <head>: tokens.css → fonts.css → base.css.
+   Pages should also add: <link rel="preconnect" href="https://fonts.googleapis.com"> and
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>.
+   Latin: Bricolage Grotesque / Nunito Sans / IBM Plex Mono · Arabic: IBM Plex Sans Arabic (via :lang(ar) in tokens.css).
+   Google Fonts serves latin-ext automatically (needed for Turkish İ ı Ş ş Ğ ğ). */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap');

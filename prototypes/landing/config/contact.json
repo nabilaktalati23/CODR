@@ -1,0 +1,7 @@
+{
+  "_readme": "Real contact details are entered HERE by the owner; nothing is invented. Every field is optional: a field left as an empty string is simply not shown. When all of them are empty the page shows «İletişim bilgileri henüz yayınlanmadı» instead. Values are rendered as plain text (never as HTML); `email` becomes a mailto: link and `phone` a tel: link only if they look valid.",
+  "email": "",
+  "phone": "",
+  "address": "",
+  "hours": ""
+}

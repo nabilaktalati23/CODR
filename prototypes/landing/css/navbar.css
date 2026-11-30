@@ -1,0 +1,184 @@
+/* CODR landing — Navbar + Language Switcher (L4). Requires tokens/base/primitives.
+   Breakpoint: hamburger below 960px (owner decision). Direction stays LTR in every language. */
+
+:root { --header-h: 4rem; }
+@media (min-width: 960px) { :root { --header-h: 4.5rem; } }
+
+/* Skip link (first focusable element) */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: -9999px;
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--petrol);
+}
+.skip-link:focus { left: var(--space-2); }
+
+/* ---- Header shell ---- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.site-header.is-scrolled {
+  border-bottom-color: var(--petrol);
+  box-shadow: 0 4px 0 rgba(14, 59, 63, 0.08);   /* flat offset, no blur */
+}
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--header-h);
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 4.5rem);
+}
+
+/* ---- Logo: four square tiles (brand, fixed font regardless of locale) ---- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);   /* the four tiles stay small; the link's hit area is 44px tall (was 18px: below WCAG 2.2 target size) */
+  gap: 3px;
+  margin-right: auto;
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
+.logo span {
+  display: grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  background: var(--petrol);
+  color: var(--bg);
+  font: 700 0.6em 'Bricolage Grotesque', system-ui, sans-serif;
+}
+.logo span:nth-child(2) { background: var(--orange); color: var(--ink); }
+@media (min-width: 960px) { .logo { font-size: 1.875rem; } }
+
+/* ---- Links (mobile: dropdown panel; desktop: inline) ---- */
+.site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: var(--space-3) clamp(1rem, 4vw, 4.5rem) var(--space-5);
+  background: var(--paper);
+  border-bottom: 1px solid var(--petrol);
+  box-shadow: 0 6px 0 rgba(14, 59, 63, 0.1);
+}
+.site-nav.is-open { display: block; }
+
+.site-nav__links a {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: var(--space-3);
+  font: 700 var(--text-base)/1.2 var(--font-body);
+  color: var(--ink-2);
+  text-decoration: none;
+  border-left: 4px solid transparent;
+  border-bottom: 1px solid var(--line-soft);
+}
+.site-nav__links a[aria-current] { color: var(--petrol); border-left-color: var(--orange); }
+@media (hover: hover) { .site-nav__links a:hover { background: var(--concrete); color: var(--petrol); } }
+.site-nav__login { width: 100%; margin-top: var(--space-4); }
+
+/* ---- Language switcher ---- */
+.lang-switch { display: flex; gap: 6px; }
+.lang-switch button {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  font: 600 0.8125rem/1 var(--font-mono);
+  color: var(--petrol);
+  background: transparent;
+  border: 1px solid var(--petrol);
+  border-radius: var(--radius-0);
+}
+.lang-switch button[aria-pressed="true"] { color: #FFFFFF; background: var(--petrol); }
+@media (hover: hover) {
+  .lang-switch button[aria-pressed="false"]:hover { background: var(--concrete); }
+}
+
+/* ---- Menu toggle (mobile only) ---- */
+.site-header__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  color: var(--petrol);
+  background: transparent;
+  border: 1px solid var(--petrol);
+  border-radius: var(--radius-0);
+}
+.site-header__toggle svg { width: 22px; height: 22px; }
+.site-header__toggle .icon-close,
+.site-header__toggle[aria-expanded="true"] .icon-open { display: none; }
+.site-header__toggle[aria-expanded="true"] .icon-close { display: block; }
+.site-header__toggle[aria-expanded="true"] { color: #FFFFFF; background: var(--petrol); }
+
+.site-header__login { display: none; }
+
+/* ---- Desktop ≥ 960px ---- */
+@media (min-width: 960px) {
+  .site-header__toggle { display: none; }
+  .site-header__login { display: inline-flex; }
+  .site-nav {
+    display: block;
+    position: static;
+    flex: 1;
+    margin-left: var(--space-6);
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .site-nav__login { display: none; }
+  .site-nav__links { display: flex; gap: var(--space-6); }
+  .site-nav__links a {
+    min-height: var(--tap-min);
+    padding-inline: 0;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+  }
+  .site-nav__links a[aria-current] { border-bottom-color: var(--orange); }
+  @media (hover: hover) {
+    .site-nav__links a:hover { background: none; border-bottom-color: var(--petrol); }
+  }
+}
+
+/* ---- Two groups (owner request): the SECTIONS (Akış · Teslimat · Roller · SSS) sit beside the logo; the secondary «İletişim»
+        is set apart behind a hairline in the right-hand cluster, before the language switch and the login button.
+        Mobile: one panel, the secondary link closes the list with a little air above it. The desktop and panel copies
+        mirror the login-button pattern (only one is displayed at any width). ---- */
+.site-header__contact { display: none; }
+.site-nav__more { margin-top: var(--space-3); }
+.site-nav__more a { font-weight: 600; color: var(--muted); }
+@media (min-width: 960px) {
+  .site-nav__more { display: none; }
+  .site-header__contact {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    margin-left: var(--space-1);
+    padding-left: var(--space-5);
+    font: 700 var(--text-base)/1.2 var(--font-body);
+    color: var(--ink-2);
+    text-decoration: none;
+    border-left: 1px solid var(--line);
+  }
+  .site-header__contact[aria-current="page"] { color: var(--petrol); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  @media (hover: hover) { .site-header__contact:hover { color: var(--petrol); text-decoration: underline; text-decoration-color: var(--petrol); text-underline-offset: 8px; } }
+}
+@media (min-width: 960px) and (max-width: 1199px) { .site-nav__links { gap: var(--space-5); } }
+
+/* Sticky header must not cover anchor targets */
+[id] { scroll-margin-top: var(--header-h); }

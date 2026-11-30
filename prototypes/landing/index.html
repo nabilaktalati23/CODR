@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CODR</title>
+<meta name="description" content="Görev planlamasından müşteri teslimatına kadar uçtan uca proje yönetim sistemi.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0E3B3F">
+<script>/* L7: capability classes before first paint (no flash).
+   js · motion (OS does not ask for reduced motion, OR the URL has ?motion=on) · motion-forced (?motion=on preview) · has-prop (@property) */
+(function (d) {
+  var c = d.documentElement.classList;
+  var forced = /[?&]motion=on(&|$)/.test(location.search);
+  c.add('js');
+  if (forced) c.add('motion-forced');
+  if (forced || !matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('motion');
+  if (window.CSS && CSS.registerProperty) c.add('has-prop');
+  /* page transitions: one-shot hand-over flag from the page we came from (set by js/page-transition.js) */
+  try { var pt = sessionStorage.getItem('codr.pt'); sessionStorage.removeItem('codr.pt');
+    if (pt && c.contains('motion')) { var q = pt.split(','), x = +q[0], y = +q[1], s = d.documentElement.style;
+      if (isFinite(x) && isFinite(y)) { s.setProperty('--pt-x', Math.min(100, Math.max(0, x)) + '%'); s.setProperty('--pt-y', Math.min(100, Math.max(0, y)) + '%'); }
+      c.add('pt-hold'); } } catch (e) {}
+})(document);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/primitives.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/hero-mock.css">
+<link rel="stylesheet" href="css/hero-motion.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/roles.css">
+<link rel="stylesheet" href="css/faq.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/reveal.css">
+<link rel="stylesheet" href="css/page-transition.css">
+<script src="js/i18n.js" defer></script>
+<script src="js/page-transition.js" defer></script>
+<script src="js/navbar.js" defer></script>
+<script src="js/hero-motion.js" defer></script>
+<script src="js/story.js" defer></script>
+<script src="js/reveal.js" defer></script>
+</head>
+<body id="top">
+<div class="pt-curtain" aria-hidden="true"><span class="pt-mark"><i>C</i><i>O</i><i>D</i><i>R</i></span></div>
+<a class="skip-link" href="#main" data-i18n="common.skipToContent"></a>
+
+<header class="site-header" id="site-header">
+  <div class="site-header__bar">
+    <a class="logo" href="#top" data-i18n-attr="aria-label:nav.ariaHome"><span aria-hidden="true">C</span><span aria-hidden="true">O</span><span aria-hidden="true">D</span><span aria-hidden="true">R</span></a>
+
+    <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:nav.ariaMain">
+      <ul class="site-nav__links">
+        <li><a href="#akis" data-i18n="nav.flow"></a></li>
+        <li><a href="#teslimat" data-i18n="nav.delivery"></a></li>
+        <li><a href="#roller" data-i18n="nav.roles"></a></li>
+        <li><a href="#sss" data-i18n="nav.faq"></a></li>
+        <li class="site-nav__more"><a href="iletisim.html" data-i18n="nav.contact"></a></li>
+      </ul>
+      <a class="btn site-nav__login" href="login.html" data-i18n="nav.login"></a>
+    </nav>
+
+    <a class="site-header__contact" href="iletisim.html" data-i18n="nav.contact"></a>
+
+    <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang="tr" lang="tr" aria-pressed="true" data-i18n-attr="aria-label:lang.tr">TR</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false" data-i18n-attr="aria-label:lang.en">EN</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false" data-i18n-attr="aria-label:lang.ar">AR</button>
+    </div>
+
+    <a class="btn site-header__login" href="login.html" data-i18n="nav.login"></a>
+
+    <button class="site-header__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero grid-paper" id="hero" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="section-head__eyebrow hero__eyebrow" data-i18n="hero.eyebrow"></p>
+        <h1 class="hero__title" id="hero-title" data-i18n="hero.title"></h1>
+        <p class="hero__subtitle" data-i18n="hero.subtitle"></p>
+        <ul class="hero__features">
+          <li class="hero__feature"><span class="hero__feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span data-i18n="hero.features.templates"></span></li>
+          <li class="hero__feature"><span class="hero__feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg></span><span data-i18n="hero.features.map"></span></li>
+          <li class="hero__feature"><span class="hero__feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></span><span data-i18n="hero.features.review"></span></li>
+        </ul>
+        <div class="hero__cta">
+          <a class="btn btn--lg" href="login.html"><span data-i18n="hero.ctaPrimary"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--outline btn--lg" href="#akis" data-i18n="hero.ctaSecondary"></a>
+        </div>
+      </div>
+      <div class="hero__stage" role="img" data-i18n-attr="aria-label:mock.aria">
+        <article class="card win win--modules">
+          <header class="win__head"><span data-i18n="mock.modules.title"></span><span data-i18n="mock.modules.meta"></span></header>
+          <ul class="mods">
+            <li class="mods__item mods__item--1"><b data-i18n="mock.modules.m1.name"></b><small data-i18n="mock.modules.m1.count"></small></li>
+            <li class="mods__item mods__item--2"><b data-i18n="mock.modules.m2.name"></b><small data-i18n="mock.modules.m2.count"></small></li>
+            <li class="mods__item mods__item--3"><b data-i18n="mock.modules.m3.name"></b><small data-i18n="mock.modules.m3.count"></small></li>
+            <li class="mods__item mods__item--4"><b data-i18n="mock.modules.m4.name"></b><small data-i18n="mock.modules.m4.count"></small></li>
+            <li class="mods__item mods__item--5"><b data-i18n="mock.modules.m5.name"></b><small data-i18n="mock.modules.m5.count"></small></li>
+            <li class="mods__item mods__item--6"><b data-i18n="mock.modules.m6.name"></b><small data-i18n="mock.modules.m6.count"></small></li>
+          </ul>
+        </article>
+
+        <article class="card win win--task">
+          <header class="win__head"><span data-i18n="mock.task.id"></span><span class="badge badge--orange" data-i18n="mock.task.status"></span></header>
+          <div class="win__body">
+            <b class="win__title" data-i18n="mock.task.title"></b>
+            <div class="win__row"><span class="tag tag--be" data-i18n="mock.task.area"></span><span class="avatar" data-i18n="mock.task.assignee"></span></div>
+            <p class="win__note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="mock.task.note"></span></p>
+          </div>
+        </article>
+
+        <article class="card win win--ready">
+          <header class="win__head"><span data-i18n="mock.readiness.title"></span><span data-i18n="mock.readiness.version"></span></header>
+          <div class="win__body ready">
+            <div class="donut" style="--pct: 72"><span data-i18n="mock.readiness.pct"></span></div>
+            <ul class="ready__bars">
+              <li><div class="ready__label"><span data-i18n="mock.readiness.tasks"></span><b data-i18n="mock.readiness.tasksVal"></b></div><div class="bar"><i style="width: 65%; --c: var(--p7)"></i></div></li>
+              <li><div class="ready__label"><span data-i18n="mock.readiness.tests"></span><b data-i18n="mock.readiness.testsVal"></b></div><div class="bar"><i style="width: 71%; --c: var(--p5)"></i></div></li>
+              <li><div class="ready__label"><span data-i18n="mock.readiness.docs"></span><b data-i18n="mock.readiness.docsVal"></b></div><div class="bar"><i style="width: 50%; --c: var(--orange)"></i></div></li>
+            </ul>
+          </div>
+          <p class="win__foot" data-i18n="mock.readiness.note"></p>
+        </article>
+
+        <article class="card win win--review">
+          <header class="win__head"><span data-i18n="mock.review.title"></span></header>
+          <div class="win__body">
+            <div class="review__choices">
+              <span class="badge badge--ok" data-i18n="mock.review.approve"></span>
+              <span class="badge badge--warn" data-i18n="mock.review.revise"></span>
+              <span class="badge badge--bad" data-i18n="mock.review.reject"></span>
+            </div>
+            <p class="win__note win__note--plain" data-i18n="mock.review.note"></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- L8 story scaffold. Navbar "Akış" = scenes 1–4 (#akis), "Teslimat" = scenes 5–8 (#teslimat).
+       Step numbers are CSS counters (no text in markup). Scene visuals arrive in L9.1–L9.8. -->
+  <section class="story" id="hikaye" aria-labelledby="story-title">
+    <div class="story__inner">
+      <header class="section-head story__head">
+        <p class="section-head__eyebrow" data-i18n="nav.flow"></p>
+        <h2 class="section-head__title" id="story-title" data-i18n="story.title"></h2>
+        <p class="section-head__lead" data-i18n="story.lead"></p>
+      </header>
+
+      <div class="story__layout">
+        <nav class="story-rail" data-i18n-attr="aria-label:story.rail">
+          <ol>
+            <li><a class="story-rail__item" href="#sahne-1"><span class="story-rail__n"></span><span class="story-rail__t" data-i18n="story.s1.title"></span></a></li>
+            <li><a class="story-rail__item" href="#sahne-2"><span class="story-rail__n"></span><span class="story-rail__t" data-i18n="story.s2.title"></span></a></li>
+            <li><a class="story-rail__item" href="#sahne-3"><span class="story-rail__n"></span><span class="story-rail__t" data-i18n="story.s3.title"></span></a></li>
+            <li><a class="story-rail__item" href="#sahne-4"><span class="story-rail__n"></span><span class="story-rail__t" data-i18n="story.s4.title"></span></a></li>
+            <li><a class="story-rail__item" href="#sahne-5"><span class="story-rail__n"></span><span class="story-rail__t" data-i18n="story.s5.title"></span></a></li>
+            <li><a class="story-rail__item" href="#sahne-6"><span class="story-rail__n"></span><span class="story-rail__t" data-i18n="story.s6.title"></span></a></li>
+            <li><a class="story-rail__item" href="#sahne-7"><span class="story-rail__n"></span><span class="story-rail__t" data-i18n="story.s7.title"></span></a></li>
+            <li><a class="story-rail__item" href="#sahne-8"><span class="story-rail__n"></span><span class="story-rail__t" data-i18n="story.s8.title"></span></a></li>
+          </ol>
+        </nav>
+
+        <div class="story__scenes">
+          <div class="story-group" id="akis">
+            <p class="section-head__eyebrow story-group__label" data-i18n="nav.flow"></p>
+            <article class="scene" id="sahne-1" aria-labelledby="sahne-1-t">
+              <div class="scene__copy"><span class="scene__num" aria-hidden="true"></span><h3 class="scene__title" id="sahne-1-t" data-i18n="story.s1.title"></h3><p class="scene__lead" data-i18n="story.s1.lead"></p></div>
+              <!-- L9.1: the two ways to plan a project (static illustration of the product UI) -->
+              <div class="scene__stage scene__stage--plan" role="img" data-i18n-attr="aria-label:story.s1.visual.aria">
+                <div class="plan">
+                  <article class="card card--plain win plan__path">
+                    <header class="win__head"><span data-i18n="story.s1.visual.a.title"></span><span data-i18n="story.s1.visual.a.mark"></span></header>
+                    <div class="win__body">
+                      <ul class="plan__templates">
+                        <li class="plan__tpl"><span class="plan__box"></span><span data-i18n="story.s1.visual.a.t1"></span></li>
+                        <li class="plan__tpl is-selected"><span class="plan__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span><span data-i18n="story.s1.visual.a.t2"></span></li>
+                        <li class="plan__tpl"><span class="plan__box"></span><span data-i18n="story.s1.visual.a.t3"></span></li>
+                      </ul>
+                      <p class="plan__summary" data-i18n="story.s1.visual.a.summary"></p>
+                      <p class="win__note win__note--plain" data-i18n="story.s1.visual.a.note"></p>
+                    </div>
+                  </article>
+
+                  <span class="plan__or" data-i18n="story.s1.visual.or"></span>
+
+                  <article class="card card--plain win plan__path">
+                    <header class="win__head"><span data-i18n="story.s1.visual.b.title"></span><span data-i18n="story.s1.visual.b.mark"></span></header>
+                    <div class="win__body">
+                      <ul class="plan__mods">
+                        <li class="plan__mod"><span class="plan__box"></span><span data-i18n="story.s1.visual.b.m1"></span></li>
+                        <li class="plan__mod is-on"><span class="plan__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span><span data-i18n="story.s1.visual.b.m2"></span></li>
+                        <li class="plan__mod"><span class="plan__box"></span><span data-i18n="story.s1.visual.b.m3"></span></li>
+                        <li class="plan__mod is-on"><span class="plan__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span><span data-i18n="story.s1.visual.b.m4"></span></li>
+                        <li class="plan__mod is-on"><span class="plan__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span><span data-i18n="story.s1.visual.b.m5"></span></li>
+                        <li class="plan__mod is-on"><span class="plan__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span><span data-i18n="story.s1.visual.b.m6"></span></li>
+                        <li class="plan__mod is-on"><span class="plan__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span><span data-i18n="story.s1.visual.b.m7"></span></li>
+                        <li class="plan__mod"><span class="plan__box"></span><span data-i18n="story.s1.visual.b.m8"></span></li>
+                        <li class="plan__mod is-on"><span class="plan__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span><span data-i18n="story.s1.visual.b.m9"></span></li>
+                        <li class="plan__mod"><span class="plan__box"></span><span data-i18n="story.s1.visual.b.m10"></span></li>
+                      </ul>
+                      <p class="plan__summary" data-i18n="story.s1.visual.b.summary"></p>
+                      <p class="win__note win__note--plain" data-i18n="story.s1.visual.b.note"></p>
+                    </div>
+                  </article>
+                </div>
+                <p class="plan__result"><span class="badge" data-i18n="story.s1.visual.result.badge"></span><span data-i18n="story.s1.visual.result.text"></span></p>
+              </div>
+            </article>
+            <article class="scene" id="sahne-2" aria-labelledby="sahne-2-t">
+              <div class="scene__copy"><span class="scene__num" aria-hidden="true"></span><h3 class="scene__title" id="sahne-2-t" data-i18n="story.s2.title"></h3><p class="scene__lead" data-i18n="story.s2.lead"></p></div>
+              <!-- L9.2: modules are copied from the template into the project; the template stays unchanged -->
+              <div class="scene__stage scene__stage--copy" role="img" data-i18n-attr="aria-label:story.s2.visual.aria">
+                <div class="copyflow">
+                  <article class="card card--plain win copyflow__win">
+                    <header class="win__head"><span data-i18n="story.s2.visual.source.title"></span><span class="badge" data-i18n="story.s2.visual.source.state"></span></header>
+                    <div class="win__body">
+                      <ul class="mlist mlist--source">
+                        <li class="mrow"><span class="mrow__name" data-i18n="story.s2.visual.m1"></span><span class="mrow__meta"><span class="mrow__count" data-i18n="story.s2.visual.count.s1"></span></span></li>
+                        <li class="mrow"><span class="mrow__name" data-i18n="story.s2.visual.m2"></span><span class="mrow__meta"><span class="mrow__count" data-i18n="story.s2.visual.count.s2"></span></span></li>
+                        <li class="mrow"><span class="mrow__name" data-i18n="story.s2.visual.m3"></span><span class="mrow__meta"><span class="mrow__count" data-i18n="story.s2.visual.count.s3"></span></span></li>
+                        <li class="mrow"><span class="mrow__name" data-i18n="story.s2.visual.m4"></span><span class="mrow__meta"><span class="mrow__count" data-i18n="story.s2.visual.count.s4"></span></span></li>
+                        <li class="mrow"><span class="mrow__name" data-i18n="story.s2.visual.m5"></span><span class="mrow__meta"><span class="mrow__count" data-i18n="story.s2.visual.count.s5"></span></span></li>
+                        <li class="mrow"><span class="mrow__name" data-i18n="story.s2.visual.m6"></span><span class="mrow__meta"><span class="mrow__count" data-i18n="story.s2.visual.count.s6"></span></span></li>
+                      </ul>
+                      <p class="plan__summary" data-i18n="story.s2.visual.source.summary"></p>
+                    </div>
+                  </article>
+
+                  <div class="copyflow__link">
+                    <span class="copyflow__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+                    <span class="copyflow__label" data-i18n="story.s2.visual.link"></span>
+                  </div>
+
+                  <article class="card card--plain win copyflow__win">
+                    <header class="win__head"><span data-i18n="story.s2.visual.project.title"></span><span class="badge badge--orange" data-i18n="story.s2.visual.project.state"></span></header>
+                    <div class="win__body">
+                      <ul class="mlist">
+                        <li class="mrow"><span class="mrow__name" data-i18n="story.s2.visual.m1"></span><span class="mrow__meta"><span class="mrow__count" data-i18n="story.s2.visual.count.p1"></span></span></li>
+                        <li class="mrow"><span class="mrow__name" data-i18n="story.s2.visual.m2"></span><span class="mrow__meta"><span class="mrow__count" data-i18n="story.s2.visual.count.p2"></span></span></li>
+                        <li class="mrow"><span class="mrow__name" data-i18n="story.s2.visual.m3"></span><span class="mrow__meta"><span class="mrow__count" data-i18n="story.s2.visual.count.p3"></span></span></li>
+                        <li class="mrow"><span class="mrow__name" data-i18n="story.s2.visual.m4"></span><span class="mrow__meta"><span class="mrow__count" data-i18n="story.s2.visual.count.p4"></span></span></li>
+                        <li class="mrow is-edited"><span class="mrow__name" data-i18n="story.s2.visual.m5"></span><span class="mrow__meta"><span class="badge badge--orange" data-i18n="story.s2.visual.tag.edited"></span><span class="mrow__count" data-i18n="story.s2.visual.count.p5"></span></span></li>
+                        <li class="mrow is-edited"><span class="mrow__name" data-i18n="story.s2.visual.m6"></span><span class="mrow__meta"><span class="badge badge--orange" data-i18n="story.s2.visual.tag.edited"></span><span class="mrow__count" data-i18n="story.s2.visual.count.p6"></span></span></li>
+                        <li class="mrow is-new"><span class="mrow__name" data-i18n="story.s2.visual.m7"></span><span class="mrow__meta"><span class="badge badge--ok" data-i18n="story.s2.visual.tag.added"></span><span class="mrow__count" data-i18n="story.s2.visual.count.p7"></span></span></li>
+                      </ul>
+                      <p class="plan__summary" data-i18n="story.s2.visual.project.summary"></p>
+                    </div>
+                  </article>
+                </div>
+                <p class="plan__result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="story.s2.visual.note"></span></p>
+              </div>
+            </article>
+            <article class="scene" id="sahne-3" aria-labelledby="sahne-3-t">
+              <div class="scene__copy"><span class="scene__num" aria-hidden="true"></span><h3 class="scene__title" id="sahne-3-t" data-i18n="story.s3.title"></h3><p class="scene__lead" data-i18n="story.s3.lead"></p></div>
+              <!-- L9.3: mini Kanban (Yapılacak / Devam Ediyor / İncelemede) + manual assignment filtered by specialty -->
+              <div class="scene__stage scene__stage--board" role="img" data-i18n-attr="aria-label:story.s3.visual.aria">
+                <div class="board">
+                  <section class="kcol">
+                    <header class="kcol__head"><span data-i18n="story.s3.visual.col.todo"></span><span class="badge" data-i18n="story.s3.visual.col.n1"></span></header>
+                    <div class="kcard is-selected">
+                      <div class="kcard__top"><span class="kcard__key" data-i18n="story.s3.visual.t1.id"></span><span class="tag tag--fe" data-i18n="story.s3.visual.area.fe"></span></div>
+                      <b class="kcard__title" data-i18n="story.s3.visual.t1.title"></b>
+                      <div class="kcard__who"><span class="avatar avatar--empty"></span><span data-i18n="story.s3.visual.t1.who"></span></div>
+                    </div>
+                    <div class="kcard">
+                      <div class="kcard__top"><span class="kcard__key" data-i18n="story.s3.visual.t2.id"></span><span class="tag tag--be" data-i18n="story.s3.visual.area.be"></span></div>
+                      <b class="kcard__title" data-i18n="story.s3.visual.t2.title"></b>
+                      <div class="kcard__who"><span class="avatar" data-i18n="story.s3.visual.ini.sd"></span></div>
+                    </div>
+                  </section>
+                  <section class="kcol">
+                    <header class="kcol__head"><span data-i18n="story.s3.visual.col.doing"></span><span class="badge" data-i18n="story.s3.visual.col.n2"></span></header>
+                    <div class="kcard">
+                      <div class="kcard__top"><span class="kcard__key" data-i18n="story.s3.visual.t3.id"></span><span class="tag tag--be" data-i18n="story.s3.visual.area.be"></span></div>
+                      <b class="kcard__title" data-i18n="story.s3.visual.t3.title"></b>
+                      <div class="kcard__who"><span class="avatar" data-i18n="story.s3.visual.ini.ek"></span></div>
+                    </div>
+                    <div class="kcard">
+                      <div class="kcard__top"><span class="kcard__key" data-i18n="story.s3.visual.t4.id"></span><span class="tag tag--db" data-i18n="story.s3.visual.area.db"></span></div>
+                      <b class="kcard__title" data-i18n="story.s3.visual.t4.title"></b>
+                      <div class="kcard__who"><span class="avatar" data-i18n="story.s3.visual.ini.lk"></span></div>
+                    </div>
+                  </section>
+                  <section class="kcol">
+                    <header class="kcol__head"><span data-i18n="story.s3.visual.col.review"></span><span class="badge" data-i18n="story.s3.visual.col.n3"></span></header>
+                    <div class="kcard">
+                      <div class="kcard__top"><span class="kcard__key" data-i18n="story.s3.visual.t5.id"></span><span class="tag tag--be" data-i18n="story.s3.visual.area.be"></span></div>
+                      <b class="kcard__title" data-i18n="story.s3.visual.t5.title"></b>
+                      <div class="kcard__who"><span class="avatar" data-i18n="story.s3.visual.ini.ma"></span></div>
+                    </div>
+                  </section>
+                </div>
+
+                <article class="card card--plain win">
+                  <header class="win__head"><span data-i18n="story.s3.visual.assign.title"></span><span data-i18n="story.s3.visual.t1.id"></span></header>
+                  <div class="win__body">
+                    <b class="win__title" data-i18n="story.s3.visual.t1.title"></b>
+                    <p class="assign__skill"><span data-i18n="story.s3.visual.assign.skill"></span><span class="tag tag--fe" data-i18n="story.s3.visual.area.fe"></span></p>
+                    <ul class="assign__list">
+                      <li class="assign__row is-selected"><span class="plan__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span><span class="avatar" data-i18n="story.s3.visual.ini.cy"></span><span class="assign__name" data-i18n="story.s3.visual.people.cy.name"></span><span class="assign__load" data-i18n="story.s3.visual.people.cy.load"></span></li>
+                      <li class="assign__row"><span class="plan__box"></span><span class="avatar" data-i18n="story.s3.visual.ini.at"></span><span class="assign__name" data-i18n="story.s3.visual.people.at.name"></span><span class="assign__load" data-i18n="story.s3.visual.people.at.load"></span></li>
+                      <li class="assign__row"><span class="plan__box"></span><span class="avatar" data-i18n="story.s3.visual.ini.nb"></span><span class="assign__name" data-i18n="story.s3.visual.people.nb.name"></span><span class="assign__load" data-i18n="story.s3.visual.people.nb.load"></span></li>
+                    </ul>
+                    <p class="win__note win__note--plain" data-i18n="story.s3.visual.note"></p>
+                  </div>
+                </article>
+              </div>
+            </article>
+            <article class="scene" id="sahne-4" aria-labelledby="sahne-4-t">
+              <div class="scene__copy"><span class="scene__num" aria-hidden="true"></span><h3 class="scene__title" id="sahne-4-t" data-i18n="story.s4.title"></h3><p class="scene__lead" data-i18n="story.s4.lead"></p></div>
+              <!-- L9.4: "in review" is not "done": the manager approves, or sends back with a mandatory reason; a developer cannot approve -->
+              <div class="scene__stage scene__stage--review" role="img" data-i18n-attr="aria-label:story.s4.visual.aria">
+                <ol class="rflow">
+                  <li class="rstep is-past"><span data-i18n="story.s4.visual.step.todo"></span></li>
+                  <li class="rstep is-past"><span data-i18n="story.s4.visual.step.doing"></span></li>
+                  <li class="rstep is-current"><span data-i18n="story.s4.visual.step.review"></span></li>
+                  <li class="rstep is-locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="story.s4.visual.step.done"></span></li>
+                </ol>
+                <p class="rflow__note" data-i18n="story.s4.visual.step.locked"></p>
+
+                <article class="card card--plain win review">
+                  <header class="win__head"><span data-i18n="story.s4.visual.review.title"></span><span data-i18n="story.s4.visual.task.id"></span></header>
+                  <div class="win__body">
+                    <div class="review__task">
+                      <b class="win__title" data-i18n="story.s4.visual.task.title"></b>
+                      <span class="review__who"><span class="tag tag--be" data-i18n="story.s4.visual.task.area"></span><span class="avatar" data-i18n="story.s4.visual.task.who"></span></span>
+                    </div>
+
+                    <div class="review__block">
+                      <p class="review__label"><span data-i18n="story.s4.visual.crit.title"></span><span class="review__count" data-i18n="story.s4.visual.crit.summary"></span></p>
+                      <ul class="clist">
+                        <li class="crow is-ok"><span class="plan__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span><span data-i18n="story.s4.visual.crit.c1"></span></li>
+                        <li class="crow is-ok"><span class="plan__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span><span data-i18n="story.s4.visual.crit.c2"></span></li>
+                        <li class="crow"><span class="plan__box"></span><span data-i18n="story.s4.visual.crit.c3"></span></li>
+                      </ul>
+                    </div>
+
+                    <div class="review__block review__reason">
+                      <p class="review__label"><span data-i18n="story.s4.visual.reason.label"></span><span class="badge badge--orange" data-i18n="story.s4.visual.reason.required"></span></p>
+                      <p class="review__reasontext" data-i18n="story.s4.visual.reason.text"></p>
+                    </div>
+
+                    <div class="review__actions">
+                      <span class="rbtn rbtn--back" data-i18n="story.s4.visual.act.back"></span>
+                      <span class="rbtn rbtn--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="story.s4.visual.act.approve"></span></span>
+                    </div>
+                    <p class="review__hint" data-i18n="story.s4.visual.act.hint"></p>
+                  </div>
+                </article>
+
+                <p class="plan__result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span data-i18n="story.s4.visual.note.result"></span></p>
+                <p class="plan__result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="story.s4.visual.note.dev"></span></p>
+              </div>
+            </article>
+          </div>
+
+          <div class="story-group" id="teslimat">
+            <p class="section-head__eyebrow story-group__label" data-i18n="nav.delivery"></p>
+            <article class="scene" id="sahne-5" aria-labelledby="sahne-5-t">
+              <div class="scene__copy"><span class="scene__num" aria-hidden="true"></span><h3 class="scene__title" id="sahne-5-t" data-i18n="story.s5.title"></h3><p class="scene__lead" data-i18n="story.s5.lead"></p></div>
+              <!-- L9.5: delivery readiness map — numbers are the Hero's (31/48 tasks, 5/7 tests, 2/4 docs, %72); finished tasks alone do not make a release ready -->
+              <div class="scene__stage scene__stage--map" role="img" data-i18n-attr="aria-label:story.s5.visual.aria">
+                <article class="card card--plain win">
+                  <header class="win__head"><span data-i18n="mock.readiness.title"></span><span data-i18n="mock.readiness.version"></span></header>
+                  <div class="win__body">
+                    <div class="map">
+                      <div class="map__head"><span data-i18n="story.s5.visual.head.mod"></span><span data-i18n="story.s5.visual.head.tasks"></span><span data-i18n="story.s5.visual.head.tests"></span><span data-i18n="story.s5.visual.head.docs"></span><span data-i18n="story.s5.visual.head.files"></span></div>
+                      <ul class="map__rows">
+                        <li class="map__row"><b class="map__name" data-i18n="mock.modules.m1.name"></b><span class="cell cell--ok" data-i18n="story.s5.visual.cell.t1"></span><span class="cell cell--ok" data-i18n="story.s5.visual.cell.e1"></span><span class="cell cell--ok" data-i18n="story.s5.visual.cell.d1"></span><span class="cell cell--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span></li>
+                        <li class="map__row"><b class="map__name" data-i18n="mock.modules.m2.name"></b><span class="cell cell--part" data-i18n="story.s5.visual.cell.t2"></span><span class="cell cell--ok" data-i18n="story.s5.visual.cell.e2"></span><span class="cell cell--ok" data-i18n="story.s5.visual.cell.d2"></span><span class="cell cell--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span></li>
+                        <li class="map__row"><b class="map__name" data-i18n="mock.modules.m3.name"></b><span class="cell cell--ok" data-i18n="story.s5.visual.cell.t3"></span><span class="cell cell--ok" data-i18n="story.s5.visual.cell.e3"></span><span class="cell cell--na" data-i18n="story.s5.visual.na"></span><span class="cell cell--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg></span></li>
+                        <li class="map__row"><b class="map__name" data-i18n="mock.modules.m4.name"></b><span class="cell cell--part" data-i18n="story.s5.visual.cell.t4"></span><span class="cell cell--part" data-i18n="story.s5.visual.cell.e4"></span><span class="cell cell--miss" data-i18n="story.s5.visual.cell.d4"></span><span class="cell cell--miss"></span></li>
+                        <li class="map__row"><b class="map__name" data-i18n="mock.modules.m5.name"></b><span class="cell cell--part" data-i18n="story.s5.visual.cell.t5"></span><span class="cell cell--miss" data-i18n="story.s5.visual.cell.e5"></span><span class="cell cell--miss" data-i18n="story.s5.visual.cell.d5"></span><span class="cell cell--miss"></span></li>
+                        <li class="map__row"><b class="map__name" data-i18n="mock.modules.m6.name"></b><span class="cell cell--ok" data-i18n="story.s5.visual.cell.t6"></span><span class="cell cell--na" data-i18n="story.s5.visual.na"></span><span class="cell cell--na" data-i18n="story.s5.visual.na"></span><span class="cell cell--na" data-i18n="story.s5.visual.na"></span></li>
+                        <li class="map__row map__row--total"><b class="map__name" data-i18n="story.s5.visual.total"></b><span class="cell cell--tot" data-i18n="mock.readiness.tasksVal"></span><span class="cell cell--tot" data-i18n="mock.readiness.testsVal"></span><span class="cell cell--tot" data-i18n="mock.readiness.docsVal"></span><span class="cell cell--tot" data-i18n="story.s5.visual.filesTotal"></span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card card--plain win gate">
+                  <header class="win__head"><span data-i18n="story.s5.visual.gate.title"></span><span class="badge badge--bad" data-i18n="story.s5.visual.gate.status"></span></header>
+                  <div class="win__body">
+                    <div class="gate__meter"><span class="gate__pct" data-i18n="mock.readiness.pct"></span><span class="gate__bar"><i style="width: 72%"></i></span></div>
+                    <p class="review__label" data-i18n="story.s5.visual.gate.why"></p>
+                    <ul class="why">
+                      <li class="why__row"><span class="why__mark"></span><span data-i18n="story.s5.visual.gate.r1"></span></li>
+                      <li class="why__row"><span class="why__mark"></span><span data-i18n="story.s5.visual.gate.r2"></span></li>
+                      <li class="why__row"><span class="why__mark"></span><span data-i18n="story.s5.visual.gate.r3"></span></li>
+                    </ul>
+                    <p class="gate__note" data-i18n="mock.readiness.note"></p>
+                    <p class="gate__note gate__note--rule" data-i18n="story.s5.visual.gate.rule"></p>
+                    <div class="review__actions"><span class="rbtn rbtn--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="story.s5.visual.gate.action"></span></span></div>
+                    <p class="review__hint" data-i18n="story.s5.visual.gate.hint"></p>
+                  </div>
+                </article>
+              </div>
+            </article>
+            <article class="scene" id="sahne-6" aria-labelledby="sahne-6-t">
+              <div class="scene__copy"><span class="scene__num" aria-hidden="true"></span><h3 class="scene__title" id="sahne-6-t" data-i18n="story.s6.title"></h3><p class="scene__lead" data-i18n="story.s6.lead"></p></div>
+              <!-- L9.6: scoped, expiring client review link — no account; same wording as the Hero review window -->
+              <div class="scene__stage scene__stage--client" role="img" data-i18n-attr="aria-label:story.s6.visual.aria">
+                <article class="card card--plain win">
+                  <header class="win__head"><span data-i18n="mock.review.title"></span><span data-i18n="mock.readiness.version"></span></header>
+                  <div class="win__body">
+                    <div class="cust__rel">
+                      <b class="cust__name" data-i18n="story.s2.visual.project.title"></b>
+                      <span class="cust__meta" data-i18n="mock.modules.meta"></span>
+                    </div>
+                    <p class="cust__link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="cust__linklabel" data-i18n="story.s6.visual.link"></span><span class="cust__expiry" data-i18n="mock.review.note"></span></p>
+                    <p class="review__label" data-i18n="story.s6.visual.decide"></p>
+                    <ul class="copts">
+                      <li class="copt copt--ok"><span class="badge badge--ok" data-i18n="mock.review.approve"></span><span class="copt__text" data-i18n="story.s6.visual.opt.approve"></span></li>
+                      <li class="copt copt--warn is-picked"><span class="badge badge--warn" data-i18n="mock.review.revise"></span><span class="copt__text" data-i18n="story.s6.visual.opt.revise"></span></li>
+                      <li class="copt copt--bad"><span class="badge badge--bad" data-i18n="mock.review.reject"></span><span class="copt__text" data-i18n="story.s6.visual.opt.reject"></span></li>
+                    </ul>
+                    <div class="review__block review__reason">
+                      <p class="review__label"><span data-i18n="story.s6.visual.comment.label"></span><span class="badge badge--orange" data-i18n="story.s6.visual.comment.required"></span></p>
+                      <p class="review__reasontext" data-i18n="story.s6.visual.comment.text"></p>
+                    </div>
+                  </div>
+                </article>
+                <p class="plan__result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="story.s6.visual.note.logged"></span></p>
+                <p class="plan__result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="story.s6.visual.note.scope"></span></p>
+              </div>
+            </article>
+            <article class="scene" id="sahne-7" aria-labelledby="sahne-7-t">
+              <div class="scene__copy"><span class="scene__num" aria-hidden="true"></span><h3 class="scene__title" id="sahne-7-t" data-i18n="story.s7.title"></h3><p class="scene__lead" data-i18n="story.s7.lead"></p></div>
+              <!-- L9.7: an out-of-scope request is recorded with a preliminary estimate; no new work starts before the client approves (reuses the scene-4 flow + review styles) -->
+              <div class="scene__stage scene__stage--review" role="img" data-i18n-attr="aria-label:story.s7.visual.aria">
+                <ol class="rflow">
+                  <li class="rstep is-past"><span data-i18n="story.s7.visual.step.request"></span></li>
+                  <li class="rstep is-past"><span data-i18n="story.s7.visual.step.estimate"></span></li>
+                  <li class="rstep is-current"><span data-i18n="story.s7.visual.step.approval"></span></li>
+                  <li class="rstep is-locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="story.s7.visual.step.start"></span></li>
+                </ol>
+                <p class="rflow__note" data-i18n="story.s7.visual.step.locked"></p>
+
+                <article class="card card--plain win review">
+                  <header class="win__head"><span data-i18n="story.s7.visual.head.title"></span><span data-i18n="story.s7.visual.head.id"></span></header>
+                  <div class="win__body">
+                    <div class="review__task">
+                      <b class="win__title" data-i18n="story.s7.visual.item.title"></b>
+                      <span class="badge badge--warn" data-i18n="story.s7.visual.item.scope"></span>
+                    </div>
+
+                    <div class="review__block">
+                      <p class="review__label" data-i18n="story.s7.visual.est.title"></p>
+                      <dl class="est">
+                        <div class="est__row"><dt data-i18n="story.s7.visual.est.module"></dt><dd data-i18n="mock.modules.m5.name"></dd></div>
+                        <div class="est__row"><dt data-i18n="story.s7.visual.est.time"></dt><dd data-i18n="story.s7.visual.est.timeVal"></dd></div>
+                        <div class="est__row"><dt data-i18n="story.s7.visual.est.tasks"></dt><dd data-i18n="story.s7.visual.est.tasksVal"></dd></div>
+                      </dl>
+                    </div>
+
+                    <div class="review__block review__reason">
+                      <p class="review__label"><span data-i18n="story.s7.visual.decision.label"></span><span class="badge badge--orange" data-i18n="story.s7.visual.decision.pending"></span></p>
+                      <p class="review__reasontext" data-i18n="story.s7.visual.decision.text"></p>
+                    </div>
+
+                    <div class="review__actions">
+                      <span class="rbtn rbtn--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="story.s7.visual.act.start"></span></span>
+                    </div>
+                    <p class="review__hint" data-i18n="story.s7.visual.act.hint"></p>
+                  </div>
+                </article>
+
+                <p class="plan__result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="story.s7.visual.note.scope"></span></p>
+                <p class="plan__result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span data-i18n="story.s7.visual.note.rejected"></span></p>
+              </div>
+            </article>
+            <article class="scene" id="sahne-8" aria-labelledby="sahne-8-t">
+              <div class="scene__copy"><span class="scene__num" aria-hidden="true"></span><h3 class="scene__title" id="sahne-8-t" data-i18n="story.s8.title"></h3><p class="scene__lead" data-i18n="story.s8.lead"></p></div>
+              <!-- L9.8: project archive — releases, decisions and documents kept read-only; entries reuse the strings of scenes 2, 6 and 7 -->
+              <div class="scene__stage scene__stage--vault" role="img" data-i18n-attr="aria-label:story.s8.visual.aria">
+                <article class="card card--plain win">
+                  <header class="win__head"><span data-i18n="story.s8.visual.head.title"></span><span class="vault__lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="story.s8.visual.head.readonly"></span></span></header>
+                  <div class="win__body">
+                    <div class="cust__rel">
+                      <b class="cust__name" data-i18n="story.s2.visual.project.title"></b>
+                      <span class="cust__meta" data-i18n="mock.modules.meta"></span>
+                    </div>
+
+                    <div class="review__block">
+                      <p class="review__label" data-i18n="story.s8.visual.group.releases"></p>
+                      <ul class="alist">
+                        <li class="arow"><b class="arow__key" data-i18n="mock.readiness.version"></b><span class="arow__text" data-i18n="story.s8.visual.rel.v1"></span><span class="badge badge--ok" data-i18n="mock.review.approve"></span></li>
+                        <li class="arow"><b class="arow__key" data-i18n="story.s8.visual.rel.v0key"></b><span class="arow__text" data-i18n="story.s8.visual.rel.v0"></span><span class="badge badge--warn" data-i18n="mock.review.revise"></span></li>
+                      </ul>
+                    </div>
+
+                    <div class="review__block">
+                      <p class="review__label" data-i18n="story.s8.visual.group.decisions"></p>
+                      <ul class="alist">
+                        <li class="arow"><span class="badge badge--warn" data-i18n="mock.review.revise"></span><span class="arow__text" data-i18n="story.s6.visual.comment.text"></span></li>
+                        <li class="arow"><span class="badge badge--warn" data-i18n="story.s7.visual.item.scope"></span><span class="arow__text" data-i18n="story.s7.visual.item.title"></span></li>
+                      </ul>
+                    </div>
+
+                    <div class="review__block">
+                      <p class="review__label" data-i18n="story.s8.visual.group.docs"></p>
+                      <ul class="alist">
+                        <li class="arow"><svg class="arow__doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span class="arow__text" data-i18n="story.s8.visual.doc.d1"></span></li>
+                        <li class="arow"><svg class="arow__doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span class="arow__text" data-i18n="story.s8.visual.doc.d2"></span></li>
+                        <li class="arow"><svg class="arow__doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span class="arow__text" data-i18n="story.s8.visual.doc.d3"></span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+                <p class="plan__result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="story.s8.visual.note.locked"></span></p>
+                <p class="plan__result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="story.s8.visual.note.linked"></span></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- L10: roles (README §2). Between the story and the security placeholder; not a navbar item. -->
+  <section class="roles" id="roller" aria-labelledby="roles-title">
+    <div class="roles__inner">
+      <header class="section-head roles__head"><p class="section-head__eyebrow" data-i18n="roles.eyebrow"></p><h2 class="section-head__title" id="roles-title" data-i18n="roles.title"></h2><p class="section-head__lead" data-i18n="roles.lead"></p></header>
+      <ul class="roles__grid">
+        <li class="card role">
+          <div class="role__head"><h3 class="role__name" data-i18n="roles.owner.name"></h3></div>
+          <ul class="role__list"><li data-i18n="roles.owner.i1"></li><li data-i18n="roles.owner.i2"></li><li data-i18n="roles.owner.i3"></li></ul>
+        </li>
+        <li class="card role">
+          <div class="role__head"><h3 class="role__name" data-i18n="roles.pm.name"></h3></div>
+          <ul class="role__list"><li data-i18n="roles.pm.i1"></li><li data-i18n="roles.pm.i2"></li><li data-i18n="roles.pm.i3"></li></ul>
+        </li>
+        <li class="card role">
+          <div class="role__head"><h3 class="role__name" data-i18n="roles.dev.name"></h3></div>
+          <ul class="role__list"><li data-i18n="roles.dev.i1"></li><li data-i18n="roles.dev.i2"></li><li data-i18n="roles.dev.i3"></li></ul>
+        </li>
+        <li class="card role role--client">
+          <div class="role__head"><h3 class="role__name" data-i18n="roles.client.name"></h3><span class="badge badge--orange" data-i18n="roles.client.badge"></span></div>
+          <ul class="role__list"><li data-i18n="roles.client.i1"></li><li data-i18n="roles.client.i2"></li><li data-i18n="roles.client.i3"></li></ul>
+        </li>
+      </ul>
+      <div class="rmx" role="table" aria-labelledby="rmx-title">
+        <p class="rmx__title" id="rmx-title" data-i18n="roles.matrix.title"></p>
+        <div class="rmx__head" role="row"><span class="rmx__corner" role="columnheader" aria-hidden="true"></span><span role="columnheader" data-i18n="roles.matrix.head.owner"></span><span role="columnheader" data-i18n="roles.matrix.head.pm"></span><span role="columnheader" data-i18n="roles.matrix.head.dev"></span><span role="columnheader" data-i18n="roles.matrix.head.client"></span></div>
+        <div class="rmx__row" role="row"><b class="rmx__name" role="rowheader" data-i18n="roles.matrix.rows.r1"></b><span class="cell cell--ok" role="cell" data-i18n="roles.matrix.yes"></span><span class="cell cell--part" role="cell" data-i18n="roles.matrix.cond"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span></div>
+        <div class="rmx__row" role="row"><b class="rmx__name" role="rowheader" data-i18n="roles.matrix.rows.r2"></b><span class="cell cell--ok" role="cell" data-i18n="roles.matrix.yes"></span><span class="cell cell--ok" role="cell" data-i18n="roles.matrix.yes"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span></div>
+        <div class="rmx__row" role="row"><b class="rmx__name" role="rowheader" data-i18n="roles.matrix.rows.r3"></b><span class="cell cell--ok" role="cell" data-i18n="roles.matrix.yes"></span><span class="cell cell--ok" role="cell" data-i18n="roles.matrix.yes"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span></div>
+        <div class="rmx__row" role="row"><b class="rmx__name" role="rowheader" data-i18n="roles.matrix.rows.r4"></b><span class="cell cell--part" role="cell" data-i18n="roles.matrix.cond"></span><span class="cell cell--part" role="cell" data-i18n="roles.matrix.cond"></span><span class="cell cell--ok" role="cell" data-i18n="roles.matrix.yes"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span></div>
+        <div class="rmx__row" role="row"><b class="rmx__name" role="rowheader" data-i18n="roles.matrix.rows.r5"></b><span class="cell cell--ok" role="cell" data-i18n="roles.matrix.yes"></span><span class="cell cell--ok" role="cell" data-i18n="roles.matrix.yes"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span></div>
+        <div class="rmx__row" role="row"><b class="rmx__name" role="rowheader" data-i18n="roles.matrix.rows.r6"></b><span class="cell cell--ok" role="cell" data-i18n="roles.matrix.yes"></span><span class="cell cell--ok" role="cell" data-i18n="roles.matrix.yes"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span></div>
+        <div class="rmx__row" role="row"><b class="rmx__name" role="rowheader" data-i18n="roles.matrix.rows.r7"></b><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span><span class="cell cell--na" role="cell" data-i18n="roles.matrix.no"></span><span class="cell cell--ok" role="cell" data-i18n="roles.matrix.yes"></span></div>
+        <p class="rmx__note" data-i18n="roles.matrix.note"></p>
+      </div>
+    </div>
+  </section>
+  <!-- L11: FAQ — honest claims only (README §1.4/§2/§3). Native <details>; not a navbar item. -->
+  <section class="faq" id="sss" aria-labelledby="faq-title">
+    <div class="faq__inner">
+      <header class="section-head faq__head"><p class="section-head__eyebrow" data-i18n="faq.eyebrow"></p><h2 class="section-head__title" id="faq-title" data-i18n="faq.title"></h2><p class="section-head__lead" data-i18n="faq.lead"></p></header>
+      <ul class="faq__list">
+        <li><details class="qa" open><summary class="qa__q"><span data-i18n="faq.q1.q"></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="qa__a"><p data-i18n="faq.q1.a"></p></div></details></li>
+        <li><details class="qa"><summary class="qa__q"><span data-i18n="faq.q2.q"></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="qa__a"><p data-i18n="faq.q2.a"></p></div></details></li>
+        <li><details class="qa"><summary class="qa__q"><span data-i18n="faq.q3.q"></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="qa__a"><p data-i18n="faq.q3.a"></p></div></details></li>
+        <li><details class="qa"><summary class="qa__q"><span data-i18n="faq.q4.q"></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="qa__a"><p data-i18n="faq.q4.a"></p></div></details></li>
+        <li><details class="qa"><summary class="qa__q"><span data-i18n="faq.q5.q"></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="qa__a"><p data-i18n="faq.q5.a"></p></div></details></li>
+        <li><details class="qa"><summary class="qa__q"><span data-i18n="faq.q6.q"></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="qa__a"><p data-i18n="faq.q6.a"></p></div></details></li>
+        <li><details class="qa"><summary class="qa__q"><span data-i18n="faq.q7.q"></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="qa__a"><p data-i18n="faq.q7.a"></p></div></details></li>
+        <li><details class="qa"><summary class="qa__q"><span data-i18n="faq.q8.q"></span><span class="qa__mark" aria-hidden="true"></span></summary><div class="qa__a"><p data-i18n="faq.q8.a"></p></div></details></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<!-- L12 footer: real links only. Contact is a real page (iletisim.html); privacy / terms are not built yet, so they point to yakinda.html (each keeps its "Yakında" badge). Real company details are added by the owner later. -->
+<footer class="site-footer on-dark" id="footer">
+  <div class="site-footer__inner">
+    <div class="foot__brand">
+      <a class="logo" href="#top" data-i18n-attr="aria-label:nav.ariaHome"><span aria-hidden="true">C</span><span aria-hidden="true">O</span><span aria-hidden="true">D</span><span aria-hidden="true">R</span></a>
+      <p class="foot__tag" data-i18n="footer.tagline"></p>
+    </div>
+    <nav class="foot__col" aria-labelledby="foot-pages">
+      <h2 class="foot__h" id="foot-pages" data-i18n="footer.pages"></h2>
+      <ul class="foot__list foot__list--pages">
+        <li><a class="foot__link" href="#akis" data-i18n="nav.flow"></a></li>
+        <li><a class="foot__link" href="#teslimat" data-i18n="nav.delivery"></a></li>
+        <li><a class="foot__link" href="#roller" data-i18n="nav.roles"></a></li>
+        <li><a class="foot__link" href="#sss" data-i18n="faq.eyebrow"></a></li>
+      </ul>
+    </nav>
+    <nav class="foot__col" aria-labelledby="foot-account">
+      <h2 class="foot__h" id="foot-account" data-i18n="footer.account"></h2>
+      <ul class="foot__list">
+        <li><a class="foot__link" href="login.html" data-i18n="nav.login"></a></li>
+      </ul>
+    </nav>
+    <div class="foot__col">
+      <h2 class="foot__h" data-i18n="footer.info"></h2>
+      <ul class="foot__list">
+        <li><a class="foot__link" href="iletisim.html" data-i18n="footer.contact"></a></li>
+        <li><a class="foot__link" href="yakinda.html"><span data-i18n="footer.privacy"></span><span class="badge" data-i18n="common.soon"></span></a></li>
+        <li><a class="foot__link" href="yakinda.html"><span data-i18n="footer.terms"></span><span class="badge" data-i18n="common.soon"></span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__bar">
+    <p class="foot__copy" data-i18n="footer.copy"></p>
+    <a class="foot__link foot__top" href="#top"><span data-i18n="footer.top"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></a>
+  </div>
+</footer>
+</body>
+</html>
