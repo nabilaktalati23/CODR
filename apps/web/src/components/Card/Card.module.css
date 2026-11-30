@@ -1,0 +1,36 @@
+/* Card. Ported from prototypes/landing/css/primitives.css (.card): paper, 1px Petrol border, orange corner notch, flat offset shadow. */
+.root {
+  position: relative;
+  padding: var(--space-5);
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-0);
+  box-shadow: var(--shadow-flat);
+}
+
+.root::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  inset-inline-start: -1px;
+  width: var(--notch-size);
+  height: var(--notch-size);
+  border: var(--notch-weight) solid var(--notch-color);
+  border-inline-end: 0;
+  border-bottom: 0;
+  pointer-events: none;
+}
+
+.root[data-plain] {
+  box-shadow: none;
+}
+
+.root[data-plain]::before {
+  display: none;
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font: 700 var(--text-lg) / 1.2 var(--font-display);
+  color: var(--petrol);
+}

@@ -1,0 +1,20 @@
+/* Select: the Input look (Input.module.css .control) plus a Petrol chevron. Same chevron as the landing contact form.
+   `select.select` (element + class) is deliberately more specific than `.control`: that rule uses the `background` / `padding`
+   shorthands, which would otherwise wipe the chevron and the right padding depending on stylesheet load order. */
+select.select {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E3B3F' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.25rem;
+  cursor: pointer;
+}
+
+select.select:dir(rtl) {
+  background-position: left 0.75rem center;
+}
+
+select.select:disabled {
+  cursor: not-allowed;
+}

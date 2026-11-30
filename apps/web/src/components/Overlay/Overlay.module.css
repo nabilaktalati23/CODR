@@ -1,0 +1,83 @@
+/* Shared modal surface. Always above the page (z-index 50, above Combobox lists at 30). Motion is short and off for reduced-motion users. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  padding: var(--space-4);
+  background: rgba(7, 38, 42, 0.6); /* --p9 at 60%: text on the scrim never matters, the panel carries the content */
+  animation: fade 160ms ease-out;
+}
+
+.scrim[data-variant='dialog'] {
+  place-items: center;
+  overflow-y: auto;
+}
+
+.scrim[data-variant='drawer'] {
+  padding: 0;
+  justify-items: end;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 32rem);
+  max-height: calc(100dvh - var(--space-5));
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-0);
+  box-shadow: var(--shadow-flat);
+  outline: none;
+  animation: rise 200ms ease-out;
+}
+
+.panel[data-variant='drawer'] {
+  width: min(100%, 28rem);
+  height: 100dvh;
+  max-height: none;
+  border-width: 0;
+  border-inline-start-width: 1px;
+  box-shadow: none;
+  animation-name: slide;
+}
+
+.panel[data-variant='drawer']:dir(rtl) {
+  animation-name: slide-rtl;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-rtl {
+  from {
+    transform: translateX(-32px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .panel {
+    animation: none;
+  }
+}

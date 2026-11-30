@@ -1,0 +1,212 @@
+.muted {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.note {
+  display: block;
+  margin: 0.25rem 0 0;
+  font: 400 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--muted);
+}
+
+.returned {
+  display: block;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border-inline-start: 3px solid var(--bad-text);
+}
+
+.closed {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-text);
+}
+
+.message {
+  min-height: 1.4em;
+  margin: 0 0 var(--space-3);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--ok-text);
+}
+
+.failure,
+.alert {
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border: 1px solid var(--bad-text);
+}
+
+.alert {
+  display: none;
+  margin-bottom: var(--space-4);
+}
+
+.alert[data-visible] {
+  display: block;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.filters label {
+  display: grid;
+  gap: 0.25rem;
+  font: 600 var(--text-xs) / 1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* ---- the Kanban: stacked on a phone, four columns on a wide screen */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.column {
+  min-width: 0;
+  padding: var(--space-3);
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  border: 1px solid var(--line, currentColor);
+  border-top: 4px solid var(--petrol, currentColor);
+}
+
+.column[data-status='in_review'] {
+  border-top-color: var(--orange, currentColor);
+}
+
+.column[data-status='done'] {
+  border-top-color: var(--ok-text, currentColor);
+}
+
+.columnHead {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 var(--space-3);
+  font: 700 var(--text-sm) / 1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.columnCount {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--space-3);
+  background: var(--paper);
+  border: 1px solid var(--line, currentColor);
+  box-shadow: 3px 3px 0 var(--line, currentColor);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cardTitle {
+  margin: 0 0 var(--space-2);
+  font: 700 var(--text-sm) / 1.35 var(--font-body);
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.criteria {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.criteria summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.criteria p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+@media (min-width: 40rem) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.message:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+/* A tab that loads quickly must not flash «Yükleniyor…»: the words appear only if the wait lasts longer than a moment. The delay is
+   not motion, so it applies with reduced motion too; only the fade itself is skipped then. */
+.loading {
+  animation: loadingIn 1ms linear 250ms both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading {
+    animation-duration: 120ms;
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes loadingIn {
+  from {
+    opacity: 0;
+  }
+}

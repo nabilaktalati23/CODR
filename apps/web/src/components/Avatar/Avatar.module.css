@@ -1,0 +1,36 @@
+/* Avatar. Ported from the landing page's .avatar (prototypes/landing/css/hero-mock.css): flat square, mono initials, white on a dark token.
+   Sizes keep the text at 12px or more (the site-wide floor). Not interactive, so the 44px target rule does not apply. */
+.root {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  font: 700 0.75rem / 1 var(--font-mono);
+  color: #ffffff;
+  border-radius: var(--radius-0);
+}
+
+.root[data-size='sm'] {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.75rem;
+}
+
+.root[data-size='md'] {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 0.875rem;
+}
+
+.root[data-size='lg'] {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.125rem;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

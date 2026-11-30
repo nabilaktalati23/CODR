@@ -1,0 +1,113 @@
+.muted {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.failure {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border: 1px solid var(--bad-text);
+}
+
+.failure p {
+  margin: 0;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.count {
+  margin: var(--space-4) 0 var(--space-3);
+  font: 600 var(--text-sm) / 1.2 var(--font-mono);
+  color: var(--ink-2);
+}
+
+.clear {
+  margin-top: var(--space-4);
+}
+
+.noMatch {
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.noMatchTitle {
+  margin: 0 0 var(--space-1);
+  font: 700 var(--text-lg) / 1.2 var(--font-display);
+  color: var(--petrol);
+}
+
+.pages {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+.rowLink {
+  display: inline-block;
+  padding-block: var(--space-2);
+  color: var(--petrol);
+  text-underline-offset: 3px;
+}
+
+.ownerName,
+.ownerMail {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.ownerMail {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+
+.ownerName + .ownerMail {
+  margin-bottom: var(--space-1);
+}
+
+.number {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* inherits the header look of the table; only the button chrome is removed. 44px tall for touch. */
+.sort {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.arrow {
+  font-size: var(--text-sm);
+}
+
+th[aria-sort='ascending'] .sort,
+th[aria-sort='descending'] .sort {
+  color: var(--petrol);
+}
+
+@media (min-width: 40rem) {
+  .toolbar {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}

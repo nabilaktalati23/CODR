@@ -1,0 +1,203 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.note {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-text);
+}
+
+.message {
+  min-height: 1.4em;
+  margin: 0 0 var(--space-3);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--ok-text);
+}
+
+.muted {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.failure {
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border: 1px solid var(--bad-text);
+}
+
+.failure p {
+  margin: 0;
+}
+
+.alert {
+  display: none;
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border: 1px solid var(--bad-text);
+}
+
+.alert[data-visible] {
+  display: block;
+}
+
+.planBlock {
+  margin-top: var(--space-5);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.facts dt {
+  font: 600 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font: 700 var(--text-sm) / 1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+.sub {
+  margin: var(--space-5) 0 var(--space-2);
+  font: 600 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.description {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.email {
+  white-space: nowrap;
+}
+
+.addRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: end;
+  margin-top: var(--space-4);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+/* the hidden text of these cells is position:absolute: without a positioned parent it would widen the page */
+.actionsCell,
+.actionsHead {
+  position: relative;
+}
+
+.actionsCell {
+  text-align: end;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 56.25rem) {
+  .addRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+/* side by side only when the team table (name, e-mail, role, remove) has room for all four columns */
+@media (min-width: 75rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+/* the sections of one project: links that look like tabs; the open one is underlined in orange */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1, 0.25rem);
+  margin-bottom: var(--space-5);
+  border-bottom: 2px solid var(--line, currentColor);
+}
+
+.tab {
+  padding: var(--space-3) var(--space-4);
+  font: 700 var(--text-sm) / 1.2 var(--font-body);
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tab:hover {
+  color: inherit;
+}
+
+.tab[aria-current='page'] {
+  color: inherit;
+  border-bottom-color: var(--orange, currentColor);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--orange, currentColor);
+  outline-offset: -2px;
+}
+
+/* The panel under the tabs: it keeps a minimum height so the page does not jump while a tab loads, and a new tab fades in. The header,
+   the tabs and the sidebar are outside it and never re-render on a tab change. */
+.pane {
+  min-height: 24rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pane {
+    animation: paneIn 160ms ease-out both;
+  }
+}
+
+@keyframes paneIn {
+  from {
+    opacity: 0;
+  }
+}

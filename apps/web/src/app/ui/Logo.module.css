@@ -1,0 +1,43 @@
+/* Four square tiles, brand font regardless of locale (ported from prototypes/landing/css/navbar.css). */
+.logo {
+  /* the word CODR is a Latin brand mark: its letters keep their order in every language */
+  direction: ltr;
+  display: inline-flex;
+  gap: 3px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.logo[data-size='sm'] {
+  font-size: 1.375rem;
+}
+
+.logo[data-size='lg'] {
+  font-size: 2.75rem;
+}
+
+.logo span {
+  display: grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  background: var(--petrol);
+  color: var(--bg);
+  font: 700 0.6em 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+.logo span:nth-child(2) {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+/* on a Petrol surface the Petrol tiles would vanish: they turn light, the Orange one stays */
+.logo[data-tone='dark'] span {
+  background: var(--bg);
+  color: var(--petrol);
+}
+
+.logo[data-tone='dark'] span:nth-child(2) {
+  background: var(--orange);
+  color: var(--ink);
+}

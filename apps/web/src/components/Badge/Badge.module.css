@@ -1,0 +1,50 @@
+/* Badge. Ported from prototypes/landing/css/primitives.css (.badge). Flat, radius 0, mono caps, square marker.
+   text-transform follows the document's lang, so Turkish «İncelemede» becomes «İNCELEMEDE» (not «INCELEMEDE»); Arabic has no case. */
+.root {
+  --badge-bg: var(--concrete);
+  --badge-fg: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-2);
+  font: 600 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: var(--tracking-caps); /* 0 under :lang(ar): letter-spacing breaks Arabic joining */
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--badge-fg);
+  background: var(--badge-bg);
+  border-radius: var(--radius-0);
+}
+
+.root::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+}
+
+.root[data-tone='orange'] {
+  --badge-bg: var(--orange-soft);
+  --badge-fg: var(--orange-text);
+}
+
+.root[data-tone='ok'] {
+  --badge-bg: var(--ok-bg);
+  --badge-fg: var(--ok-text);
+}
+
+.root[data-tone='warn'] {
+  --badge-bg: var(--warn-bg);
+  --badge-fg: var(--warn-text);
+}
+
+.root[data-tone='bad'] {
+  --badge-bg: var(--bad-bg);
+  --badge-fg: var(--bad-text);
+}
+
+.root[data-tone='info'] {
+  --badge-bg: var(--info-bg);
+  --badge-fg: var(--info-text);
+}

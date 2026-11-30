@@ -1,0 +1,4 @@
+/* CODR web app — web fonts, ported from prototypes/landing/css/fonts.css (F2). Imported before tokens/base in src/main.tsx.
+   Latin: Bricolage Grotesque / Nunito Sans / IBM Plex Mono · Arabic: IBM Plex Sans Arabic (via :lang(ar) in tokens.css).
+   Google Fonts serves latin-ext automatically (needed for Turkish İ ı Ş ş Ğ ğ). External request: self-hosting is a pre-release decision. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap');

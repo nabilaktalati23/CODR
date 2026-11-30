@@ -1,0 +1,250 @@
+.muted {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.note {
+  display: block;
+  margin: 0.25rem 0 0;
+  font: 400 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--muted);
+}
+
+.message {
+  min-height: 1.4em;
+  margin: 0 0 var(--space-3);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--ok-text);
+}
+
+.alert {
+  display: none;
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border: 1px solid var(--bad-text);
+}
+
+.alert[data-visible] {
+  display: block;
+}
+
+.fieldError {
+  margin: var(--space-2) 0 0;
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+}
+
+.closed {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-text);
+}
+
+.returned {
+  margin: var(--space-3) 0 0;
+  padding: 0.25rem 0.5rem;
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border-inline-start: 3px solid var(--bad-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.facts dt {
+  font: 600 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.sub {
+  margin: var(--space-5) 0 var(--space-2);
+  font: 600 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  font-size: var(--text-sm);
+}
+
+.timeline {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--line, currentColor);
+  font-size: var(--text-sm);
+}
+
+.event[data-kind='comment'] {
+  border-inline-start-color: var(--orange, currentColor);
+}
+
+.event p {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.when {
+  font: 600 var(--text-xs) / 1.3 var(--font-mono);
+  color: var(--muted);
+}
+
+.who {
+  font-weight: 600;
+}
+
+.comment {
+  white-space: pre-wrap;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.files {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.files li {
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--space-3);
+  border: 1px solid var(--line, currentColor);
+  min-width: 0;
+}
+
+.fileName {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fileActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-2);
+}
+
+.download {
+  padding: var(--space-2) var(--space-3);
+  font: 700 var(--text-sm) / 1.2 var(--font-body);
+  color: inherit;
+  border: 2px solid currentColor;
+  text-decoration: none;
+}
+
+.upload {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.uploadLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  font: 700 var(--text-sm) / 1.2 var(--font-body);
+  color: var(--petrol);
+  background: var(--paper);
+  border: 2px solid var(--petrol);
+  cursor: pointer;
+  justify-self: start;
+}
+
+.uploadLabel:hover {
+  background: var(--concrete);
+}
+
+.uploadLabel:focus-within {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+/* the real input stays in place (keyboard, screen readers, drag from the desktop) but is not drawn */
+.uploadLabel input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.message:empty {
+  min-height: 0;
+  margin: 0;
+}

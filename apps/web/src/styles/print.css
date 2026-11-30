@@ -1,0 +1,31 @@
+/* Printing a release passport: the app is hidden and only the copy that PassportSheet renders into [data-print-host] is on the paper. */
+[data-print-host] {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  #root {
+    display: none !important;
+  }
+
+  [data-print-host] {
+    display: block;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+  }
+
+  [data-print-host] section,
+  [data-print-host] li,
+  [data-print-host] footer {
+    break-inside: avoid;
+  }
+}

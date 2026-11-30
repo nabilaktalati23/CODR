@@ -1,0 +1,139 @@
+/* The release passport: a sheet of paper on screen and the very same sheet on the printed page. Logical properties only (Arabic is RTL). */
+.sheet {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-block-start: 6px solid var(--petrol);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.brand {
+  display: block;
+  font: 800 var(--text-sm) / 1 var(--font-display);
+  letter-spacing: 0.18em;
+  color: var(--petrol);
+}
+
+.kind {
+  margin: var(--space-1) 0 0;
+  font: 700 var(--text-sm) / 1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.version {
+  font: 800 2.5rem / 1 var(--font-mono);
+  color: var(--ink);
+}
+
+.title {
+  margin: 0;
+  font: 700 var(--text-lg) / 1.25 var(--font-body);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+  padding: var(--space-3) 0;
+  border-block: 1px solid var(--line);
+}
+
+.fact dt {
+  font: 600 var(--text-xs) / 1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fact dd {
+  margin: var(--space-1) 0 0;
+  font: 500 var(--text-sm) / 1.4 var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-3);
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--concrete);
+}
+
+.stat strong {
+  font: 800 var(--text-xl) / 1 var(--font-display);
+}
+
+.stat span {
+  font: 500 var(--text-xs) / 1.3 var(--font-body);
+  color: var(--muted);
+}
+
+.foot {
+  margin-block-start: var(--space-3);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--line);
+}
+
+.foot p {
+  margin: 0 0 var(--space-1);
+}
+
+.frozen {
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--ok-text);
+}
+
+.print {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  margin-block-end: var(--space-3);
+}
+
+@media (max-width: 30rem) {
+  .sheet {
+    padding: var(--space-4);
+  }
+
+  .version {
+    font-size: 2rem;
+  }
+}
+
+@media print {
+  .sheet {
+    padding: 0;
+    gap: 4mm;
+    background: #fff;
+    border: 0;
+    border-block-start: 2mm solid #000;
+    color: #000;
+  }
+
+  .stat {
+    background: none;
+    border: 0.3mm solid #000;
+  }
+
+  .frozen,
+  .brand {
+    color: #000;
+  }
+}

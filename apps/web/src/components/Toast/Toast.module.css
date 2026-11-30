@@ -1,0 +1,102 @@
+/* Stack at the end edge (bottom-right in LTR, bottom-left in RTL); full width minus a gutter on phones. Above modals (z-index 50). */
+.region {
+  position: fixed;
+  inset-inline-end: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 60;
+  display: grid;
+  gap: var(--space-3);
+  width: min(24rem, calc(100vw - 2 * var(--space-4)));
+  pointer-events: none;
+}
+
+.toast {
+  --toast-accent: var(--petrol);
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--paper);
+  border: var(--border);
+  border-inline-start: 6px solid var(--toast-accent);
+  border-radius: var(--radius-0);
+  box-shadow: var(--shadow-flat-sm);
+  pointer-events: auto;
+  animation: in 200ms ease-out;
+}
+
+.toast[data-tone='ok'] {
+  --toast-accent: var(--ok-text);
+}
+
+.toast[data-tone='warn'] {
+  --toast-accent: var(--warn-text);
+}
+
+.toast[data-tone='bad'] {
+  --toast-accent: var(--bad-text);
+}
+
+/* The glyph repeats the tone as a shape, so the meaning never depends on the colour of the bar alone. */
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font: 800 var(--text-sm) / 1 var(--font-mono);
+  color: #ffffff;
+  background: var(--toast-accent);
+}
+
+.message {
+  min-width: 0;
+  padding-block: var(--space-2);
+  font: 500 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--ink);
+}
+
+.action {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font: 700 var(--text-sm) / 1 var(--font-body);
+  color: var(--petrol);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  border: 0;
+  cursor: pointer;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--petrol);
+  border: 0;
+  cursor: pointer;
+}
+
+.action:hover,
+.close:hover {
+  background: var(--concrete);
+}
+
+.action:focus-visible,
+.close:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

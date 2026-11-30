@@ -1,0 +1,142 @@
+/* Button + ButtonLink. Ported from prototypes/landing/css/primitives.css (.btn) and the busy bar of login.css.
+   Rules: Orange fill always carries an Ink label (never white); no letter-spacing literals (Arabic joins); focus ring comes from base.css. */
+.root {
+  --btn-bg: var(--orange);
+  --btn-fg: var(--ink);
+  --btn-border: var(--orange);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-5);
+  overflow: hidden; /* clips the busy bar */
+  font: 700 var(--text-base) / 1.2 var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 2px solid var(--btn-border);
+  border-radius: var(--radius-0);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.root[data-size='lg'] {
+  min-height: 3.25rem;
+  padding-inline: var(--space-6);
+  font-size: 1.125rem;
+}
+
+.root[data-full-width='true'] {
+  display: flex;
+  width: 100%;
+}
+
+.root[data-variant='outline'] {
+  --btn-bg: transparent;
+  --btn-fg: var(--petrol);
+  --btn-border: var(--petrol);
+}
+
+.root[data-variant='ghost'] {
+  --btn-bg: transparent;
+  --btn-fg: var(--petrol);
+  --btn-border: transparent;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: 1.125em;
+  height: 1.125em;
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Hover only where a real pointer exists (no sticky hover on touch) */
+@media (hover: hover) {
+  .root:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-btn);
+  }
+
+  .root[data-variant='outline']:hover {
+    --btn-bg: var(--petrol);
+    --btn-fg: #ffffff;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .root[data-variant='ghost']:hover {
+    --btn-bg: var(--concrete);
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.root:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.root[data-variant='outline']:active {
+  --btn-bg: var(--p9);
+  --btn-fg: #ffffff;
+}
+
+.root[data-variant='ghost']:active {
+  --btn-bg: var(--line-soft);
+}
+
+/* Disabled: native `disabled` (Button) or data-disabled (ButtonLink). Disabled controls are exempt from the text-contrast rule. */
+.root:disabled,
+.root[data-disabled='true'] {
+  --btn-bg: var(--concrete);
+  --btn-fg: var(--faint);
+  --btn-border: var(--line);
+  transform: none;
+  box-shadow: none;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.root[data-variant='ghost']:disabled,
+.root[data-variant='ghost'][data-disabled='true'] {
+  --btn-bg: transparent;
+  --btn-border: transparent;
+}
+
+/* Busy: keeps its colours (it is not "disabled"), shows a thin progress bar only where motion is allowed */
+.root[data-loading='true'] {
+  cursor: progress;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-loading='true']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40%;
+    height: 3px;
+    background: currentColor;
+    animation: busy 900ms linear infinite;
+  }
+}
+
+@keyframes busy {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}

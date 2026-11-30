@@ -1,0 +1,253 @@
+.muted {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.alertText,
+.failure {
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border: 1px solid var(--bad-text);
+}
+
+.link {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sub {
+  display: block;
+  margin-top: 0.25rem;
+  font: 400 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--muted);
+}
+
+.note {
+  font: 400 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--muted);
+}
+
+.footnote {
+  margin: var(--space-4) 0 0;
+  font: 400 var(--text-xs) / 1.5 var(--font-body);
+  color: var(--muted);
+}
+
+.more {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+}
+
+.hot {
+  color: var(--orange-text);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- the row of key figures: 2 columns on a phone, 4 (or 3 for a developer) on a wide screen ---- */
+.kpis,
+.kpis3 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.kpis > *,
+.kpis3 > * {
+  min-width: 0;
+}
+
+/* ---- main column + side column (stacked on a phone) ---- */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.main,
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.bar {
+  min-width: 8rem;
+}
+
+.num {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.areas {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.areaHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.activity,
+.returnedList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity li,
+.returnedList li {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.activity li:last-child,
+.returnedList li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.when {
+  font: 400 var(--text-xs) / 1.4 var(--font-mono);
+  color: var(--muted);
+}
+
+.returnedReason {
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border-inline-start: 3px solid var(--bad-text);
+}
+
+@media (min-width: 40rem) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpis3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+}
+
+.main > *,
+.side > *,
+.grid > * {
+  min-width: 0;
+}
+
+/* ---- key figures: a staggered entrance (once, when the page opens) and a light lift on hover. Only opacity/transform move; with
+   reduced motion the cards simply are there. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .kpis > *,
+  .kpis3 > * {
+    animation: kpiIn 480ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+    transition:
+      transform 180ms var(--ease-out, ease-out),
+      border-color 180ms ease-out;
+  }
+
+  .kpis > :nth-child(2),
+  .kpis3 > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .kpis > :nth-child(3),
+  .kpis3 > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  .kpis > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  .kpis > :hover,
+  .kpis3 > :hover {
+    transform: translateY(-3px);
+    border-color: var(--orange);
+  }
+}
+
+@keyframes kpiIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- the day / week / month filter of the approvals chart ---- */
+.periods {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.period {
+  min-height: 2.25rem;
+  padding: 0 var(--space-3);
+  font: 600 var(--text-sm) / 1 var(--font-body);
+  color: var(--petrol);
+  background: transparent;
+  border: 1.5px solid var(--petrol);
+  cursor: pointer;
+}
+
+.period[aria-pressed='true'] {
+  color: #fff;
+  background: var(--petrol);
+}
+
+.period:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}

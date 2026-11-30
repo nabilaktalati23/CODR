@@ -1,0 +1,44 @@
+/* Same look as the landing page's language switch (prototypes/landing/css/navbar.css): flat Petrol-outlined squares, 44px targets. */
+.root {
+  display: flex;
+  gap: 6px;
+}
+
+.button {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  font: 600 0.8125rem/1 var(--font-mono);
+  color: var(--petrol);
+  background: transparent;
+  border: 1px solid var(--petrol);
+  border-radius: var(--radius-0);
+}
+
+.button[aria-pressed='true'] {
+  color: #ffffff;
+  background: var(--petrol);
+}
+
+@media (hover: hover) {
+  .button[aria-pressed='false']:hover {
+    background: var(--concrete);
+  }
+}
+
+/* the app's top bar: same 44px targets, but no frame — the chosen language is underlined, as the walkthrough's bar carries no heavy switch */
+.root[data-variant='quiet'] {
+  gap: 0;
+}
+
+.root[data-variant='quiet'] .button {
+  color: var(--muted);
+  border-color: transparent;
+  border-bottom: 2px solid transparent;
+}
+
+.root[data-variant='quiet'] .button[aria-pressed='true'] {
+  color: var(--petrol);
+  background: transparent;
+  border-bottom-color: var(--orange);
+}

@@ -1,0 +1,51 @@
+/* Tabs: flat tab strip, the selected tab has a 3px Petrol underline AND bold text (never colour alone). Targets are 44px high.
+   The strip scrolls sideways on narrow screens instead of wrapping or overflowing the page. */
+.list {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  border-bottom: var(--border-soft);
+}
+
+.tab {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font: 600 var(--text-sm) / 1.2 var(--font-body);
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: var(--radius-0);
+  cursor: pointer;
+}
+
+.tab:hover:not(:disabled) {
+  color: var(--petrol);
+  background: var(--concrete);
+}
+
+.tab[aria-selected='true'] {
+  font-weight: 800;
+  color: var(--petrol);
+  border-bottom-color: var(--petrol);
+}
+
+.tab:focus-visible,
+.panel:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+
+.tab:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.panel {
+  padding-top: var(--space-4);
+}
+
+.panel[hidden] {
+  display: none;
+}

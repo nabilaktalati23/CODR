@@ -1,0 +1,37 @@
+/* AreaTag. Ported from prototypes/landing/css/primitives.css (.tag): Concrete label, ink text, coloured square marker. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--space-2) 2px 6px;
+  font: 600 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: var(--tracking-caps); /* 0 under :lang(ar) */
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+  background: var(--concrete);
+  border-radius: var(--radius-0);
+}
+
+.marker {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--tag-mark, var(--muted));
+}
+
+.root[data-area='fe'] {
+  --tag-mark: var(--area-fe);
+}
+
+.root[data-area='be'] {
+  --tag-mark: var(--area-be);
+}
+
+.root[data-area='db'] {
+  --tag-mark: var(--area-db);
+}
+
+.root[data-area='ts'] {
+  --tag-mark: var(--area-ts);
+}

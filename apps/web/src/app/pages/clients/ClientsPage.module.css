@@ -1,0 +1,77 @@
+.note {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--muted);
+  border: 1px solid var(--line, currentColor);
+}
+
+.message {
+  min-height: 1.4em;
+  margin: 0 0 var(--space-3);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--ok-text);
+}
+
+.muted {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.failure {
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border: 1px solid var(--bad-text);
+}
+
+.failure p {
+  margin: 0;
+}
+
+.alert {
+  display: none;
+  padding: var(--space-3) var(--space-4);
+  font: 600 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border: 1px solid var(--bad-text);
+}
+
+.alert[data-visible] {
+  display: block;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.num {
+  font: 500 var(--text-sm) / 1.3 var(--font-mono);
+}
+
+.email {
+  white-space: nowrap;
+}
+
+.actionsCell,
+.actionsHead {
+  position: relative;
+}
+
+.actionsCell {
+  text-align: end;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,57 @@
+.root {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  height: 12px;
+  overflow: hidden;
+  background: var(--concrete);
+  border: var(--border-soft);
+  border-radius: var(--radius-0);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  transition: width 240ms ease-out;
+}
+
+.track[data-indeterminate] .fill {
+  position: absolute;
+  width: 40%;
+  background: var(--petrol);
+  animation: slide 1.2s ease-in-out infinite;
+}
+
+.value {
+  flex: none;
+  min-width: 3.5ch;
+  font: 700 var(--text-xs) / 1 var(--font-mono);
+  text-align: end;
+  color: var(--ink-2);
+}
+
+@keyframes slide {
+  from {
+    left: -40%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+
+  /* No travelling bar: a static, half-width block still says "busy" without motion. */
+  .track[data-indeterminate] .fill {
+    left: 30%;
+    animation: none;
+  }
+}
