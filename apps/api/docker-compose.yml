@@ -1,0 +1,26 @@
+# Local development database. `npm run db:init-env` creates .env (with random passwords), then `npm run db:up` starts this.
+# The database listens on 127.0.0.1 only: nothing outside this computer can reach it.
+name: codr-api
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_ADMIN_USER}
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD}
+      POSTGRES_DB: codr
+      APP_DB_PASSWORD: ${DB_APP_PASSWORD}
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - codr-pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d codr']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  codr-pgdata:
