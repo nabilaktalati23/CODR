@@ -1,0 +1,625 @@
+// CODR data model — B2. Rules that Prisma cannot express (CHECK constraints, the seat-cap trigger, append-only audit log,
+// least-privilege grants) live in the SQL migration next to this schema and are tested against a real PostgreSQL.
+//
+// Tenancy: every row that belongs to a company carries `company_id`. Row-Level Security that enforces it arrives in B3.
+// Secrets: only HASHES are stored (password hash, SHA-256 of session / invitation tokens). No plain token or password column exists.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CompanyStatus {
+  active
+  frozen
+  expired
+
+  @@map("company_status")
+}
+
+enum Language {
+  tr
+  en
+  ar
+
+  @@map("language")
+}
+
+enum UserRole {
+  owner
+  pm
+  developer
+
+  @@map("user_role")
+}
+
+/// invited = account exists, not activated yet (no password) · disabled = kept for history, frees the seat.
+enum AccountState {
+  invited
+  active
+  disabled
+
+  @@map("account_state")
+}
+
+enum InvitationPurpose {
+  activation
+  member_invite
+  password_reset
+
+  @@map("invitation_purpose")
+}
+
+enum ActorKind {
+  platform_admin
+  user
+  system
+
+  @@map("actor_kind")
+}
+
+model Company {
+  id                String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name              String        @db.VarChar(120)
+  status            CompanyStatus @default(active)
+  /// Tracked by hand by the Platform Admin (no online payment in the MVP).
+  subscriptionStart DateTime      @map("subscription_start") @db.Date
+  subscriptionEnd   DateTime      @map("subscription_end") @db.Date
+  /// 1…15 (CHECK in the database).
+  seatCap           Int           @map("seat_cap") @db.SmallInt
+  language          Language
+  statusReason      String?       @map("status_reason") @db.VarChar(500)
+  statusChangedAt   DateTime?     @map("status_changed_at") @db.Timestamptz(3)
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  users            User[]
+  invitations      Invitation[]
+  sessions         Session[]
+  auditLog         AuditLog[]
+  clients          Client[]
+  projects         Project[]
+  projectMembers   ProjectMember[]
+  projectModules   ProjectModule[]
+  projectTasks     ProjectTask[]
+  taskDependencies ProjectTaskDependency[]
+  planVersions     ProjectPlanVersion[]
+  taskEvents       TaskEvent[]
+  taskAttachments  TaskAttachment[]
+  checklistItems   DeliveryChecklistItem[]
+  releases         Release[]
+  reviewLinks      ReviewLink[]
+
+  @@map("companies")
+}
+
+/// A member of ONE company. Platform administrators are a separate table on purpose.
+model User {
+  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId    String       @map("company_id") @db.Uuid
+  /// Always lower-case (CHECK) and unique across the whole platform: one e-mail = one account.
+  email        String       @unique @db.VarChar(254)
+  name         String       @db.VarChar(120)
+  role         UserRole
+  state        AccountState @default(invited)
+  /// Argon2id hash. NULL until the person activates the account from the one-time link.
+  passwordHash String?      @map("password_hash") @db.VarChar(255)
+  lastLoginAt  DateTime?    @map("last_login_at") @db.Timestamptz(3)
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company           Company                 @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  invitations       Invitation[]
+  sessions          Session[]
+  managedProjects   Project[]               @relation("ProjectManager")
+  createdProjects   Project[]               @relation("ProjectCreator")
+  memberships       ProjectMember[]
+  assignedTasks     ProjectTask[]           @relation("TaskAssignee")
+  approvedTasks     ProjectTask[]           @relation("TaskApprover")
+  taskEvents        TaskEvent[]
+  uploadedFiles     TaskAttachment[]
+  publishedPlans    ProjectPlanVersion[]
+  checkedItems      DeliveryChecklistItem[]
+  createdReleases   Release[]               @relation("ReleaseCreator")
+  publishedReleases Release[]               @relation("ReleasePublisher")
+  createdReviewLinks ReviewLink[]           @relation("ReviewLinkCreator")
+  revokedReviewLinks ReviewLink[]           @relation("ReviewLinkRevoker")
+
+  @@unique([companyId, id])
+  @@index([companyId])
+  @@map("users")
+}
+
+model PlatformAdmin {
+  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String       @unique @db.VarChar(254)
+  name         String       @db.VarChar(120)
+  state        AccountState @default(invited)
+  passwordHash String?      @map("password_hash") @db.VarChar(255)
+  lastLoginAt  DateTime?    @map("last_login_at") @db.Timestamptz(3)
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  invitations Invitation[]
+  sessions    Session[]
+
+  @@map("platform_admins")
+}
+
+/// One-time links (activation / member invitation / password reset). Only the SHA-256 of the token is stored.
+model Invitation {
+  id              String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tokenHash       Bytes             @unique @map("token_hash")
+  purpose         InvitationPurpose
+  /// Exactly one of userId / platformAdminId (CHECK). companyId is set exactly when userId is.
+  companyId       String?           @map("company_id") @db.Uuid
+  userId          String?           @map("user_id") @db.Uuid
+  platformAdminId String?           @map("platform_admin_id") @db.Uuid
+  expiresAt       DateTime          @map("expires_at") @db.Timestamptz(3)
+  usedAt          DateTime?         @map("used_at") @db.Timestamptz(3)
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company       Company?       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user          User?          @relation(fields: [companyId, userId], references: [companyId, id], onDelete: Cascade)
+  platformAdmin PlatformAdmin? @relation(fields: [platformAdminId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([platformAdminId])
+  @@index([companyId])
+  @@index([expiresAt])
+  @@map("invitations")
+}
+
+/// Server-side sessions. The cookie carries a random id; only its SHA-256 is stored, so a database leak cannot be replayed.
+model Session {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tokenHash       Bytes     @unique @map("token_hash")
+  companyId       String?   @map("company_id") @db.Uuid
+  userId          String?   @map("user_id") @db.Uuid
+  platformAdminId String?   @map("platform_admin_id") @db.Uuid
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastSeenAt      DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  /// Absolute end of life, whatever the activity.
+  expiresAt       DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt       DateTime? @map("revoked_at") @db.Timestamptz(3)
+  userAgent       String?   @map("user_agent") @db.VarChar(300)
+
+  company       Company?       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user          User?          @relation(fields: [companyId, userId], references: [companyId, id], onDelete: Cascade)
+  platformAdmin PlatformAdmin? @relation(fields: [platformAdminId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([platformAdminId])
+  @@index([companyId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+/// Append-only record of who did what. The app role can INSERT and SELECT only; a trigger blocks UPDATE/DELETE for everyone.
+/// `details` must never contain a password, token or other secret.
+model AuditLog {
+  id         BigInt    @id @default(autoincrement())
+  at         DateTime  @default(now()) @db.Timestamptz(3)
+  actorKind  ActorKind @map("actor_kind")
+  actorId    String?   @map("actor_id") @db.Uuid
+  companyId  String?   @map("company_id") @db.Uuid
+  action     String    @db.VarChar(80)
+  targetKind String?   @map("target_kind") @db.VarChar(40)
+  targetId   String?   @map("target_id") @db.VarChar(64)
+  details    Json?     @db.JsonB
+
+  company Company? @relation(fields: [companyId], references: [id], onDelete: Restrict)
+
+  @@index([companyId, at])
+  @@index([at])
+  @@map("audit_log")
+}
+
+enum AccountKind {
+  user
+  platform_admin
+
+  @@map("account_kind")
+}
+
+/// UA-3: ONE e-mail = ONE account across `users` AND `platform_admins`. The registry is written ONLY by database triggers (SECURITY DEFINER) and the
+/// application role has no privilege on it (row-level security denies everything), so the application never reads or writes it through Prisma.
+/// It is modelled here only so that the schema and the database stay in step.
+model AccountEmail {
+  email     String      @id @db.VarChar(254)
+  kind      AccountKind
+  accountId String      @map("account_id") @db.Uuid
+  createdAt DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([kind, accountId], map: "account_emails_account_key")
+  @@map("account_emails")
+}
+
+enum ProjectStatus {
+  draft
+  active
+  archived
+
+  @@map("project_status")
+}
+
+/// A customer of the AGENCY, kept as an internal record. It is NOT an account: external clients never sign in (README §2.4).
+model Client {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId    String   @map("company_id") @db.Uuid
+  name         String   @db.VarChar(120)
+  contactName  String?  @map("contact_name") @db.VarChar(120)
+  /// Always lower-case (CHECK).
+  contactEmail String?  @map("contact_email") @db.VarChar(254)
+  note         String?  @db.VarChar(1000)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company  Company   @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  projects Project[]
+
+  @@unique([companyId, id])
+  @@index([companyId])
+  @@map("clients")
+}
+
+/// A project of ONE company, run by one manager (a PM or the Owner) with a team. Never deleted: archived (D-20).
+model Project {
+  id          String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId   String        @map("company_id") @db.Uuid
+  /// 2–6 capital letters, unique per company, never changes (the base of task keys like ATL-142). CHECK in the database.
+  key         String        @db.VarChar(6)
+  name        String        @db.VarChar(120)
+  description String?       @db.VarChar(2000)
+  status      ProjectStatus @default(draft)
+  clientId    String?       @map("client_id") @db.Uuid
+  managerId   String        @map("manager_id") @db.Uuid
+  createdById String        @map("created_by_id") @db.Uuid
+  dueDate     DateTime?     @map("due_date") @db.Date
+  /// Set when the plan is published (PR-14); NULL while the project is still a draft.
+  publishedAt DateTime?     @map("published_at") @db.Timestamptz(3)
+  archivedAt  DateTime?     @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company          Company                 @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  client           Client?                 @relation(fields: [companyId, clientId], references: [companyId, id], onDelete: Restrict)
+  manager          User                    @relation("ProjectManager", fields: [companyId, managerId], references: [companyId, id], onDelete: Restrict)
+  createdBy        User                    @relation("ProjectCreator", fields: [companyId, createdById], references: [companyId, id], onDelete: Restrict)
+  members          ProjectMember[]
+  modules          ProjectModule[]
+  tasks            ProjectTask[]
+  taskDependencies ProjectTaskDependency[]
+  planVersions     ProjectPlanVersion[]
+  checklistItems   DeliveryChecklistItem[]
+  releases         Release[]
+  reviewLinks      ReviewLink[]
+
+  @@unique([companyId, id])
+  @@unique([companyId, key])
+  @@index([companyId, status])
+  @@index([clientId])
+  @@index([managerId])
+  @@map("projects")
+}
+
+/// A person working on a project besides its manager. Rows are only added and removed, never edited.
+model ProjectMember {
+  companyId String   @map("company_id") @db.Uuid
+  projectId String   @map("project_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  addedAt   DateTime @default(now()) @map("added_at") @db.Timestamptz(3)
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  project Project @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Cascade)
+  user    User    @relation(fields: [companyId, userId], references: [companyId, id], onDelete: Restrict)
+
+  @@id([projectId, userId])
+  @@index([companyId])
+  @@index([userId])
+  @@map("project_members")
+}
+
+enum TaskStatus {
+  todo
+  in_progress
+  in_review
+  done
+
+  @@map("task_status")
+}
+
+enum TaskPriority {
+  low
+  medium
+  high
+
+  @@map("task_priority")
+}
+
+/// A group of tasks inside a project's plan (a «module»). PR-09 copies a Blueprint's modules here; PR-10/11 will edit them.
+model ProjectModule {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId   String   @map("company_id") @db.Uuid
+  projectId   String   @map("project_id") @db.Uuid
+  name        String   @db.VarChar(120)
+  description String?  @db.VarChar(1000)
+  position    Int
+  /// «blueprint/module» the row was copied from (provenance only: the source is never changed). NULL for a module made by hand.
+  sourceKey   String?  @map("source_key") @db.VarChar(80)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company        Company                 @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  project        Project                 @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  tasks          ProjectTask[]
+  checklistItems DeliveryChecklistItem[]
+
+  @@unique([companyId, id])
+  @@unique([companyId, projectId, id])
+  @@index([projectId, position])
+  @@map("project_modules")
+}
+
+/// A task of a project's plan (before the plan is published). Area: fe / be / db / ts (CHECK in the database).
+model ProjectTask {
+  id                 String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId          String       @map("company_id") @db.Uuid
+  projectId          String       @map("project_id") @db.Uuid
+  moduleId           String       @map("module_id") @db.Uuid
+  title              String       @db.VarChar(200)
+  description        String?      @db.VarChar(2000)
+  priority           TaskPriority @default(medium)
+  area               String       @db.VarChar(2)
+  acceptanceCriteria String?      @map("acceptance_criteria") @db.VarChar(2000)
+  /// The ONE person this task is given to, by hand (D-26): a member of the project team. NULL = not assigned yet.
+  assigneeId         String?      @map("assignee_id") @db.Uuid
+  /// Where the task stands once the plan is published (D-28). The database refuses every move that is not one of the five allowed pairs.
+  status             TaskStatus   @default(todo)
+  statusChangedAt    DateTime     @default(now()) @map("status_changed_at") @db.Timestamptz(3)
+  /// Why the manager sent the task back to «Devam Ediyor»; cleared when it is submitted again or approved.
+  returnedReason     String?      @map("returned_reason") @db.VarChar(500)
+  /// Who approved it and when (set exactly when the status is «done»).
+  approvedById       String?      @map("approved_by_id") @db.Uuid
+  approvedAt         DateTime?    @map("approved_at") @db.Timestamptz(3)
+  position           Int
+  sourceKey          String?      @map("source_key") @db.VarChar(80)
+  createdAt          DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company     Company                 @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  project     Project                 @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  module      ProjectModule           @relation(fields: [companyId, projectId, moduleId], references: [companyId, projectId, id], onDelete: Restrict)
+  assignee    User?                   @relation("TaskAssignee", fields: [companyId, assigneeId], references: [companyId, id], onDelete: Restrict)
+  approvedBy  User?                   @relation("TaskApprover", fields: [companyId, approvedById], references: [companyId, id], onDelete: Restrict)
+  dependsOn   ProjectTaskDependency[] @relation("Dependent")
+  events      TaskEvent[]
+  attachments TaskAttachment[]
+  neededBy    ProjectTaskDependency[] @relation("Dependency")
+
+  @@unique([companyId, id])
+  @@unique([companyId, projectId, id])
+  @@index([assigneeId])
+  @@index([projectId, status])
+  @@index([moduleId, position])
+  @@index([projectId])
+  @@map("project_tasks")
+}
+
+/// «task depends on another task» (D-25): both tasks belong to the SAME project (composite keys); no cycles (trigger).
+model ProjectTaskDependency {
+  companyId   String   @map("company_id") @db.Uuid
+  projectId   String   @map("project_id") @db.Uuid
+  taskId      String   @map("task_id") @db.Uuid
+  dependsOnId String   @map("depends_on_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company   Company     @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  project   Project     @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  task      ProjectTask @relation("Dependent", fields: [companyId, projectId, taskId], references: [companyId, projectId, id], onDelete: Restrict)
+  dependsOn ProjectTask @relation("Dependency", fields: [companyId, projectId, dependsOnId], references: [companyId, projectId, id], onDelete: Restrict)
+
+  @@id([taskId, dependsOnId])
+  @@index([companyId, projectId])
+  @@index([dependsOnId])
+  @@map("project_task_dependencies")
+}
+
+/// The immutable, numbered copy of a plan taken when it is published (D-27). Rows are only added.
+model ProjectPlanVersion {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId     String   @map("company_id") @db.Uuid
+  projectId     String   @map("project_id") @db.Uuid
+  version       Int
+  publishedById String   @map("published_by_id") @db.Uuid
+  publishedAt   DateTime @default(now()) @map("published_at") @db.Timestamptz(3)
+  snapshot      Json
+
+  company     Company @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  project     Project @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  publishedBy User    @relation(fields: [companyId, publishedById], references: [companyId, id], onDelete: Restrict)
+
+  @@unique([projectId, version])
+  @@unique([companyId, id])
+  @@map("project_plan_versions")
+}
+
+enum TaskEventKind {
+  status
+  comment
+  attachment
+
+  @@map("task_event_kind")
+}
+
+/// The timeline of a task (D-33): a move of its status (with the reason when it was sent back), a comment, a file added or removed.
+/// Rows are only ever added — never edited, never deleted — so the history is the history.
+model TaskEvent {
+  id         String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId  String        @map("company_id") @db.Uuid
+  projectId  String        @map("project_id") @db.Uuid
+  taskId     String        @map("task_id") @db.Uuid
+  kind       TaskEventKind
+  actorId    String        @map("actor_id") @db.Uuid
+  /// a comment's text, or the reason a task was sent back
+  body       String?       @db.VarChar(2000)
+  fromStatus TaskStatus?   @map("from_status")
+  toStatus   TaskStatus?   @map("to_status")
+  /// for «attachment» events: the file's name and whether it was added (true) or removed (false)
+  fileName   String?       @map("file_name") @db.VarChar(200)
+  fileAdded  Boolean?      @map("file_added")
+  createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company Company     @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  task    ProjectTask @relation(fields: [companyId, projectId, taskId], references: [companyId, projectId, id], onDelete: Restrict)
+  actor   User        @relation(fields: [companyId, actorId], references: [companyId, id], onDelete: Restrict)
+
+  @@index([taskId, createdAt])
+  @@index([companyId, projectId])
+  @@map("task_events")
+}
+
+/// A file attached to a task (D-34), kept IN the database so the same company isolation protects it. The size and the content type were
+/// checked by the application (the content itself, not just the name); the database re-checks the size and the file name.
+model TaskAttachment {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId    String   @map("company_id") @db.Uuid
+  projectId    String   @map("project_id") @db.Uuid
+  taskId       String   @map("task_id") @db.Uuid
+  uploadedById String   @map("uploaded_by_id") @db.Uuid
+  fileName     String   @map("file_name") @db.VarChar(200)
+  contentType  String   @map("content_type") @db.VarChar(100)
+  sizeBytes    Int      @map("size_bytes")
+  sha256       String   @db.VarChar(64)
+  data         Bytes
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company    Company     @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  task       ProjectTask @relation(fields: [companyId, projectId, taskId], references: [companyId, projectId, id], onDelete: Restrict)
+  uploadedBy User        @relation(fields: [companyId, uploadedById], references: [companyId, id], onDelete: Restrict)
+
+  @@index([taskId, createdAt])
+  @@map("task_attachments")
+}
+
+enum ChecklistKind {
+  test
+  document
+  file
+  other
+
+  @@map("checklist_kind")
+}
+
+/// One requirement of a project's delivery (ST-07, D-40): «a test report exists», «the handover document is written»… A manager ticks it
+/// by hand; the system does not check the real thing. Whether the project is ready is COMPUTED from these rows plus the tasks, never stored.
+model DeliveryChecklistItem {
+  id        String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId String        @map("company_id") @db.Uuid
+  projectId String        @map("project_id") @db.Uuid
+  /// the module it belongs to, or NULL for a requirement of the whole project
+  moduleId  String?       @map("module_id") @db.Uuid
+  kind      ChecklistKind
+  title     String        @db.VarChar(200)
+  /// a requirement that is not «required» is listed but never blocks the delivery
+  required  Boolean       @default(true)
+  done      Boolean       @default(false)
+  doneById  String?       @map("done_by_id") @db.Uuid
+  doneAt    DateTime?     @map("done_at") @db.Timestamptz(3)
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company Company        @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  project Project        @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  module  ProjectModule? @relation(fields: [companyId, projectId, moduleId], references: [companyId, projectId, id], onDelete: Restrict)
+  doneBy  User?          @relation(fields: [companyId, doneById], references: [companyId, id], onDelete: Restrict)
+
+  @@index([projectId, createdAt])
+  @@map("delivery_checklist_items")
+}
+
+enum ReleaseState {
+  draft
+  published
+
+  @@map("release_state")
+}
+
+/// A numbered, frozen version of a project (RV-01a, docs/RELEASE_PLAN.md). A DRAFT has a title and notes only; publishing fixes its number
+/// (v1.0, v1.1 … given by the database), who and when, and the snapshot (titles, dates, requirements, file NAMES — never file content).
+/// A published row can never be changed or deleted: the database refuses it.
+model Release {
+  id            String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId     String       @map("company_id") @db.Uuid
+  projectId     String       @map("project_id") @db.Uuid
+  state         ReleaseState @default(draft)
+  /// v1.<minor>; NULL while a draft
+  minor         Int?
+  title         String       @db.VarChar(200)
+  notes         String?      @db.VarChar(4000)
+  snapshot      Json?
+  createdById   String       @map("created_by_id") @db.Uuid
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  publishedById String?      @map("published_by_id") @db.Uuid
+  publishedAt   DateTime?    @map("published_at") @db.Timestamptz(3)
+
+  company     Company @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  project     Project @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  createdBy   User    @relation("ReleaseCreator", fields: [companyId, createdById], references: [companyId, id], onDelete: Restrict)
+  publishedBy User?   @relation("ReleasePublisher", fields: [companyId, publishedById], references: [companyId, id], onDelete: Restrict)
+  reviewLinks ReviewLink[]
+
+  @@unique([projectId, minor])
+  /// RC-1: the target of the composite foreign key of `review_links` (company + release), like `users` and `projects` already have.
+  @@unique([companyId, id])
+  @@index([companyId, projectId])
+  @@map("releases")
+}
+
+/// The external client's decision on a published release (D-07). The client has no account: the link is the only door.
+enum ReviewDecision {
+  approved
+  revision_requested
+  rejected
+
+  @@map("review_decision")
+}
+
+/// A scoped, expiring link that lets ONE external client read ONE published release and record ONE decision (RC-1, docs/CLIENT_REVIEW_PLAN.md).
+/// Only the SHA-256 of the 256-bit token is stored. The decision lives on the same row, but the application role can NOT write it: column-level grants
+/// give `codr_app` INSERT on the creation columns and UPDATE on `revoked_at` / `revoked_by_id` only; the client's decision is written by the SECURITY
+/// DEFINER function `review_link_decide` (which also reads the clock and writes the audit entry). The public page reaches the row through the two
+/// functions `review_link_open` / `review_link_decide`, never through a table policy. CHECK constraints, the partial unique indexes (one open link and one
+/// decision per release) and the trigger `enforce_review_link_rules` live in the SQL migration. `createdAt` is the database's own `now()`: it is NOT a
+/// column the application role may write, so Prisma must not send it (hence `dbgenerated`, not `now()`).
+model ReviewLink {
+  id            String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId     String          @map("company_id") @db.Uuid
+  projectId     String          @map("project_id") @db.Uuid
+  releaseId     String          @map("release_id") @db.Uuid
+  tokenHash     Bytes           @unique @map("token_hash")
+  createdById   String          @map("created_by_id") @db.Uuid
+  createdAt     DateTime        @default(dbgenerated("now()")) @map("created_at") @db.Timestamptz(3)
+  /// After `createdAt`, at most 30 days later (CHECK); never changes (trigger): there is no extension (D-06).
+  expiresAt     DateTime        @map("expires_at") @db.Timestamptz(3)
+  revokedAt     DateTime?       @map("revoked_at") @db.Timestamptz(3)
+  revokedById   String?         @map("revoked_by_id") @db.Uuid
+  decision      ReviewDecision?
+  decidedAt     DateTime?       @map("decided_at") @db.Timestamptz(3)
+  clientName    String?         @map("client_name") @db.VarChar(120)
+  clientComment String?         @map("client_comment") @db.VarChar(2000)
+
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  project   Project  @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  release   Release  @relation(fields: [companyId, releaseId], references: [companyId, id], onDelete: Restrict)
+  createdBy User     @relation("ReviewLinkCreator", fields: [companyId, createdById], references: [companyId, id], onDelete: Restrict)
+  revokedBy User?    @relation("ReviewLinkRevoker", fields: [companyId, revokedById], references: [companyId, id], onDelete: Restrict)
+
+  @@index([companyId, releaseId])
+  @@map("review_links")
+}
