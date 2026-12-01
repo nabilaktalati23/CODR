@@ -1,13 +1,13 @@
 # CODR API
 
-Node + TypeScript + Fastify + PostgreSQL + Prisma. Plan and decisions: `docs/BACKEND_PLAN.md`, `docs/decisions.md`.
+Node + TypeScript + Fastify + PostgreSQL + Prisma. Decisions: `docs/decisions.md`; what is built: `docs/PROJECT_STATUS.md`; how to run everything from a clone: `docs/GETTING_STARTED.md`.
 
 ## Run it on your computer (Windows, once)
 
 1. Start **Docker Desktop**.
 2. In `apps/api`:
    ```
-   npm install --ignore-scripts
+   npm ci --ignore-scripts    # exactly what package-lock.json lists; needs Node ^22.22.2 or ^24.15.0 or >=26.0.0
    npm run db:init-env      # creates .env with random database passwords (never printed, never committed)
    npm run db:up            # starts PostgreSQL in Docker (127.0.0.1 only)
    npm run db:migrate       # builds the tables
@@ -21,6 +21,7 @@ Node + TypeScript + Fastify + PostgreSQL + Prisma. Plan and decisions: `docs/BAC
 ## Checks
 
 ```
+npm run db:generate       # first, once: the type check and the tests import the generated Prisma client (needs no database)
 npm run typecheck && npm run lint
 npm run test:run       # unit tests (no database needed)
 npm run test:db        # DO NOT use as is since RC-1.0: it loads .env (which points at `codr`) and now fails closed. See «Database tests» below

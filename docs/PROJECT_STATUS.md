@@ -1,6 +1,6 @@
 # CODR: project status (what is built, what is not, how it was checked)
 
-Written 2026-11-26 from the code and from tests that were actually run. How to run the system: [`GETTING_STARTED.md`](GETTING_STARTED.md). The full closing record: [`reports/CODR_FINALIZATION_MASTER_PLAN.md`](reports/CODR_FINALIZATION_MASTER_PLAN.md).
+Written 2026-11-26 from the code and from tests that were actually run. How to run the system: [`GETTING_STARTED.md`](GETTING_STARTED.md). The closing record of the first release: [`reports/CODR_FINAL_COMPLETION_REPORT.md`](reports/CODR_FINAL_COMPLETION_REPORT.md). Rows marked 2026-11-30 or 2026-12-01 were re-checked after the first version of this page.
 
 ## 1. The product in one paragraph
 A multi-tenant project and task management system for small software agencies (up to 15 people per company). The platform administrator (outside every company) manages companies and their subscriptions (dates and status are tracked by hand: there is no payment processing). Inside a company there are an Owner/Admin, project managers and developers. An external client has no account. No AI/LLM is used anywhere in the product.
@@ -35,16 +35,18 @@ Partly built: when a person who created review links is disabled or leaves a tea
 | Check | Result |
 |---|---|
 | API: `tsc`, ESLint | clean |
-| API: unit tests (no database) | 31 files, 917 tests passed (1 skipped: a Windows-only file-permission test) |
+| API: unit tests (no database) | 35 files, 1205 tests passed (1 skipped: a Windows-only file-permission test); checked again on 2026-11-30 and on a fresh clone of GitHub on 2026-12-01 (it was 31 files, 917 tests on 2026-11-26) |
 | API: every commit built on its own | seven commits checked one by one: `tsc`, ESLint and the unit tests pass on each |
 | Web: `tsc`, ESLint | clean |
-| Web: unit tests | 53 files, 1074 tests passed |
+| Web: unit tests | 56 files, 1311 tests passed; checked again on 2026-11-30 and on a fresh clone on 2026-12-01 (it was 53 files, 1074 tests on 2026-11-26) |
 | Web: production build | succeeds (one 654 kB bundle; code splitting not done) |
 | Public pages in a real browser (Chrome, TR/EN/AR) | 39 scenarios passed (checked on 2026-11-25) |
 | Database tests, run A (31 of the 34 `*.db.test.ts` files) | **796 tests passed, 0 failed, 0 skipped** on 2026-11-26. The first run had 795 passed and 1 failed (a wrong assertion in one test, corrected); the second run passed all. They ran against the throw-away database `codr_test`, rebuilt from the migrations by the test set-up and removed by the test harness afterwards. This covers the migrations applied to an empty database, row-level security, the triggers and the SQL functions **in that test environment only** |
-| **Database tests NOT run** (3 of the 34 files) | The UA-3 e-mail migration trial, the RC-1 review-links migration trial and the review-link API test. Also not verified: the web app against a real API, a signed-in browser pass, and any server or production set-up |
+| Database tests, all 34 `*.db.test.ts` files | **876 tests passed, 0 failed** on 2026-11-30: 33 files with 820 tests, plus the review-link API test with 56 tests, against a brand-new throw-away PostgreSQL server (deleted afterwards; no existing database touched). This includes the UA-3 and RC-1 migration trials and the review-link migration, which had never been run before |
+| Fresh clone from GitHub (2026-12-01, Node 26.10.0) | `npm ci --ignore-scripts`, `prisma validate`, `db:generate`, type check, ESLint, unit tests (API 1205, web 1311), `build` and `build:pages` all pass; the API starts without a database and answers `/health`; the web dev server forwards `/api` to it |
+| **Not verified** | The web app against a real API with a database behind it, a signed-in browser pass, and any server or production set-up |
 | **Signed-in pages in a real browser** | **NOT checked** (they need the API and a database) |
-| Web against the real API | Contract compared statically (68 calls, none without a route); not run together |
+| Web against the real API | Contract compared statically (68 calls, none without a route). On 2026-12-01 the web dev server and the API were run together **without a database**: the proxy, the Origin check (`403 bad_origin`), the validation answers (`400`) and the error answer for an unreachable database (`500`, no detail shown) were observed; a successful sign-in was not run |
 | Landing page browser suites | updated for the login page change, **not re-run** |
 
 ## 5. Known issues and open decisions

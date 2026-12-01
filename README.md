@@ -1,5 +1,7 @@
 # CODR — المواصفات الشاملة وخارطة التنفيذ خطوة بخطوة
 
+> **Quick start (English):** to run CODR from a fresh clone you need Git, Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`, npm and Docker Desktop (for PostgreSQL). The step-by-step guide is [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md); what is built and what is not is in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+
 **CODR | Project Master README / Ürün Gereksinimleri ve Geliştirme Planı**  
 **الإصدار:** 1.0 — 3 نوفمبر 2026  
 **حالة المشروع (2026-11-26):** هذا الملف **مواصفات وخارطة تنفيذ**، وما كُتب فيه لا يعني أنه مُنفَّذ. الحالة الفعلية (المبني، وغير المبني، وما فُحص وما لم يُفحص) في `docs/PROJECT_STATUS.md`، والتشغيل خطوة بخطوة في `docs/GETTING_STARTED.md`. **غير مبنية بعد:** Project Vault وChange Requests وشاشات مراجعة العميل الخارجي.    
