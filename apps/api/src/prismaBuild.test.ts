@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -58,5 +59,26 @@ describe('Prisma in the production build', () => {
     const schema = readFileSync(here('prisma/schema.prisma'), 'utf8');
     expect(schema).toMatch(/generator client \{[^}]*provider\s*=\s*"prisma-client"[^}]*output\s*=\s*"\.\.\/src\/generated\/prisma"/);
     expect(schema).not.toMatch(/datasource db \{[^}]*\burl\b/);
+  });
+
+  it('every source file that imports the generated client reaches the folder the schema writes it to, so `npm run build` is all the application needs before it starts (the two paths cannot drift apart unseen)', () => {
+    const schema = readFileSync(here('prisma/schema.prisma'), 'utf8');
+    const output = /output\s*=\s*"([^"]+)"/.exec(schema)?.[1];
+    expect(output).toBeDefined();
+    const outputDir = resolve(dirname(fileURLToPath(here('prisma/schema.prisma'))), output!);
+    const sourceFiles = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const path = resolve(dir, entry.name);
+        if (entry.isDirectory()) return entry.name === 'generated' ? [] : sourceFiles(path);
+        return entry.name.endsWith('.ts') && !entry.name.endsWith('.test.ts') ? [path] : [];
+      });
+    const imports = sourceFiles(fileURLToPath(here('src'))).flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/from '(\.[^']*generated\/prisma[^']*)'/g)].map((match) => ({ file, resolved: resolve(dirname(file), match[1]!) })),
+    );
+    expect(imports.length).toBeGreaterThan(3); // the services, the database layer and the review-link code
+    for (const { file, resolved } of imports) {
+      expect(resolved.startsWith(outputDir + sep), file).toBe(true); // inside the generated folder…
+      expect(resolved.slice(outputDir.length + 1), file).toBe('client.js'); // …and the entry file the generator writes (client.ts, imported as .js)
+    }
   });
 });

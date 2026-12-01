@@ -16,7 +16,7 @@ Node + TypeScript + Fastify + PostgreSQL + Prisma. Decisions: `docs/decisions.md
                             # asks for YOUR password, hidden, typed twice. This is the first platform administrator.
    npm run dev              # the API on http://127.0.0.1:3001
    ```
-3. Locally, with no `RESEND_API_KEY`, every e-mail the system «sends» is written as a text file into `apps/api/.outbox/` and nothing leaves your computer. Open the file to read the activation / reset link. The files contain live links: never share the folder. In production the e-mails go through Resend instead (`RESEND_API_KEY` and `MAIL_FROM`, see `.env.example`); the sender's domain must be verified in Resend first, and the server refuses to start in production without these two settings.
+3. Locally, with no `RESEND_API_KEY`, every e-mail the system «sends» is written as a text file into `apps/api/.outbox/` and nothing leaves your computer. Open the file to read the activation / reset link. The files contain live links: never share the folder. In production the e-mails go through ONE provider (see `.env.example`): the Gmail API over HTTPS with OAuth2 (`MAIL_PROVIDER=gmail-api`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `MAIL_FROM`; `npm run mail:check` tests them) or Resend (`RESEND_API_KEY` and `MAIL_FROM`, the sender's domain verified first). With `MAIL_ENABLED=false` e-mail is off on purpose: nothing is sent and no mail setting is required. With e-mail enabled the server refuses to start in production without a provider.
 
 ## Checks
 

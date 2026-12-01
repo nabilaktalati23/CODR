@@ -257,11 +257,11 @@ describe('configuration is checked before anything is sent', () => {
     expect(senderProblem(from)).toBeNull();
   });
 
-  it('startup (loadConfig): production without RESEND_API_KEY does not start, naming the setting and no value', () => {
+  it('startup (loadConfig): production with e-mail enabled but no provider (no MAIL_PROVIDER, no RESEND_API_KEY) does not start, naming the settings and no value', () => {
     const production = { DATABASE_URL: 'postgresql://stub:stub@127.0.0.1:5432/stub', NODE_ENV: 'production', APP_ORIGIN: 'https://codr.pages.dev', MAIL_FROM: FROM };
     const error = (() => { try { loadConfig(production); } catch (thrown) { return thrown as ConfigError; } return null; })();
     expect(error).toBeInstanceOf(ConfigError);
-    expect(error!.problems).toEqual(['RESEND_API_KEY: is required in production (e-mails are never written to the outbox there)']);
+    expect(error!.problems).toEqual(['MAIL_PROVIDER: is required in production while MAIL_ENABLED is true: set MAIL_PROVIDER=gmail-api (with GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN) or RESEND_API_KEY, or MAIL_ENABLED=false (e-mails are never written to the outbox there)']);
   });
 
   it('startup: production with the key but WITHOUT a real MAIL_FROM does not start (the placeholder sender cannot send)', () => {

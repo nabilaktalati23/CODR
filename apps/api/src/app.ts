@@ -37,7 +37,8 @@ import { healthRoutes } from './routes/health.js';
 export type BuildOptions = AuthOptions & {
   /** Tests pass a stream to read the log lines. */
   logStream?: Writable;
-  /** Default: Resend when RESEND_API_KEY is set (always in production), otherwise the local outbox (development only). Tests pass an in-memory one. */
+  /** Default: chosen by the configuration (mail/provider.ts createMailer): none when MAIL_ENABLED=false, otherwise Gmail API (MAIL_PROVIDER=gmail-api) or Resend (RESEND_API_KEY); one
+      of them is required in production, and without one the local outbox is used (development only). Tests pass an in-memory one. */
   mailer?: Mailer;
 };
 

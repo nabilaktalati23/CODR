@@ -33,6 +33,7 @@ describe('loadConfig', () => {
       sessionMaxHours: 12,
       inviteTtlHours: 72,
       resetTtlMinutes: 60,
+      mailEnabled: true,
       mailOutboxDir: '.outbox',
       mailFrom: 'CODR <no-reply@codr.invalid>',
     });
@@ -85,10 +86,35 @@ describe('loadConfig', () => {
     expect(loadConfig({ ...BASE, NODE_ENV: 'test' }).host).toBe('127.0.0.1');
   });
 
-  it('an explicit HOST always wins, in production and in development; an empty HOST is refused, not defaulted', () => {
-    expect(loadConfig({ ...BASE, ...PROD_MAIL, NODE_ENV: 'production', APP_ORIGIN: 'https://app.codr.example', HOST: '127.0.0.1' }).host).toBe('127.0.0.1');
+  it('an explicit HOST wins in development; in production only a non-loopback one is accepted; an empty HOST is refused, not defaulted', () => {
+    const production = { ...PROD_MAIL, NODE_ENV: 'production', APP_ORIGIN: 'https://app.codr.example' };
     expect(loadConfig({ ...BASE, HOST: '0.0.0.0' }).host).toBe('0.0.0.0');
+    expect(loadConfig({ ...BASE, HOST: '127.0.0.1' }).host).toBe('127.0.0.1'); // development: listening on loopback is the point
+    expect(loadConfig({ ...BASE, ...production, HOST: '0.0.0.0' }).host).toBe('0.0.0.0');
+    expect(loadConfig({ ...BASE, ...production, HOST: '::' }).host).toBe('::');
     expect(problems({ HOST: '' })[0]).toMatch(/^HOST:/);
+  });
+
+  it.each(['127.0.0.1', '127.1.2.3', 'localhost', 'LOCALHOST', '::1', '[::1]'])('production refuses HOST=%s: a hosting platform cannot reach a loopback address (the deployment would look alive and answer 502)', (host) => {
+    const found = problems({ ...PROD_MAIL, NODE_ENV: 'production', APP_ORIGIN: 'https://app.codr.example', HOST: host });
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatch(/^HOST: must not be a loopback address in production/);
+  });
+
+  it('a Railway-style production environment (platform PORT, https origin, e-mail switched off, nothing else) starts and listens on every interface at that port', () => {
+    const config = loadConfig({ ...BASE, NODE_ENV: 'production', APP_ORIGIN: 'https://codr.pages.dev', PORT: '8080', MAIL_ENABLED: 'false' });
+    expect(config).toMatchObject({ nodeEnv: 'production', host: '0.0.0.0', port: 8080, mailEnabled: false, appOrigin: 'https://codr.pages.dev' });
+  });
+
+  it.each(['postgresql://app_user:fake-db-password-123@db.internal:5432/codr', 'postgres://app_user:fake-db-password-123@db.internal/codr'])('DATABASE_URL %s is a PostgreSQL address and is accepted', (url) => {
+    expect(loadConfig({ DATABASE_URL: url }).databaseUrl).toBe(url);
+  });
+
+  it.each(['https://app_user:fake-db-password-123@db.internal/codr', 'mysql://app_user:fake-db-password-123@db.internal/codr', 'file:///data/codr.db', '${{Postgres.DATABASE_URL}}', 'postgresql//app_user@db.internal/codr', 'db.internal:5432/codr', ''])('DATABASE_URL %j is refused by name, with the rule and never the value', (url) => {
+    const found = problems({ DATABASE_URL: url });
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatch(/^DATABASE_URL: must be a PostgreSQL address starting with postgresql:\/\//);
+    expect(found[0]).not.toContain('fake-db-password-123');
   });
 
   it('takes the port the platform provides (a string in the environment), with no .env file involved', () => {

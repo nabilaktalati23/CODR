@@ -20,7 +20,8 @@
     "db:generate": "prisma generate",
     "db:migrate": "node --env-file=.env node_modules/prisma/build/index.js migrate deploy",
     "test:db": "node --env-file=.env node_modules/vitest/vitest.mjs run --config vitest.db.config.ts",
-    "admin:create": "tsx --env-file=.env src/scripts/createPlatformAdmin.ts"
+    "admin:create": "tsx --env-file=.env src/scripts/createPlatformAdmin.ts",
+    "mail:check": "tsx src/scripts/mailCheck.ts"
   },
   "dependencies": {
     "@fastify/cookie": "11.1.5",
