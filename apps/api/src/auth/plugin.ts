@@ -63,7 +63,11 @@ export async function registerAuth(app: FastifyInstance, config: Config, options
   // CSRF layer 1: a request that changes data must come from OUR web app (browsers always send Origin on such requests).
   app.addHook('onRequest', async (request) => {
     if (SAFE_METHODS.has(request.method)) return;
-    if (request.headers.origin !== config.appOrigin) throw new ApiHttpError(403, 'bad_origin', 'This request does not come from the application.');
+    if (request.headers.origin !== config.appOrigin) {
+      // Server log only (the answer stays generic): which origin arrived and which one is configured; the usual cause is the web app on another address or port.
+      request.log.warn({ origin: String(request.headers.origin ?? '').slice(0, 200) || null, expected: config.appOrigin }, 'origin refused');
+      throw new ApiHttpError(403, 'bad_origin', 'This request does not come from the application.');
+    }
   });
 
   const setSessionCookie = (reply: FastifyReply, token: string): void => {

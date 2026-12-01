@@ -50,6 +50,9 @@ function landingSite(): Plugin {
 export default defineConfig({
   plugins: [react(), ...(process.env.VITEST ? [] : [landingSite()])],
   server: {
+    // The API accepts state-changing requests only from ITS APP_ORIGIN (default http://localhost:5173). If this port is taken, Vite would move to
+    // the next one by itself and every sign-in would then fail with 403 bad_origin: stop with a clear message instead.
+    strictPort: true,
     // Only while Vitest runs: let the parity tests read prototypes/landing (tokens, i18n) from the repo root.
     // The dev server keeps Vite's default (project folder only).
     fs: process.env.VITEST ? { allow: ['../..'] } : {},
