@@ -5,6 +5,7 @@ import { z } from 'zod';
 import type { Config } from '../config.js';
 import type { Database } from '../db/database.js';
 import { rateLimitKey } from '../http/clientAddress.js';
+import { originAllowed } from '../http/origin.js';
 import { ApiHttpError, parseBody } from '../http/errors.js';
 import { createPasswordService, existingPassword, MAX_PASSWORD_INPUT, type PasswordService } from './password.js';
 import { can, type Action } from './policy.js';
@@ -63,7 +64,7 @@ export async function registerAuth(app: FastifyInstance, config: Config, options
   // CSRF layer 1: a request that changes data must come from OUR web app (browsers always send Origin on such requests).
   app.addHook('onRequest', async (request) => {
     if (SAFE_METHODS.has(request.method)) return;
-    if (request.headers.origin !== config.appOrigin) {
+    if (!originAllowed(request.headers.origin, config)) {
       // Server log only (the answer stays generic): which origin arrived and which one is configured; the usual cause is the web app on another address or port.
       request.log.warn({ origin: String(request.headers.origin ?? '').slice(0, 200) || null, expected: config.appOrigin }, 'origin refused');
       throw new ApiHttpError(403, 'bad_origin', 'This request does not come from the application.');

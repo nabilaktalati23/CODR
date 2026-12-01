@@ -79,6 +79,40 @@ describe('GET /health', () => {
   });
 });
 
+describe('the Origin rule on requests that change data (CSRF layer 1)', () => {
+  const PROD = { NODE_ENV: 'production', MAIL_ENABLED: 'false', APP_ORIGIN: 'https://codr.pages.dev' };
+  const PREVIEW = 'https://3f9c2a1b.codr.pages.dev';
+  // An empty sign-in body is answered 400 (validation) AFTER the Origin rule and BEFORE any database access: 400 = the origin was accepted, 403 = refused.
+  const signIn = (app: Awaited<ReturnType<typeof make>>, origin?: string) => app.inject({ method: 'POST', url: '/auth/sign-in', headers: { 'content-type': 'application/json', ...(origin === undefined ? {} : { origin }) }, payload: '{}' });
+
+  it('by default exactly APP_ORIGIN is accepted: a preview host, a foreign host and a missing Origin are refused with 403 bad_origin', async () => {
+    const app = await make(PROD);
+    expect((await signIn(app, 'https://codr.pages.dev')).statusCode).toBe(400);
+    for (const origin of [PREVIEW, 'https://evil.example', 'http://codr.pages.dev', undefined]) {
+      const res = await signIn(app, origin);
+      expect(res.statusCode, String(origin)).toBe(403);
+      expect(res.json()).toEqual({ error: { code: 'bad_origin', message: 'This request does not come from the application.' } });
+    }
+  });
+
+  it('with APP_PREVIEW_ORIGINS=true the project\'s own preview hosts are accepted too, and still nothing else', async () => {
+    const app = await make({ ...PROD, APP_PREVIEW_ORIGINS: 'true' });
+    for (const origin of ['https://codr.pages.dev', PREVIEW, 'https://main.codr.pages.dev']) expect((await signIn(app, origin)).statusCode, origin).toBe(400);
+    for (const origin of ['https://evil.pages.dev', 'https://a.b.codr.pages.dev', 'http://3f9c2a1b.codr.pages.dev', 'https://3f9c2a1b.codr.pages.dev:8443', 'https://codr.pages.dev.evil.example', undefined]) {
+      expect((await signIn(app, origin)).statusCode, String(origin)).toBe(403);
+    }
+  });
+
+  it('a refusal tells the log which origin arrived and which one is expected (never the person\'s data), and the answer stays generic', async () => {
+    const logs = captureLogs();
+    const app = await make(PROD, logs.stream);
+    await signIn(app, PREVIEW);
+    const line = logLines(logs).find((entry) => entry.msg === 'origin refused') as { origin?: string; expected?: string } | undefined;
+    expect(line?.origin).toBe(PREVIEW);
+    expect(line?.expected).toBe('https://codr.pages.dev');
+  });
+});
+
 describe('security headers', () => {
   it('sends the hardening headers on every answer', async () => {
     const app = await make();

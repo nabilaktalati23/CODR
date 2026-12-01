@@ -101,6 +101,29 @@ describe('loadConfig', () => {
     expect(found[0]).toMatch(/^HOST: must not be a loopback address in production/);
   });
 
+  it('APP_PREVIEW_ORIGINS is off by default; on, it derives the accepted preview suffix from APP_ORIGIN itself', () => {
+    expect(loadConfig(BASE).previewOriginSuffix).toBeUndefined();
+    expect(loadConfig({ ...BASE, APP_ORIGIN: 'https://app.codr.example', APP_PREVIEW_ORIGINS: 'false' }).previewOriginSuffix).toBeUndefined();
+    expect(loadConfig({ ...BASE, APP_ORIGIN: 'https://app.codr.example/', APP_PREVIEW_ORIGINS: 'true' }).previewOriginSuffix).toBe('.app.codr.example');
+    expect(loadConfig({ ...BASE, APP_ORIGIN: 'https://app.codr.example:443', APP_PREVIEW_ORIGINS: 'true' }).previewOriginSuffix).toBe('.app.codr.example'); // the default port is dropped
+  });
+
+  it.each([
+    ['http://app.codr.example', 'not https'],
+    ['https://app.codr.example:8443', 'has a port'],
+    ['http://localhost:5173', 'localhost'],
+    ['https://localhost', 'a host without a dot'],
+    ['https://203.0.113.9', 'an address'],
+    ['https://[::1]', 'an IPv6 address'],
+  ])('APP_PREVIEW_ORIGINS=true is refused with APP_ORIGIN %s (%s)', (origin) => {
+    const found = problems({ APP_ORIGIN: origin, APP_PREVIEW_ORIGINS: 'true' });
+    expect(found.some((problem) => problem.startsWith('APP_PREVIEW_ORIGINS: can be true only with an https APP_ORIGIN'))).toBe(true);
+  });
+
+  it('APP_PREVIEW_ORIGINS accepts only the exact words true and false', () => {
+    expect(problems({ APP_PREVIEW_ORIGINS: 'yes' }).some((problem) => problem.startsWith('APP_PREVIEW_ORIGINS:'))).toBe(true);
+  });
+
   it('a Railway-style production environment (platform PORT, https origin, e-mail switched off, nothing else) starts and listens on every interface at that port', () => {
     const config = loadConfig({ ...BASE, NODE_ENV: 'production', APP_ORIGIN: 'https://codr.pages.dev', PORT: '8080', MAIL_ENABLED: 'false' });
     expect(config).toMatchObject({ nodeEnv: 'production', host: '0.0.0.0', port: 8080, mailEnabled: false, appOrigin: 'https://codr.pages.dev' });

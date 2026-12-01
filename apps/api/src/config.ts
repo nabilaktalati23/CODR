@@ -13,6 +13,8 @@ const schema = z
     PORT: z.coerce.number().int().min(1).max(65535).default(3001), // a hosting platform hands its port over in this variable
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
     APP_ORIGIN: z.url().default('http://localhost:5173'),
+    // Opt-in: ALSO accept `https://<one label>.<host of APP_ORIGIN>` as the web app's origin (preview and branch deployments of the same Cloudflare Pages project). See http/origin.ts.
+    APP_PREVIEW_ORIGINS: bool.default(false),
     TRUST_PROXY: bool.default(false),
     // Shared secret of the trusted front proxy (http/clientAddress.ts): only a request that carries it may name its client's address. Never logged, never printed in an error.
     PROXY_SHARED_SECRET: z.string().regex(/^[\x21-\x7e]{32,256}$/, 'must be 32 to 256 printable characters without spaces (for example 64 hex characters)').optional(),
@@ -50,6 +52,10 @@ const schema = z
     }
     if (origin.pathname !== '/' || origin.search !== '' || origin.hash !== '') {
       ctx.addIssue({ code: 'custom', path: ['APP_ORIGIN'], message: 'must be an origin only (no path, query or fragment)' });
+    }
+    // Previews are `https://<label>.<this host>`: that only means something for an https origin that is a NAMED host (not an address, not `localhost`) and has no port.
+    if (env.APP_PREVIEW_ORIGINS === true && (origin.protocol !== 'https:' || origin.port !== '' || !origin.hostname.includes('.') || /^[\d.]+$/.test(origin.hostname) || origin.hostname.includes(':'))) {
+      ctx.addIssue({ code: 'custom', path: ['APP_PREVIEW_ORIGINS'], message: 'can be true only with an https APP_ORIGIN that is a named host without a port (previews are https://<label>.<that host>)' });
     }
   })
   .superRefine((env, ctx) => {
@@ -116,6 +122,8 @@ export type Config = {
   logLevel: 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace' | 'silent';
   /** Normalised: scheme + host (+ port), no trailing slash. */
   appOrigin: string;
+  /** `.<host of APP_ORIGIN>` when APP_PREVIEW_ORIGINS=true (then `https://<one label>` + this is also an accepted origin, see http/origin.ts); otherwise `undefined`. */
+  previewOriginSuffix: string | undefined;
   trustProxy: boolean;
   /** `undefined`: no trusted proxy; the client address is the connection's own. A secret: never log it, never put it in an error. */
   proxySharedSecret: string | undefined;
@@ -163,6 +171,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     port: value.PORT,
     logLevel: value.LOG_LEVEL,
     appOrigin: new URL(value.APP_ORIGIN).origin,
+    previewOriginSuffix: value.APP_PREVIEW_ORIGINS ? `.${new URL(value.APP_ORIGIN).hostname}` : undefined,
     trustProxy: value.TRUST_PROXY,
     proxySharedSecret: value.PROXY_SHARED_SECRET,
     proxyRequired: value.PROXY_REQUIRED,
